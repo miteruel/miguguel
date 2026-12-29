@@ -1,0 +1,73 @@
+unit Producto;
+
+// Los productos de la tienda. Herencia a propósito: TProducto tiene dos hijas y una de ellas una nieta.
+
+interface
+
+type
+  TProducto = class
+  strict private
+    FNombre: string;
+    FPrecio: Double;
+  public
+    constructor Create(const ANombre: string; APrecio: Double);
+    /// <summary>Precio con IVA incluido.</summary>
+    function PrecioConIva: Double; virtual;
+    property Nombre: string read FNombre;
+    property Precio: Double read FPrecio;
+  end;
+
+  TProductoFisico = class(TProducto)
+  strict private
+    FPeso: Double;
+  public
+    constructor Create(const ANombre: string; APrecio, APeso: Double);
+    function GastosDeEnvio: Double;
+  end;
+
+  TProductoFragil = class(TProductoFisico)
+  public
+    function GastosDeEnvio: Double;
+  end;
+
+  TProductoDigital = class(TProducto)
+  strict private
+    FUrl: string;
+  public
+    property Url: string read FUrl write FUrl;
+  end;
+
+implementation
+
+uses
+  Redondeo;
+
+constructor TProducto.Create(const ANombre: string; APrecio: Double);
+begin
+  inherited Create;
+  FNombre := ANombre;
+  FPrecio := APrecio;
+end;
+
+function TProducto.PrecioConIva: Double;
+begin
+  Result := Redondear(FPrecio * 1.21, 2);
+end;
+
+constructor TProductoFisico.Create(const ANombre: string; APrecio, APeso: Double);
+begin
+  inherited Create(ANombre, APrecio);
+  FPeso := APeso;
+end;
+
+function TProductoFisico.GastosDeEnvio: Double;
+begin
+  Result := Redondear(FPeso * 2.5, 2);
+end;
+
+function TProductoFragil.GastosDeEnvio: Double;
+begin
+  Result := inherited GastosDeEnvio + 4.95;
+end;
+
+end.

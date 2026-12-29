@@ -1,0 +1,7 @@
+<tr class="@Trabajo.Clase">
+  <td><strong>@Trabajo.Nombre</strong><br><span class="ruta">@Trabajo.RutaRaiz</span></td>
+  <td data-etiqueta="{{t:Estado}}"><span class="estado">@Trabajo.EstadoTexto</span></td>
+  <td class="progreso" data-etiqueta="{{t:Progreso}}"><progress value="@Trabajo.Progreso" max="100"></progress> @Trabajo.Progreso %</td>
+  <td data-etiqueta="{{t:Archivos}}">@Trabajo.ArchivosProcesados / @Trabajo.ArchivosTotales@Trabajo.Unidad</td>
+  <td class="error" data-etiqueta="{{t:Último error}}">@Trabajo.UltimoError</td>
+  <td class="botones">

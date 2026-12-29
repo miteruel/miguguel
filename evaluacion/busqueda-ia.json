@@ -1,0 +1,33 @@
+{
+  "descripcion": "Consultas en lenguaje natural sobre el propio código de MiGuguel (la carpeta src) y los archivos que deben salir. Sirven para medir si ampliar la consulta o reordenar con un modelo local mejora buscar_por_intencion. «diagnostico» se usa para ajustar los prompts; «reserva» se mide una vez, sin retocar nada después, y es la nota que vale. No cambies las consultas para subir la nota.",
+  "conjuntos": {
+    "diagnostico": [
+      { "consulta": "dónde se comprueba el token de la API", "esperado": ["Controladores.Api"] },
+      { "consulta": "cómo se combinan dos rankings en uno solo", "esperado": ["Busqueda.Fusion"] },
+      { "consulta": "traducir la sintaxis de búsqueda tipo Google", "esperado": ["Busqueda.Consulta"] },
+      { "consulta": "ejecutar comandos de git sin pasar por cmd", "esperado": ["Nucleo.Git"] },
+      { "consulta": "quitar contraseñas y secretos de lo que se anota en el registro", "esperado": ["Nucleo.Redaccion"] },
+      { "consulta": "textos de los prompts que se pueden cambiar sin recompilar", "esperado": ["Semantica.Prompts"] },
+      { "consulta": "partir un archivo en trozos para calcular vectores", "esperado": ["Semantica.Trozos"] },
+      { "consulta": "llamar a Ollama para generar embeddings", "esperado": ["Semantica.Ollama"] },
+      { "consulta": "qué rutinas cambian entre dos versiones de una unidad", "esperado": ["Busqueda.DiffSemantico"] },
+      { "consulta": "vigilar carpetas y reindexar cuando cambia un archivo", "esperado": ["Indexador.Vigilancia"] },
+      { "consulta": "conexión compartida de SQLite con bloqueo para escribir", "esperado": ["Datos.Conexion"] },
+      { "consulta": "vigilante de esperas y bloqueos del cerrojo", "esperado": ["Datos.Bloqueos"] }
+    ],
+    "reserva": [
+      { "consulta": "qué rutinas cambiadas no tienen ninguna prueba que las nombre", "esperado": ["Busqueda.CoberturaDeCambio"] },
+      { "consulta": "decisiones del diario que llevan tiempo sin cerrarse", "esperado": ["Busqueda.DecisionesAbiertas"] },
+      { "consulta": "acierto y MRR de las consultas de referencia del buscador", "esperado": ["Busqueda.BancoBusqueda"] },
+      { "consulta": "página para ver el contenido de un archivo indexado", "esperado": ["Controladores.Visor"] },
+      { "consulta": "registro de cada llamada a las herramientas MCP para auditar", "esperado": ["Datos.AuditoriaMcp"] },
+      { "consulta": "mensajes entre sesiones de IA que trabajan a la vez", "esperado": ["Datos.Buzon"] },
+      { "consulta": "notas del usuario ancladas a la ruta de un archivo", "esperado": ["Datos.Notas"] },
+      { "consulta": "enlaces externos de interés guardados por el usuario", "esperado": ["Datos.Enlaces"] },
+      { "consulta": "crear y migrar las tablas de la base de datos al subir de versión", "esperado": ["Datos.Migraciones", "Datos.Esquema"] },
+      { "consulta": "tiempos de cada paso para saber por qué va lenta la aplicación", "esperado": ["Nucleo.Perfil", "Nucleo.PerfilAnomalias"] },
+      { "consulta": "reparto del trabajo del indexador en lotes dentro de una transacción", "esperado": ["Indexador.Motor"] },
+      { "consulta": "qué proyectos compilan una unidad al cambiarla", "esperado": ["Busqueda.PerfilesAfectados", "Busqueda.Impacto"] }
+    ]
+  }
+}

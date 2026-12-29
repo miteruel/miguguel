@@ -1,0 +1,83 @@
+{
+  "descripcion": "Banco de tareas de agente (A6 de la hoja de ruta): diez preguntas sobre el código de MiGuguel con respuesta comprobable, para medir si un agente las resuelve con menos pasos y tokens con el MCP de MiGuguel que sin él. Cada respuesta debe acabar con una línea «RESPUESTA: ...»; se puntúa solo esa línea con las expresiones de «esperado» (todas deben aparecer, sin distinguir mayúsculas). Respuestas comprobadas contra el código el 2026-11-23 (commit 7c9fa78 y árbol de trabajo). No se retocan las tareas para que un modo salga mejor. Cambio tras el piloto del 2026-11-23 (antes de la tirada completa): usos_nivel no decía si contaba la propia unidad que declara Nivel (que se llama a sí misma por sobrecarga) y los dos modos la excluyeron; ahora lo dice.",
+  "tareas": [
+    {
+      "id": "confianza",
+      "pregunta": "¿En qué unidad y con qué función decide MiGuguel la confianza (alta, media o baja) de que una rutina sin usos sea código muerto?",
+      "esperado": [
+        "Busqueda\\.Confianza",
+        "Nivel"
+      ]
+    },
+    {
+      "id": "tiempo_mcp",
+      "pregunta": "¿Qué clave de configuración limita cuánto puede tardar una herramienta MCP de MiGuguel antes de responder con error, y cuál es su valor por defecto en segundos? No leas MiGuguel.ini: es la configuración del usuario.",
+      "esperado": [
+        "McpTiempoMaximoSeg",
+        "\\b60\\b"
+      ]
+    },
+    {
+      "id": "usos_nivel",
+      "pregunta": "¿Qué unidades de src (sin contar tests ni la propia unidad que declara TConfianzaMuerta) llaman a TConfianzaMuerta.Nivel? Da sus nombres completos.",
+      "esperado": [
+        "Busqueda\\.Informe",
+        "Web\\.Mcp\\.Calidad"
+      ]
+    },
+    {
+      "id": "muerta",
+      "pregunta": "¿Se llama desde algún sitio a TPurezaRutinas.BuscarPorHash, aparte de su declaración? Responde SÍ o NO en la línea final.",
+      "esperado": [
+        "\\bNO\\b"
+      ]
+    },
+    {
+      "id": "version_referencias",
+      "pregunta": "¿Qué versión del esquema de la base de datos de MiGuguel introdujo la tabla referencias (dónde se usa cada identificador)?",
+      "esperado": [
+        "\\b(v|versi[oó]n )?5\\b"
+      ]
+    },
+    {
+      "id": "escritura",
+      "pregunta": "¿Qué función decide si una herramienta MCP de MiGuguel es de escritura (la que usa el modo solo lectura para rechazarla) y en qué unidad está?",
+      "esperado": [
+        "EsHerramientaDeEscritura",
+        "Web\\.Mcp\\b"
+      ]
+    },
+    {
+      "id": "controlador_muertas",
+      "pregunta": "¿Qué método de qué clase atiende la página web /muertas de MiGuguel?",
+      "esperado": [
+        "TControladorInformes",
+        "SinUsos"
+      ]
+    },
+    {
+      "id": "quien_usa_confianza",
+      "pregunta": "¿Qué unidades (de src y de tests) tienen MiGuguel.Busqueda.Confianza en su cláusula uses?",
+      "esperado": [
+        "Busqueda\\.Informe",
+        "Web\\.Mcp\\.Calidad",
+        "Tests\\.Informe"
+      ]
+    },
+    {
+      "id": "lectura",
+      "pregunta": "En MiGuguel, ¿qué método de TFabricaConexiones hay que llamar para leer de la base sin esperar al cerrojo de escritura del indexador?",
+      "esperado": [
+        "BloquearLectura"
+      ]
+    },
+    {
+      "id": "error_interno",
+      "pregunta": "¿Qué rutina de MiGuguel genera el texto «error interno (código …, detalle en el registro)» que devuelven las herramientas MCP cuando algo falla sin estar previsto? Da clase y método.",
+      "esperado": [
+        "TRegistro",
+        "ErrorInterno"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Carnet: tienda
+
+- Unidades Pascal: 11
+- Tamaño: 0,0 MB
+- Código más antiguo: 2026-01-01 (56 días)
+- Última modificación: 2026-01-01
+
+## Los más antiguos
+- 2026-01-01 · C:\Tienda\src\Producto.pas
+- 2026-01-01 · C:\Tienda\src\Redondeo.pas
+- 2026-01-01 · C:\Tienda\src\Descuentos.pas
+- 2026-01-01 · C:\Tienda\src\Clientes.pas
+- 2026-01-01 · C:\Tienda\src\Formato.pas
+
+## Lo más discutido
+- Ninguna decisión registrada todavía.
+
+## Quién decide más
+- Nadie ha firmado una decisión todavía.

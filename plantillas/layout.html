@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="__IDIOMA__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiGuguel</title>
+  <link rel="icon" href="/estaticos/logo.svg" type="image/svg+xml">
+  <script>try { var t = localStorage.getItem('miguguel.tema'); if (t !== 'claro' && t !== 'oscuro') t = '__TEMA_DEFECTO__'; if (t === 'claro' || t === 'oscuro') document.documentElement.setAttribute('data-theme', t === 'oscuro' ? 'dark' : 'light'); } catch (e) {}</script>
+  <script src="/idioma.js"></script>
+  <link rel="stylesheet" href="/estaticos/app.css">
+  <link rel="stylesheet" href="/estaticos/marca.css">
+  <link rel="stylesheet" href="/estaticos/estado.css">
+  <link rel="stylesheet" href="/estaticos/explorar.css">
+  <link rel="stylesheet" href="/estaticos/analisis.css">
+  <link rel="stylesheet" href="/estaticos/dependencias.css">
+  <link rel="stylesheet" href="/estaticos/informes.css">
+  <link rel="stylesheet" href="/estaticos/exportar.css">
+  <link rel="stylesheet" href="/estaticos/pendientes.css">
+  <link rel="stylesheet" href="/estaticos/visor.css">
+  <link rel="stylesheet" href="/estaticos/resaltado.css">
+  <link rel="stylesheet" href="/estaticos/busquedas.css">
+  <link rel="stylesheet" href="/estaticos/orden.css">
+  <link rel="stylesheet" href="/estaticos/sugerencias.css">
+  <link rel="stylesheet" href="/estaticos/filtros.css">
+  <link rel="stylesheet" href="/estaticos/autocompletar.css">
+  <link rel="stylesheet" href="/estaticos/copias.css">
+  <script src="/estaticos/htmx.min.js" defer></script>
+  <script src="/estaticos/busquedas.js" defer></script>
+  <link rel="stylesheet" href="/estaticos/trabajos-json.css">
+  <link rel="stylesheet" href="/estaticos/atajos.css">
+  <link rel="stylesheet" href="/estaticos/tema.css">
+  <script src="/estaticos/atajos.js" defer></script>
+  <script src="/estaticos/menu-seleccion.js" defer></script>
+  <script src="/estaticos/tema.js" defer></script>
+  <script src="/estaticos/refresco.js" defer></script>
+  <script src="/estaticos/htmx-errores.js" defer></script>
+  <script src="/estaticos/tablas.js" defer></script>
+  <script src="/estaticos/voz.js" defer></script>
+  <script src="/estaticos/herramientas.js" defer></script>
+  <script src="/estaticos/visor.js" defer></script>
+  <script src="/estaticos/trabajos-json.js" defer></script>
+  <script src="/estaticos/autocompletar.js" defer></script>
+</head>
+<body>
+  @RenderBody
+<div id="consejo-inicial" hx-get="/consejo" hx-trigger="load delay:60s" hx-swap="outerHTML"></div>
+</body>
+</html>

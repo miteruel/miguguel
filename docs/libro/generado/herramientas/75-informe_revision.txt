@@ -1,0 +1,24 @@
+# Informe de revisión: tienda
+
+Carpeta: C:\Tienda
+
+## Mapa
+- 16 unidades, 22 dependencias, 1 grupos en ciclo.
+- Unidades en ciclo: Clientes, Pedidos
+
+## Cambios en la última indexación
+- modificado: 1 (2026-01-01 00:00)
+
+## Cambios juntos sin uses
+- Ninguna pareja.
+
+## Decisiones recientes
+- 2026-01-01 00:00 · C:\Tienda\src\Redondeo.pas: Se redondea a dos decimales por una norma contable: no cambiar sin hablarlo con administración.
+
+## Rutinas sin usos
+- 5 en total. Confianza alta: 3, media: 0, baja: 2.
+- [media] TPruebasPedidos.AnadirLaMismaLineaSumaLasUnidades · C:\Tienda\tests\PruebasPedidos.pas:37
+- [alta] PedidosDeCliente · C:\Tienda\src\Datos.pas:21
+- [media] TPruebasPedidos.UnPedidoSinLineasNoSePuedeTotalizar · C:\Tienda\tests\PruebasPedidos.pas:25
+- [alta] EnvioAntiguo · C:\Tienda\src\Muerto.pas:12
+- [alta] GuardarLinea · C:\Tienda\src\Datos.pas:34

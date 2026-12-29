@@ -1,0 +1,13 @@
+Archivos probables para la tarea, de más a menos probable:
+- [15] C:\Tienda\src\Redondeo.pas — intención #1 (léxico #1)
+- [14] C:\Tienda\src\Pedidos.pas — intención #2 (léxico #2)
+- [13] C:\Tienda\src\Producto.pas — intención #3 (léxico #3)
+- [12] C:\Tienda\src\Descuentos.pas — intención #4 (léxico #4)
+
+Para pegar en la conversación:
+```
+C:\Tienda\src\Redondeo.pas
+C:\Tienda\src\Pedidos.pas
+C:\Tienda\src\Producto.pas
+C:\Tienda\src\Descuentos.pas
+```

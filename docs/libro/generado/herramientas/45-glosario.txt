@@ -1,0 +1,9 @@
+- TPedido · C:\Tienda\src\Pedidos.pas · usos: 15
+- TProducto · C:\Tienda\src\Producto.pas · usos: 12
+- TProductoFisico · C:\Tienda\src\Producto.pas · usos: 7
+- TLineaPedido · C:\Tienda\src\Pedidos.pas · usos: 6
+- TFormaPedido · C:\Tienda\src\FormaPedido.dfm · usos: 3
+- TFormaPedido · C:\Tienda\src\FormaPedido.pas · usos: 3
+- TCliente · C:\Tienda\src\Clientes.pas · usos: 2
+- TProductoFragil · C:\Tienda\src\Producto.pas · usos: 2
+- TProductoDigital · C:\Tienda\src\Producto.pas · usos: 1

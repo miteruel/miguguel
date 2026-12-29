@@ -1,0 +1,2 @@
+Rutinas muy anidadas (niveles de sangría, de más a menos):
+- 6 niveles · AnadirLinea · C:\Tienda\src\Pedidos.pas (30 líneas)

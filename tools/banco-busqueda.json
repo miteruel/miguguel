@@ -1,0 +1,14 @@
+[
+  { "consulta": "TBuscador", "esperado": "MiGuguel.Busqueda.Buscador.pas" },
+  { "consulta": "cerrojo de lectura vigilante de bloqueos", "esperado": "MiGuguel.Datos.Bloqueos.pas" },
+  { "consulta": "usos sin usar cláusulas uses", "esperado": "MiGuguel.Busqueda.UsesSinUsar.pas" },
+  { "consulta": "hallazgos estáticos detectores por unidad", "esperado": "MiGuguel.Busqueda.HallazgosEstaticos.pas" },
+  { "consulta": "auditoría de sesión informe de cambios", "esperado": "MiGuguel.Busqueda.AuditarSesion.pas" },
+  { "consulta": "migraciones del esquema de la base", "esperado": "MiGuguel.Datos.Migraciones.pas" },
+  { "consulta": "buzón de mensajes entre sesiones", "esperado": "MiGuguel.Datos.Buzon.pas" },
+  { "consulta": "proveedor de chat MakerAI driver URL", "esperado": "MiGuguel.Semantica.MakerAi.pas" },
+  { "consulta": "sobres firmados GuGu-LLM", "esperado": "MiGuguel.Nucleo.GuguLlmSobre.pas" },
+  { "consulta": "fases de la indexación de cada trabajo", "esperado": "MiGuguel.Datos.Fases.pas" },
+  { "consulta": "trozos de texto para los vectores", "esperado": "MiGuguel.Semantica.Trozos.pas" },
+  { "consulta": "pureza de las rutinas", "esperado": "MiGuguel.Semantica.PurezaRutinas.pas" }
+]

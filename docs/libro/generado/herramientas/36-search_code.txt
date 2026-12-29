@@ -1,0 +1,8 @@
+3 archivos con coincidencias:
+C:\Tienda\src\Pedidos.pas
+  98: Result := Redondear(Result);   (en TPedido.Total)
+C:\Tienda\src\Producto.pas
+  54: Result := Redondear(FPrecio * 1.21, 2);   (en TProducto.PrecioConIva)
+  65: Result := Redondear(FPeso * 2.5, 2);   (en TProductoFisico.GastosDeEnvio)
+C:\Tienda\src\Descuentos.pas
+  36: Result := Redondear(AProducto.PrecioConIva * AUnidades * (100 - PorcentajeDescuento(AUnidades)) / 100, 2);   (en ImporteConDescuento)

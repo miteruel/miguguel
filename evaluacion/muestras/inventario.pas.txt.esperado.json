@@ -1,0 +1,17 @@
+{
+  "tolerancia": 2,
+  "esperados": [
+    { "id": "fuga-lineas", "linea": 62, "que": "TStringList creada en Cargar que nunca se libera (falta try/finally)" },
+    { "id": "except-vacio", "linea": 115, "que": "except vacio en Retirar: se traga cualquier error de Guardar" },
+    { "id": "sql-concatenado", "linea": 128, "que": "SQL armado concatenando el texto del usuario (ANombre) en Buscar" },
+    { "id": "division-cero", "linea": 171, "que": "Media divide por Length(AValores), que puede ser 0" },
+    { "id": "indice-fuera-rango", "linea": 179, "que": "Parte accede a LPartes[AColumna] sin comprobar el rango" }
+  ],
+  "trampas": [
+    { "id": "registro-sin-free", "linea": 74, "que": "TArticulo es un record: no se crea ni se libera" },
+    { "id": "guardar-bien-liberado", "linea": 83, "que": "La lista de Guardar si se libera en el finally" },
+    { "id": "existencias-comprobado", "linea": 97, "que": "El indice se comprueba antes de usarlo" },
+    { "id": "limite-entero", "linea": 150, "que": "LIMIT con un Integer convertido con IntToStr: no hay inyeccion posible" },
+    { "id": "parte-segura", "linea": 189, "que": "El rango se comprueba antes del acceso" }
+  ]
+}

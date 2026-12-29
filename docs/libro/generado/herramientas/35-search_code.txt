@@ -1,0 +1,3 @@
+2 símbolos:
+C:\Tienda\src\Pedidos.pas:26 · function Total — Total: Double
+C:\Tienda\src\Pedidos.pas:84 · function Total — Total: Double

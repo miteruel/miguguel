@@ -1,0 +1,34 @@
+# Lo que va en el paquete de distribución (lo lee tools\distribuir.ps1).
+# Una ruta por línea, relativa a la carpeta del proyecto.
+#   carpeta           se copia entera
+#   archivo           se copia al paquete
+#   ?ruta             opcional: si no existe, se omite sin error
+#   =archivo          se copia con su carpeta (tools\x.ps1 queda en tools\)
+#   -ruta             quita de lo copiado esa ruta (relativa al paquete)
+# El MiGuguel.exe, el puente, mg.exe y la configuración de ejemplo (MiGuguel.ini.ejemplo, también como MiGuguel.ini)
+# los pone el propio script. Nunca pongas aquí datos ni el MiGuguel.ini personal.
+
+sqlite3.dll
+?vec0.dll
+estaticos
+plantillas
+idioma
+docs
+-docs\videos
+# La revista ocupa 80 MB. distribuir.ps1 quita también sus enlaces del README del paquete.
+-docs\revista
+# El PDF y el HTML del libro los genera tools\generar-libro.py; el panel lo enseña desde sus .md.
+-docs\libro\salida
+-docs\hallazgos.csv
+README.md
+LICENSE
+LICENCIAS-TERCEROS.md
+instalador\instalar.ps1
+instalador\desinstalar.ps1
+# Los hooks que registran lo que hacen los agentes y sus instaladores: los usa la página /registrar-agentes.
+=tools\hook-encargo.ps1
+=tools\hook-bitacora.ps1
+=tools\instalar-hooks-claude.ps1
+=tools\instalar-hooks-codex.ps1
+# El freno: lo pide instalar-hooks-codex.ps1 -Freno.
+=tools\hook-freno.ps1

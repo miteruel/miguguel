@@ -1,0 +1,11 @@
+Herramientas para «voy a cambiar la firma de una rutina y quiero saber a quién rompo», de más a menos adecuada:
+- rastro_rutina: Cómo ha cambiado la firma de una rutina en las indexaciones guardadas, y cuándo.
+- buscar_firma: Rutinas cuya firma contiene un texto: parte del nombre, un tipo de parámetro o el tipo que devuelven.
+- aridad_llamadas: Llamadas a rutinas con distinto número de argumentos que su firma actual: un cambio de firma que no se propagó.
+- diff_semantico: Resume los cambios sin confirmar de los archivos .pas por rutina, no por línea: cuáles son nuevas, quitadas, con la firma o el cuerpo cambiado, movidas de unidad (mismo cuerpo) o renombra…
+- pureza_rutinas [escribe]: Dice si cada rutina de los .pas de un trabajo es pura (solo usa sus parámetros), lee_estado (lee campos, globales, reloj, ficheros o la base sin cambiarlos) o efectos (cambia algo de fuer…
+- cobertura_de_cambio: De las rutinas tocadas en los archivos .pas sin confirmar (las de diff_semantico), dice cuáles no nombra ninguna prueba de tests\.
+- impacto_cambios: Impacto de archivos .pas editados que aún no están indexados: sus rutinas, quién las usa y qué tests las nombran.
+- copias_entre_proyectos: Pares de archivos de dos trabajos visibles distintos con rutinas idénticas en nombre, firma y longitud: copias de librerías propias.
+Es una coincidencia por palabras: si no ves la que buscas, describe la tarea de otra forma.
+Si alguna no está en tu lista de herramientas: ayuda_herramienta(nombre) da sus parámetros y usar(herramienta, argumentos) la ejecuta.

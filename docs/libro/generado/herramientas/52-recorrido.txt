@@ -1,0 +1,6 @@
+## Paso 4 de 5: Deuda estructural
+1 grupos en ciclo, entre ellos: Clientes, Pedidos.
+
+**Pregunta:** ¿Qué ciclo romperías primero, y qué dependencia moverías para hacerlo?
+
+Siguiente: recorrido con step=5.

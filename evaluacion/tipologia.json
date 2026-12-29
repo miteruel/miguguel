@@ -1,0 +1,22 @@
+{
+  "tipos": [
+    { "id": "fuga_recurso", "descripcion": "Un objeto o recurso se crea y no se libera, o se libera sin try/finally y se pierde si hay una excepción." },
+    { "id": "nil_sin_comprobar", "descripcion": "Se usa un objeto o referencia que puede ser nil o no estar creado." },
+    { "id": "indice_fuera_rango", "descripcion": "Un índice, un Copy o un acceso a array o lista puede salirse del rango porque no se comprueba antes." },
+    { "id": "division_cero", "descripcion": "Se divide por un valor que puede valer cero." },
+    { "id": "sql_concatenado", "descripcion": "Una consulta SQL se arma concatenando valores, con riesgo de inyección o de SQL inválido." },
+    { "id": "excepcion_tragada", "descripcion": "Un except vacío o demasiado genérico oculta el error real." },
+    { "id": "logica", "descripcion": "Una condición mal agrupada o un cálculo incorrecto da un resultado erróneo." },
+    { "id": "desbordamiento", "descripcion": "Un entero se desborda o una conversión pierde datos." },
+    { "id": "concurrencia", "descripcion": "Un problema con cerrojos, hilos o acceso compartido a un recurso." },
+    { "id": "validacion_entrada", "descripcion": "Datos externos o del usuario se usan sin validarlos bien." },
+    { "id": "rendimiento", "descripcion": "Un coste innecesario, como un bucle cuadrático o trabajo repetido." },
+    { "id": "estilo", "descripcion": "No es un error: legibilidad, un patrón mejorable o código frágil sin fallo concreto." },
+    { "id": "otro", "descripcion": "Ninguno de los tipos anteriores." }
+  ],
+  "gravedades": [
+    { "id": "info", "descripcion": "Detalle menor: no rompe nada; mejora de legibilidad o de mantenimiento." },
+    { "id": "aviso", "descripcion": "Puede dar un resultado incorrecto o un problema en casos concretos, sin romper el programa." },
+    { "id": "grave", "descripcion": "Puede romper el programa, perder o corromper datos, o abrir un agujero de seguridad." }
+  ]
+}

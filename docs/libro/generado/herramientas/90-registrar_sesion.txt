@@ -1,0 +1,1 @@
+Sesión «codex-tienda» registrada. Úsala como «from» al enviar y como «name» al leer_buzon. Tu token es «<token de 64 caracteres>»: guárdalo y pásalo como «token» en cada enviar y leer_buzon. Sin él, nadie más puede enviar como tú ni leer tu buzón, y tú tampoco: no se puede volver a pedir. Tus mensajes sin leer: participantes.

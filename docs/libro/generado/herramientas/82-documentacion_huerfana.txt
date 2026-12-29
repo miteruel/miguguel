@@ -1,0 +1,1 @@
+Ningún comentario cita identificadores que ya no existan.

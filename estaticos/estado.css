@@ -1,0 +1,174 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* Página /estado: tarjetas de diagnóstico. Usa las variables de app.css (tema claro y oscuro). */
+
+.estado {
+  max-width: none;
+  margin: 0 auto;
+}
+
+.estado h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 4px 0 4px;
+}
+
+/* Las tarjetas cortas se reparten en columnas y cada una sube hasta la anterior: una alta no deja hueco al lado. */
+.estado-cuadricula {
+  columns: 3 400px;
+  column-gap: 16px;
+  margin-top: 16px;
+}
+
+.estado-cuadricula .estado-tarjeta {
+  break-inside: avoid;
+  margin: 0 0 16px;
+}
+
+/* Las largas (ajustes y configuración) van debajo, a todo el ancho. */
+.estado-ancha { margin: 16px 0; }
+
+/* Las tablas sencillas (Módulos) ocupan la tarjeta. */
+.estado-tarjeta table { width: 100%; }
+.estado-tarjeta table:not(.tabla) th { text-align: left; }
+
+.estado-tarjeta {
+  min-width: 0;
+  padding: 16px 18px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.estado-tarjeta h2 {
+  font-size: 1rem;
+  margin: 0 0 10px;
+  color: var(--texto);
+}
+
+.estado-tarjeta h3 {
+  font-size: 0.85rem;
+  color: var(--secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 16px 0 6px;
+}
+
+.estado-tarjeta .tabla {
+  box-shadow: none;
+  border-radius: 8px;
+}
+
+.estado-tarjeta .tabla th,
+.estado-tarjeta .tabla td {
+  padding: 7px 10px;
+  font-size: 0.92rem;
+}
+
+/* Las cabeceras no se parten en letras: la columna de cifras se queda con su ancho. */
+.estado-tarjeta .tabla th { white-space: nowrap; }
+
+.datos {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.dato {
+  display: grid;
+  grid-template-columns: minmax(8rem, 40%) 1fr;
+  gap: 4px 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.dato:last-child { border-bottom: 0; }
+
+.dato dt { color: var(--secundario); }
+
+.dato dd {
+  margin: 0;
+  font-weight: 500;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dato dd.ok { color: var(--acento); }
+.dato dd.aviso { color: var(--aviso-texto); }
+
+.estado-tarjeta .aviso {
+  background: var(--aviso-fondo);
+  color: var(--aviso-texto);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 10px 0 0;
+}
+
+.estado .resumen { margin: 0 0 0; }
+
+@media (max-width: 720px) {
+  .estado-tarjeta { padding: 14px; }
+
+  .dato {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* Las tablas de esta página siguen siendo tablas en el móvil (no tarjetas como en Trabajos). */
+  .estado .tabla,
+  .estado .tabla tbody,
+  .estado .tabla tr,
+  .estado .tabla td,
+  .estado .tabla th {
+    display: revert;
+  }
+
+  .estado .tabla thead { display: revert; }
+  .estado .tabla tr {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .estado .tabla td::before { content: none; }
+  .estado .tabla td { padding: 6px 8px; }
+}
+
+/* Tarjeta de Salud: la etiqueta no se parte palabra a palabra y el motivo ocupa el resto, partiéndose si es largo.
+ * Las tablas de las tarjetas no imponen el ancho mínimo general de .tabla: se ajustan a la tarjeta. */
+.estado-tarjeta .tabla { min-width: 0; }
+.estado .estado-tarjeta .tabla.salud td:first-child { white-space: nowrap; width: 1%; }
+.estado .estado-tarjeta .tabla.salud td:last-child { width: auto; overflow-wrap: break-word; }
+
+/* Configuración de MiGuguel.ini: los campos de texto no se salen de la tarjeta. */
+.ajuste-claves .campo input[type="text"],
+.ajuste-claves .campo input[type="password"],
+.ajuste-claves .campo input[type="number"],
+.ajuste-claves .campo select {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Cada grupo de claves, en tantas columnas como quepan. */
+.grupo-claves {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 14px 28px;
+}
+.grupo-claves .campo { min-width: 0; }
+.grupo-claves .campo .meta { margin: 3px 0 0; }
+.ajuste-claves h3 { padding-top: 14px; border-top: 1px solid var(--borde); }
+.ajuste-claves > button { margin-top: 18px; }
+
+/* Ajustes en marcha: cada formulario es una franja, con sus campos en fila. */
+.ajustes-interruptores { display: flex; flex-wrap: wrap; gap: 0 36px; }
+.estado-ancha > .ajuste, .ajustes-interruptores .ajuste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 0;
+}
+.estado-ancha > .ajuste { border-top: 1px solid var(--borde); }

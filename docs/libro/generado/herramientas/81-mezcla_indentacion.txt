@@ -1,0 +1,1 @@
+Ningún archivo mezcla tabuladores y espacios en la sangría.

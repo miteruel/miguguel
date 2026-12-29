@@ -1,0 +1,9 @@
+Antes de cambiar C:\Tienda\src\Redondeo.pas
+Riesgo: medio. Lo usan 4 archivos de código. No hay unidades de tests que la usen.
+Usos en código: 4 archivos; en tests: 0.
+  - Descuentos
+  - Pedidos
+  - Producto
+  - Tienda.dpr
+Decisiones previas: 1. La última: Se redondea a dos decimales por una norma contable: no cambiar sin hablarlo con administración.
+Ningún archivo cambia junto con él de forma repetida.

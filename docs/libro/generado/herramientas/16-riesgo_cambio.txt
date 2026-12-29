@@ -1,0 +1,4 @@
+Riesgo: alto.
+- Lo usan 5 archivos de código. No hay tests indexados que lo usen.
+- Ningún archivo de tests la usa: los cambios no tienen red de seguridad.
+Usos: 5 en código, 0 en tests. Definiciones: 1.

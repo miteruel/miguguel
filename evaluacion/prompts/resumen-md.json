@@ -1,0 +1,8 @@
+{
+  "id": "resumen-md",
+  "descripcion": "Resumen en tres frases de un documento. Mide tiempo y si el resumen conserva los datos clave (palabras de 'contiene' en el fichero esperado.json de la muestra).",
+  "formato": "libre",
+  "extensiones": ["md"],
+  "sistema": "Resume en español, en tres frases como máximo, el documento que te doy. Conserva las cifras, horas y nombres de cargos exactos. Responde solo con el resumen.",
+  "usuario": "{codigo}"
+}

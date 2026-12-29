@@ -1,0 +1,1 @@
+Nada urgente en «tienda». - Antes de dar algo por terminado: comprobar_cambio sobre cada archivo editado y puerta_de_commit antes del commit.

@@ -1,0 +1,2 @@
+Archivados 1 archivo(s) en C:\Tienda\_Archivados (registro: movimientos.txt). Para deshacerlo: desarchivar_archivos con las rutas originales. Reindexa el trabajo para quitarlos del índice.
+- mover C:\Tienda\src\Muerto.pas -> C:\Tienda\_Archivados\src\Muerto.pas

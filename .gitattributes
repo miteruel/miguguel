@@ -1,2 +1,31 @@
-# Auto detect text files and perform LF normalization
+# Finales de línea: el repositorio guarda LF y la copia de trabajo usa CRLF (Windows y Delphi).
+# Así no se mezclan finales de línea aunque una herramienta escriba LF.
 * text=auto
+
+*.pas    text eol=crlf
+*.dpr    text eol=crlf
+*.dpk    text eol=crlf
+*.dproj  text eol=crlf
+*.dfm    text eol=crlf
+*.fmx    text eol=crlf
+*.inc    text eol=crlf
+*.cmd    text eol=crlf
+*.bat    text eol=crlf
+*.ps1    text eol=crlf
+*.html   text eol=crlf
+*.css    text eol=crlf
+*.js     text eol=crlf
+*.json   text eol=crlf
+*.md     text eol=crlf
+*.ini    text eol=crlf
+*.txt    text eol=crlf
+
+*.dll    binary
+*.exe    binary
+*.res    binary
+*.ico    binary
+*.png    binary
+*.jpg    binary
+*.pdf    binary
+*.db     binary
+*.zip    binary

@@ -1,0 +1,5 @@
+1 archivos con coincidencias:
+C:\Tienda\src\Descuentos.pas
+  9: function PorcentajeDescuento(AUnidades: Integer): Integer;   (en PorcentajeDescuento)
+  20: function PorcentajeDescuento(AUnidades: Integer): Integer;   (en PorcentajeDescuento)
+  36: Result := Redondear(AProducto.PrecioConIva * AUnidades * (100 - PorcentajeDescuento(AUnidades)) / 100, 2);   (en ImporteConDescuento)

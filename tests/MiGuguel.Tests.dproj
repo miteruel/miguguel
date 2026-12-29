@@ -1,0 +1,98 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{8E4B1D27-3A5F-4C6B-B2D9-71F0A6C3E845}</ProjectGuid>
+        <MainSource>MiGuguel.Tests.dpr</MainSource>
+        <ProjectVersion>20.3</ProjectVersion>
+        <FrameworkType>None</FrameworkType>
+        <Base>True</Base>
+        <Config Condition="'$(Config)'==''">Debug</Config>
+        <Platform Condition="'$(Platform)'==''">Win64</Platform>
+        <TargetedPlatforms>2</TargetedPlatforms>
+        <AppType>Console</AppType>
+        <ProjectName Condition="'$(ProjectName)'==''">MiGuguel.Tests</ProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>True</Base>
+        <Base_Win64>true</Base_Win64>
+        <CfgParent>Base</CfgParent>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Debug' or '$(Cfg_1)'!=''">
+        <Base>True</Base>
+        <Cfg_1>true</Cfg_1>
+        <Cfg_1_Win64>true</Cfg_1_Win64>
+        <CfgParent>Base</CfgParent>
+        <DCC_Optimize>false</DCC_Optimize>
+        <DCC_DebugInformation>true</DCC_DebugInformation>
+        <DCC_Define>DEBUG;$(DCC_Define)</DCC_Define>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base)'!=''">
+        <DCC_ExeOutput>.</DCC_ExeOutput>
+        <DCC_DcuOutput>..\dcu\tests\$(Platform)\$(Config)</DCC_DcuOutput>
+        <DCC_Hints>true</DCC_Hints>
+        <DCC_Warnings>true</DCC_Warnings>
+    </PropertyGroup>
+    <ItemGroup>
+        <DCCReference Include="MiGuguel.Tests.dpr"/>
+        <DCCReference Include="MiGuguel.Tests.Configuracion.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Datos.pas"/>
+        <DCCReference Include="..\src\Nucleo\MiGuguel.Nucleo.Configuracion.pas"/>
+        <DCCReference Include="..\src\Nucleo\MiGuguel.Nucleo.Registro.pas"/>
+        <DCCReference Include="..\src\Datos\MiGuguel.Datos.Conexion.pas"/>
+        <DCCReference Include="..\src\Datos\MiGuguel.Datos.Esquema.pas"/>
+        <DCCReference Include="..\src\Datos\MiGuguel.Datos.Migraciones.pas"/>
+        <DCCReference Include="..\src\Datos\MiGuguel.Datos.Trabajos.pas"/>
+        <DCCReference Include="..\src\Datos\MiGuguel.Datos.TrabajosJson.pas"/>
+        <DCCReference Include="..\src\Nucleo\MiGuguel.Nucleo.Formato.pas"/>
+        <DCCReference Include="..\src\Nucleo\MiGuguel.Nucleo.Listas.pas"/>
+        <DCCReference Include="..\src\Nucleo\MiGuguel.Nucleo.Rutas.pas"/>
+        <DCCReference Include="..\src\Nucleo\MiGuguel.Nucleo.Subpalabras.pas"/>
+        <DCCReference Include="..\src\Indexador\MiGuguel.Indexador.Codificacion.pas"/>
+        <DCCReference Include="..\src\Indexador\MiGuguel.Indexador.Exclusiones.pas"/>
+        <DCCReference Include="..\src\Indexador\MiGuguel.Indexador.Motor.pas"/>
+        <DCCReference Include="..\src\Parsers\MiGuguel.Parsers.Interfaz.pas"/>
+        <DCCReference Include="..\src\Parsers\MiGuguel.Parsers.Pascal.Lexer.pas"/>
+        <DCCReference Include="..\src\Parsers\MiGuguel.Parsers.Pascal.pas"/>
+        <DCCReference Include="..\src\Parsers\MiGuguel.Parsers.Registro.pas"/>
+        <DCCReference Include="..\src\Parsers\MiGuguel.Parsers.Texto.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Utilidades.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Exportacion.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Api.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Pascal.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Visor.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Resaltado.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Pendientes.pas"/>
+        <DCCReference Include="MiGuguel.Tests.TrabajosJson.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Sugerir.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Firmas.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Lectura.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Red.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Copias.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Indexador.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Estado.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Explorar.pas"/>
+        <DCCReference Include="MiGuguel.Tests.Registro.pas"/>
+        <BuildConfiguration Include="Base">
+            <Key>Base</Key>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Debug">
+            <Key>Cfg_1</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+    </ItemGroup>
+    <Import Project="$(BDS)\bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\bin\CodeGear.Delphi.Targets')"/>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType>Console</Borland.ProjectType>
+        <BorlandProject>
+            <Delphi.Personality>
+                <Source>
+                    <Source Name="MainSource">MiGuguel.Tests.dpr</Source>
+                </Source>
+            </Delphi.Personality>
+            <Platforms>
+                <Platform value="Win64">True</Platform>
+            </Platforms>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+</Project>

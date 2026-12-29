@@ -1,0 +1,4 @@
+Archivo: C:\Tienda\src\Redondeo.pas
+Trabajo: tienda (indexado 2026-01-01 00:00)
+Estado: ha cambiado desde la última indexación.
+Las demás herramientas usan el índice: reindexa el trabajo «tienda» antes de confiar en ellas.

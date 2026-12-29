@@ -1,0 +1,1 @@
+- C:\Tienda\src\Pedidos.pas · AnadirLinea: Demasiada sangría: dividir en dos rutinas cuando se toque. [refactor, pendiente]

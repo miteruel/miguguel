@@ -1,0 +1,29 @@
+unit Clientes;
+
+// Un cliente y su último pedido. Junto con Pedidos forma un ciclo de dependencias a propósito.
+
+interface
+
+uses
+  Pedidos;
+
+type
+  TCliente = class
+  strict private
+    FNombre: string;
+    FUltimoPedido: TPedido;
+  public
+    constructor Create(const ANombre: string);
+    property Nombre: string read FNombre;
+    property UltimoPedido: TPedido read FUltimoPedido write FUltimoPedido;
+  end;
+
+implementation
+
+constructor TCliente.Create(const ANombre: string);
+begin
+  inherited Create;
+  FNombre := ANombre;
+end;
+
+end.

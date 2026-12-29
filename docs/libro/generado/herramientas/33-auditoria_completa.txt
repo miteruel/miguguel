@@ -1,0 +1,18 @@
+# Auditoría de tienda
+
+Informe completo (5040 caracteres) guardado en: C:\MiGuguel-demo\bin\datos\auditorias\auditoria-1-20260101-000000.md
+Léelo por partes, o llama a la herramienta de un apartado para ver solo ese.
+
+- bloques_comentados: Bloques comentados con pinta de código: (1 líneas más)
+- excepciones_vacias: Excepciones que se tragan sin registrar: (1 líneas más)
+- cadenas_heredadas: Sin hallazgos: Tipos de cadena heredados (AnsiString, WideString, AnsiChar).
+- anidamiento: Rutinas muy anidadas (niveles de sangría, de más a menos): (1 líneas más)
+- aridad_llamadas: Llamadas con distinto número de argumentos que la firma actual (posible cambio sin propagar): (1 líneas más)
+- mezcla_indentacion: Ningún archivo mezcla tabuladores y espacios en la sangría.
+- sin_prueba: Unidades sin ningún test que nombre sus rutinas (una pista, no un veredicto): (8 líneas más)
+- constantes_repetidas: Valores repetidos en varias unidades: candidatos a constante con nombre: (2 líneas más)
+- unidades_dios: Ninguna unidad tiene tantas rutinas y de tantos tipos como para llamarla «dios».
+- nombres_mejorables: No hay nombres genéricos muy usados.
+- codigo_dificil: Puntuación: 1 por cada 10 líneas (máx. 10), 1 por cada 5 usos (máx. 5) y 5 si es larga y nadie la ha anotado. (20 líneas más)
+- muertas_confianza: 5 rutinas sin usos aparentes (se muestran de la confianza más alta a la más baja): (5 líneas más)
+- acoplamiento: 1. Pedidos: la usan 3, usa 6 (8 líneas más)

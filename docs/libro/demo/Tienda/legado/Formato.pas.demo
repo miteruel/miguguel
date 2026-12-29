@@ -1,0 +1,18 @@
+unit Formato;
+
+interface
+
+/// <summary>Un importe con dos decimales y el símbolo del euro.</summary>
+function FormatoPrecio(AImporte: Double): string;
+
+implementation
+
+uses
+  System.SysUtils;
+
+function FormatoPrecio(AImporte: Double): string;
+begin
+  Result := FormatFloat('#,##0.00', AImporte) + ' €';
+end;
+
+end.

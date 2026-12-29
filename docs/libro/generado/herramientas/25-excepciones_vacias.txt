@@ -1,0 +1,2 @@
+Excepciones que se tragan sin registrar:
+- C:\Tienda\src\Pedidos.pas:110 · except que no registra ni relanza el error

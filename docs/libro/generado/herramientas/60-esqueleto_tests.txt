@@ -1,0 +1,9 @@
+// Esqueleto para «Descuentos». Los nombres vienen de las rutinas indexadas, no de su comportamiento:
+// escribe cada prueba antes de darla por buena. Añade DUnitX.TestFramework a la cláusula uses.
+
+[TestFixture]
+TTestsDescuentos = class
+public
+  [Test] procedure Test_PorcentajeDescuento;
+  [Test] procedure Test_ImporteConDescuento;
+end;

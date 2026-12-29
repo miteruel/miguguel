@@ -1,0 +1,6 @@
+## Paso 2 de 5: Puntos de entrada
+Nadie las usa, así que son el punto de partida: Datos, FormaPedido, Formato.
+
+**Pregunta:** ¿Cuál de estas unidades llama al resto, y cómo lo has deducido?
+
+Siguiente: recorrido con step=3.

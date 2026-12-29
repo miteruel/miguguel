@@ -1,0 +1,11 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* Exportar / importar trabajos (plantillas\trabajos.html). */
+.json-trabajos { margin-top: 24px; }
+.json-trabajos summary { cursor: pointer; font-weight: 600; }
+.json-trabajos textarea { width: 100%; box-sizing: border-box; min-height: 8rem; font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: .85rem; padding: .5rem .75rem; border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); color: var(--texto); resize: vertical; }
+.json-trabajos form label { display: block; margin: .6rem 0 .25rem; }
+.json-trabajos input[type="file"] { max-width: 100%; }
+.informe-importacion ul { padding-left: 1.2rem; }
+.informe-importacion .omitidos li { color: var(--peligro); }
+.json-trabajos .boton-enlace { display: inline-block; padding: .35rem .8rem; border: 1px solid var(--borde); border-radius: 8px; text-decoration: none; }
+.json-trabajos .boton-enlace:hover { border-color: var(--acento); background: var(--acento-suave); }

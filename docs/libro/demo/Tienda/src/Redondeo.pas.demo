@@ -1,0 +1,18 @@
+unit Redondeo;
+
+interface
+
+/// <summary>Redondea AValor a ADecimales cifras decimales.</summary>
+function Redondear(AValor: Double; ADecimales: Integer): Double;
+
+implementation
+
+uses
+  System.Math;
+
+function Redondear(AValor: Double; ADecimales: Integer): Double;
+begin
+  Result := RoundTo(AValor, -ADecimales);
+end;
+
+end.

@@ -1,0 +1,4 @@
+## Paso 5 de 5: Decisiones previas
+Todavía no hay decisiones registradas en este proyecto.
+
+**Pregunta:** ¿Hay alguna decisión que no entiendas? Pregúntala antes de tocar ese código.

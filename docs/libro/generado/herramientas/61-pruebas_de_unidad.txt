@@ -1,0 +1,4 @@
+Pruebas que usan «Pedidos»:
+- C:\Tienda\tests\PruebasPedidos.pas
+MiGuguel no guarda el resultado de las pruebas: para saber si pasan, ejecuta probar.cmd.
+Unidades que la usan en total: 4

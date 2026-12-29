@@ -1,0 +1,30 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* Términos de búsqueda marcados dentro de líneas de código Pascal (resultados de contenido, usos y por ejemplo).
+   La marca va sobre los spans de sintaxis: en claro, un amarillo translúcido; en oscuro, un fondo claro
+   translúcido (el azul de palabras reservadas no se lee sobre amarillo oscuro) con un subrayado ámbar. */
+:root {
+  --marca-codigo: rgba(253, 226, 147, 0.55);
+  --marca-codigo-borde: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --marca-codigo: rgba(230, 232, 238, 0.2);
+    --marca-codigo-borde: #ffc440;
+  }
+}
+
+:root[data-theme="dark"] {
+  --marca-codigo: rgba(230, 232, 238, 0.2);
+  --marca-codigo-borde: #ffc440;
+}
+
+.lineas mark {
+  background: var(--marca-codigo);
+  box-shadow: inset 0 -2px 0 var(--marca-codigo-borde);
+}
+
+/* Los comentarios van en cursiva y gris; dentro de una marca se leen mejor con el color normal del texto. */
+.lineas .pas-cm mark {
+  color: var(--texto);
+}

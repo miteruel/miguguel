@@ -1,0 +1,7 @@
+# Modelos de Ollama que evalua tools\evaluar-modelos.ps1 (uno por linea; las lineas con # se ignoran).
+# Con -Modelos en la linea de comandos se usan esos en su lugar.
+gemma4:e4b
+granite4.2
+deepcoder
+gpt-oss
+qwen3.8

@@ -1,0 +1,3 @@
+## C:\Tienda\src\FormaPedido.dfm
+- btnAceptarClick → C:\Tienda\src\FormaPedido.pas:16
+- btnCancelarClick → (sin manejador: el evento apunta a código que no existe)

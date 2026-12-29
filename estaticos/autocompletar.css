@@ -1,0 +1,63 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* MiGuguel: lista de sugerencias del campo de búsqueda (autocompletar.js). Usa las variables de app.css. */
+
+.autocompletar {
+  position: absolute;
+  z-index: 60;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-height: min(320px, 60vh);
+  overflow-y: auto;
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+  box-sizing: border-box;
+}
+
+.autocompletar[hidden] {
+  display: none;
+}
+
+.autocompletar-opcion {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.autocompletar-opcion:hover,
+.autocompletar-opcion.activa {
+  background: var(--acento-suave);
+}
+
+.autocompletar-nombre {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--mono, ui-monospace, Consolas, monospace);
+  font-size: 0.9rem;
+}
+
+.autocompletar-nombre strong {
+  font-weight: 700;
+  color: var(--acento);
+}
+
+.autocompletar-tipo {
+  flex: none;
+  font-size: 0.75rem;
+  color: var(--secundario);
+}
+
+@media (max-width: 480px) {
+  .autocompletar-opcion {
+    min-height: 40px;
+  }
+}

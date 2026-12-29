@@ -1,0 +1,4 @@
+# Contexto de build: solo lo que copia docker/Dockerfile (el paquete ya compilado y los scripts de docker).
+*
+!paquete
+!docker

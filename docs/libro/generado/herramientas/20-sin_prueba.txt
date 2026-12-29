@@ -1,0 +1,9 @@
+Unidades sin ningún test que nombre sus rutinas (una pista, no un veredicto):
+- C:\Tienda\src\Datos.pas · 4 símbolos
+- C:\Tienda\src\Descuentos.pas · 4 símbolos
+- C:\Tienda\src\FormaPedido.pas · 3 símbolos
+- C:\Tienda\legado\Formato.pas · 2 símbolos
+- C:\Tienda\src\Formato.pas · 2 símbolos
+- C:\Tienda\src\Muerto.pas · 2 símbolos
+- C:\Tienda\src\Redondeo.pas · 2 símbolos
+- C:\Tienda\src\Clientes.pas · 1 símbolos

@@ -1,0 +1,153 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* MiGuguel: búsquedas recientes y guardadas (busquedas.js). Usa las variables de app.css. */
+
+[hidden] { display: none !important; }
+
+/* Panel «Recientes y guardadas» */
+.busquedas,
+.busquedas-contenedor {
+  margin: 18px 0;
+  text-align: left;
+}
+
+.busquedas {
+  display: grid;
+  gap: 18px;
+}
+
+.busquedas .vacio { padding: 8px 0 4px; text-align: left; }
+.busquedas .vacio code { font-size: 0.9em; }
+
+.busquedas-grupo h2 {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--secundario);
+}
+
+.busquedas-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.busquedas-cabecera h2 { margin: 0 0 8px; }
+
+.busquedas-borrar {
+  min-height: 32px;
+  margin: 0 0 8px;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+.busquedas-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.busqueda-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding-right: 6px;
+}
+
+.busqueda-enlace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  color: var(--texto);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.busqueda-enlace:hover .busqueda-titulo { color: var(--acento); }
+
+.busqueda-titulo { font-weight: 500; }
+
+.busqueda-detalle {
+  font-size: 0.8rem;
+  color: var(--secundario);
+}
+
+.busqueda-item button {
+  min-height: 32px;
+  margin: 0;
+  padding: 4px 10px;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.busquedas-vacia {
+  margin: 0;
+  color: var(--secundario);
+  font-size: 0.9rem;
+}
+
+/* Botón «Guardar» junto al buscador */
+.guardar-busqueda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0 0 12px;
+}
+
+.guardar-busqueda .guardar-boton {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.guardar-nombre {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.guardar-nombre input {
+  flex: 1 1 180px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+
+.guardar-nombre input:focus {
+  border-color: var(--acento);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--acento-suave);
+}
+
+.guardar-nombre button { margin: 0; }
+
+.guardar-aviso {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--secundario);
+}
+
+@media (max-width: 720px) {
+  .guardar-nombre { flex-basis: 100%; }
+  .guardar-nombre input { flex-basis: 100%; }
+  .busqueda-enlace { padding: 10px; }
+}

@@ -1,0 +1,22 @@
+// Copyright: Antonio Alcazar Ruiz 2026
+package MiGuguelIDE;
+
+{$DESCRIPTION 'MiGuguel'}
+{$LIBSUFFIX AUTO}
+{$DESIGNONLY}
+{$IMPLICITBUILD OFF}
+
+requires
+  rtl,
+  vcl,
+  designide;
+
+contains
+  MiGuguel.Ide.Datos in 'MiGuguel.Ide.Datos.pas',
+  MiGuguel.Ide.Ajustes in 'MiGuguel.Ide.Ajustes.pas',
+  MiGuguel.Ide.Plantillas in 'MiGuguel.Ide.Plantillas.pas',
+  MiGuguel.Ide.Cliente in 'MiGuguel.Ide.Cliente.pas',
+  MiGuguel.Ide.Marco in 'MiGuguel.Ide.Marco.pas' {MarcoMiGuguel: TFrame},
+  MiGuguel.Ide.Registro in 'MiGuguel.Ide.Registro.pas';
+
+end.

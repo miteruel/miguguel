@@ -1,0 +1,50 @@
+@LayoutPage "layout.html"
+<main class="trabajos">
+  <header class="cabecera">
+    <a href="/" class="marca"><img src="/estaticos/logo.svg" alt="" width="26" height="26"> <span class="logo-colores"><span>Mi</span><span>Gu</span><span>gu</span><span>El</span></span></a> <span class="separador">›</span> <strong>{{t:Trabajos}}</strong>
+    <span class="separador">·</span> <!--ENLACE_ATENCION--><a href="/buscar">{{t:Buscar}}</a> · <a href="/manual">{{t:Manual}}</a> · <a href="/estado">{{t:Estado}}</a> · <a href="/tareas"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 12h6M9 16h6"/></svg> {{t:Tareas}}</a> · <a href="/herramientas">{{t:Herramientas}}</a>
+  </header>
+  <div class="barra">
+    <button hx-get="/trabajos/nuevo" hx-target="#formulario" hx-swap="innerHTML">{{t:Nuevo trabajo}}</button>
+    <form method="post" action="/trabajos/pausar-todos" style="display:inline"><button type="submit">{{t:Pausar todos}}</button></form>
+    <form method="post" action="/trabajos/reanudar-todos" style="display:inline"><button type="submit">{{t:Reanudar todos}}</button></form>
+    <label class="casilla" title="{{t:Marcada: solo los trabajos que aparecen en las búsquedas. Sin marcar: todos, también los ocultos en búsquedas.}}"><input type="checkbox" id="solo-visibles"> {{t:Ver solo visibles}}</label>
+    <label class="casilla" title="{{t:Marcada: solo los trabajos que ya tienen algún resumen de unidad guardado. Sin marcar: todos.}}"><input type="checkbox" id="con-resumenes"> {{t:Ver solo con resúmenes}}</label>
+  </div>
+  <script>
+    (function () {
+      // Filtros en el navegador: las filas llevan las clases «oculta» y «sin-resumenes», y la lista se recarga sola, así que
+      // las casillas viven fuera de ella. Se recuerda la elección (si localStorage no está disponible, funciona igual).
+      var principal = document.querySelector('main.trabajos');
+      if (!principal) return;
+      ['solo-visibles', 'con-resumenes'].forEach(function (nombre) {
+        var caja = document.getElementById(nombre), clave = 'miguguel.trabajos.' + nombre;
+        function aplicar() { principal.classList.toggle(nombre, caja.checked); }
+        try { caja.checked = window.localStorage.getItem(clave) === '1'; } catch (e) {}
+        aplicar();
+        caja.addEventListener('change', function () {
+          aplicar();
+          try { window.localStorage.setItem(clave, caja.checked ? '1' : '0'); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+  <div id="formulario"></div>
+  <div id="mensaje"></div>
+  <div id="lista-trabajos" hx-get="/trabajos/lista" hx-trigger="load" hx-target="this" hx-swap="outerHTML">
+    <p class="cargando">{{t:Cargando trabajos…}}</p>
+  </div>
+  <details class="json-trabajos">
+    <summary>{{t:Exportar / importar trabajos (JSON)}}</summary>
+    <p>{{t:Lleva la configuración de los trabajos a otro equipo o recupérala tras borrar la base de datos. Solo se guarda la configuración, no el índice. Al importar no se indexa nada: después pulsa «Indexar» en cada trabajo.}}</p>
+    <p><a href="/trabajos/exportar" class="boton-enlace">{{t:Descargar miguguel-trabajos.json}}</a></p>
+    <form hx-post="/trabajos/importar" hx-target="#importar-resultado" hx-swap="innerHTML">
+      <label for="importar-archivo">{{t:Cargar un archivo JSON}}</label>
+      <input type="file" id="importar-archivo" accept=".json,application/json">
+      <label for="importar-texto">{{t:o pegar el contenido}}</label>
+      <textarea id="importar-texto" name="datos" rows="8" spellcheck="false" placeholder="{{t:Pega aquí el contenido de miguguel-trabajos.json}}"></textarea>
+      <p><button type="submit">{{t:Importar}}</button></p>
+    </form>
+    <div id="importar-resultado"></div>
+  </details>
+</main>

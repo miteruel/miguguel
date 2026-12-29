@@ -1,0 +1,23 @@
+# Política de copias de seguridad
+
+Este documento es una muestra de evaluación de modelos. Describe, con datos concretos, cómo se hacen y se conservan las copias de seguridad de una oficina pequeña.
+
+## Qué se copia
+
+Se copian la base de datos de contabilidad, la carpeta de documentos compartidos y la configuración del servidor de correo. Los equipos personales no se copian: su contenido debe guardarse en la carpeta compartida.
+
+## Cuándo se hace
+
+La copia completa se hace cada noche a las 02:30. Los domingos, además, se hace una copia mensual de referencia si es el primer domingo del mes. La copia nocturna no debe pasar de 90 minutos; si tarda más, se avisa al responsable de sistemas.
+
+## Cuánto se conserva
+
+Se conservan 14 copias diarias y 6 mensuales. Las copias más antiguas se borran automáticamente al crear la siguiente. Nunca se conserva menos de una copia semanal aunque falle el borrado.
+
+## Cómo se protege
+
+Todas las copias se cifran con AES-256 antes de salir del servidor. La clave la custodia la gerencia en un sobre cerrado; el responsable de sistemas no la conoce. Las copias se guardan en un disco externo y, una vez al mes, una de ellas se lleva fuera de la oficina.
+
+## Restauración
+
+Una restauración solo puede hacerla el responsable de sistemas y necesita la aprobación escrita de la gerencia. Cada trimestre se prueba restaurar una copia elegida al azar en un equipo de pruebas y se anota el resultado. Si una prueba falla, se repite el mismo día con la copia anterior.

@@ -1,0 +1,79 @@
+# Salidas de compilación
+/dcu/
+__history/
+__recovery/
+*.exe
+*.dcu
+*.rsm
+*.res
+*.dproj.local
+*.identcache
+*.stat
+*.~*
+
+# Distribución generada por distribuir.cmd (dist\compilado y la copia del zip que sirve la web, descargas\)
+/dist/
+/descargas/
+
+# Datos del usuario: el índice y los logs no se versionan
+/datos/
+salida*.txt
+
+# Dependencias binarias descargadas aparte (ver README)
+sqlite3.dll
+
+# Copia de MakerAI: es de terceros, se mantiene fuera del repositorio
+vendor/MakerAi-13/
+
+# Extensión sqlite-vec (binario de terceros, ver README)
+vec0.dll
+# Salidas de distribuir.cmd: contenido del paquete, zip portable e instalador
+/paquete/
+/salida/
+/release/
+/salida-instalador/
+
+# Copia de ejecución con su propia base de datos del índice (no se versiona)
+/salida-minimo/
+
+# Copias de seguridad (p. ej. MiGuguel.ini.bak que deja «Guardar en MiGuguel.ini»)
+*.bak
+
+# Archivos que mueve la función de archivar (/zombis) y salidas de consultas y prompts del usuario
+/_Archivados/
+/consultas/
+/prompts/
+
+# Proyectos que genera el IDE al abrir los ejemplos (se compilan con compilar.cmd)
+ejemplos/**/*.dproj
+
+# Mapa del enlazador (generado por el compilador) y datos que dejan los tests
+*.map
+/tests/datos/
+
+# PDF y HTML del libro (se regeneran con tools\generar-libro.py)
+/docs/libro/salida/
+
+# Resultados de la evaluacion de modelos (evaluacion\LEEME.md): se generan, no se versionan
+/evaluacion/resultados/
+
+# Resultados de los experimentos de modelos de decisión (generados por toolsxperimento-*.ps1)
+/evaluacion/decision/resultados/
+
+# Configuración personal: la plantilla versionada es MiGuguel.ini.ejemplo (copiarla a MiGuguel.ini)
+/MiGuguel.ini
+
+# Material que no entra en el repositorio (decisión del usuario): vídeos, configuración remota, registros y un proyecto aparte
+/docs/videos/
+/ejemploremotoini.ini
+/docs/hallazgos.csv
+/analizotodo/
+
+# Artefacto del IDE (registro de depuración de RAD Studio), no es código
+/MiGuguel.drc
+
+# Hooks de Codex: tools\instalar-hooks-codex.ps1 los escribe con las rutas de este equipo
+/.codex/
+
+# La extensión de Delphi compilada (ide\compilar.cmd)
+/ide/salida/

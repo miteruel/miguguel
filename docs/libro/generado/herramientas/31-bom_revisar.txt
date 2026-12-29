@@ -1,0 +1,12 @@
+10 .pas con acentos que Delphi no lee bien en «tienda»:
+- C:\Tienda\legado\Formato.pas · UTF-8 sin BOM
+- C:\Tienda\src\Clientes.pas · UTF-8 sin BOM
+- C:\Tienda\src\Datos.pas · UTF-8 sin BOM
+- C:\Tienda\src\Descuentos.pas · UTF-8 sin BOM
+- C:\Tienda\src\FormaPedido.pas · UTF-8 sin BOM
+- C:\Tienda\src\Formato.pas · UTF-8 sin BOM
+- C:\Tienda\src\Muerto.pas · UTF-8 sin BOM
+- C:\Tienda\src\Pedidos.pas · UTF-8 sin BOM
+- C:\Tienda\src\Producto.pas · UTF-8 sin BOM
+- C:\Tienda\tests\PruebasPedidos.pas · UTF-8 sin BOM
+Para corregirlos: bom_corregir con archivos (rutas separadas por «;»), modo «utf8» (BOM) o «ansi», y confirmar=1. Antes de escribir, la herramienta copia cada original.

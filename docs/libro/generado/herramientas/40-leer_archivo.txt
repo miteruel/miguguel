@@ -1,0 +1,19 @@
+src\Redondeo.pas (18 líneas)
+1: unit Redondeo;
+2: 
+3: interface
+4: 
+5: /// <summary>Redondea AValor a ADecimales cifras decimales.</summary>
+6: function Redondear(AValor: Double; ADecimales: Integer): Double;
+7: 
+8: implementation
+9: 
+10: uses
+11:   System.Math;
+12: 
+13: function Redondear(AValor: Double; ADecimales: Integer): Double;
+14: begin
+15:   Result := RoundTo(AValor, -ADecimales);
+16: end;
+17: 
+18: end.

@@ -1,0 +1,13 @@
+# Traspaso de tienda
+
+## Cambios en disco sin confirmar
+Archivos que cambiaron desde la última indexación de «tienda»: 0 (de 13 revisados).
+Se compara el contenido con el índice; no se ejecuta git. Reindexa el trabajo para actualizarlo.
+
+## Errores recientes
+Ninguno registrado.
+## Indexación
+Sin indexación en curso.
+
+## Para retomar
+Reclama con reclamar cada archivo que vayas a tocar. Antes de editar, antes_de_cambiar. Al terminar, comprobar_cambio sobre cada archivo y puerta_de_commit antes del commit.

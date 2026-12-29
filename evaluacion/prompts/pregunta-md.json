@@ -1,0 +1,8 @@
+{
+  "id": "pregunta-md",
+  "descripcion": "Pregunta concreta sobre un documento: mide si el modelo encuentra los datos y cuanto tarda en una respuesta corta.",
+  "formato": "libre",
+  "extensiones": ["md"],
+  "sistema": "Responde en español y en una sola frase, usando solo el documento que te doy. Si el documento no lo dice, contesta «no consta».",
+  "usuario": "Documento:\n{codigo}\n\nPregunta: ¿Cuántas copias diarias se conservan y quién puede hacer una restauración y con qué aprobación?"
+}

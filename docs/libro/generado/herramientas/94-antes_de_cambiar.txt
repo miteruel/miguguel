@@ -1,0 +1,9 @@
+Antes de cambiar C:\Tienda\src\Pedidos.pas
+Riesgo: medio. Lo usan 3 archivos de código.
+Usos en código: 3 archivos; en tests: 1.
+  - Clientes
+  - FormaPedido
+  - Tienda.dpr
+Sin decisiones registradas. Si el cambio tiene motivo, regístralo con registrar_decision.
+AVISO: lo está reclamando «codex-tienda», hace 0 minutos. Coordina antes de editar.
+Ningún archivo cambia junto con él de forma repetida.

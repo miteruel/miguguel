@@ -1,0 +1,25 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* Página de copias de seguridad (/copias). Usa las variables de app.css. */
+.copias { max-width: none; margin: 0 auto; }
+.copias-datos { margin: 12px 0 18px; }
+.copias-crear { margin: 14px 0 22px; }
+.copias-crear form { margin: 0; }
+.copias-aviso { margin: 12px 0; }
+.copias-tabla td { vertical-align: middle; }
+.copias-eliminar { display: inline; margin: 0; }
+.copias-descargar {
+  display: inline-block; padding: 4px 10px; border: 1px solid var(--borde); border-radius: 8px;
+  color: var(--acento); text-decoration: none; background: var(--superficie);
+}
+.copias-descargar:hover { background: var(--acento-suave); }
+.copias-restaurar { margin-top: 28px; }
+.copias-restaurar ol { padding-left: 1.3rem; line-height: 1.6; }
+.copias-restaurar code { background: var(--acento-suave); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+@media (max-width: 600px) {
+  .copias-tabla td.botones { white-space: normal; }
+}
+/* app.css pinta todos los submit de azul: el botón de borrar lleva su color de peligro. */
+.copias-eliminar button.peligro,
+.copias-eliminar button.peligro:hover {
+  background: var(--superficie); color: var(--peligro); border-color: var(--peligro);
+}

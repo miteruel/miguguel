@@ -1,0 +1,15 @@
+﻿# Línea base del guardarraíl de capas (tools\comprobar-capas.ps1). Cada línea es algo que ya existía al ponerlo.
+#   dep A -> B : la unidad A usa B, de una capa superior.
+#   sql U      : la unidad de Web U lleva SQL escrita dentro.
+# Solo puede ir a menos: si arreglas algo, quita su línea (o ejecuta el script con -ActualizarBase y revisa el diff).
+dep MiGuguel.Adaptadores.Formatos -> MiGuguel.Indexador.Codificacion
+dep MiGuguel.Nucleo.EnlaceRevision -> MiGuguel.Datos.Conexion
+dep MiGuguel.Nucleo.GuguAvisos -> MiGuguel.Datos.Parejas
+dep MiGuguel.Nucleo.GuguAvisos -> MiGuguel.Datos.Red
+dep MiGuguel.Nucleo.GuguCliente -> MiGuguel.Datos.Parejas
+dep MiGuguel.Nucleo.MoverUnidad -> MiGuguel.Datos.Conexion
+dep MiGuguel.Nucleo.Perfil -> MiGuguel.Datos.Bloqueos
+dep MiGuguel.Nucleo.Perfil -> MiGuguel.Datos.TareasPerfil
+dep MiGuguel.Nucleo.Servicios -> MiGuguel.Datos.Conexion
+dep MiGuguel.Nucleo.Tareas -> MiGuguel.Datos.Parejas
+dep MiGuguel.Nucleo.Tareas -> MiGuguel.Datos.TareasGugu

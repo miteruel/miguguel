@@ -1,0 +1,24 @@
+Resumen de la última semana
+# Cuaderno de sesión: tienda
+Desde 2026-01-01 00:00
+
+## Archivos cambiados (13)
+- C:\Tienda\Tienda.dpr
+- C:\Tienda\legado\Formato.pas
+- C:\Tienda\src\Clientes.pas
+- C:\Tienda\src\Datos.pas
+- C:\Tienda\src\Descuentos.pas
+- C:\Tienda\src\FormaPedido.dfm
+- C:\Tienda\src\FormaPedido.pas
+- C:\Tienda\src\Formato.pas
+- C:\Tienda\src\Muerto.pas
+- C:\Tienda\src\Pedidos.pas
+- C:\Tienda\src\Producto.pas
+- C:\Tienda\src\Redondeo.pas
+- C:\Tienda\tests\PruebasPedidos.pas
+
+## Decisiones
+- 2026-01-01 00:00 · C:\Tienda\src\Redondeo.pas: Se redondea a dos decimales por una norma contable: no cambiar sin hablarlo con administración.
+
+## Preguntas abiertas (de la última indexación)
+- Ninguna.

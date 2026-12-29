@@ -1,0 +1,4 @@
+﻿# Avisos del compilador que se aceptan y no se muestran en tools\resumen-compilacion.ps1.
+# Una línea por aviso: «ruta-relativa CODIGO», por ejemplo «src\Nucleo\MiGuguel.Nucleo.Algo.pas W1072».
+# Sin número de línea, para que el aviso siga siendo el mismo al moverse el código.
+# Está vacío: el código de MiGuguel compila sin avisos. Un aviso nuevo se muestra; añádelo aquí solo si de verdad se acepta.

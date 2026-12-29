@@ -1,0 +1,3 @@
+Vista previa, no se ha movido nada. Se restaurarían 1 archivo(s):
+- mover C:\Tienda\_Archivados\src\Muerto.pas -> C:\Tienda\src\Muerto.pas
+Para aplicarlo, repite con confirmar=1.

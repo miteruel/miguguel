@@ -1,0 +1,19 @@
+Infracciones de las reglas de CLAUDE.md: 15. R2 es una heurística: puede dar falsos positivos.
+- R1 (unidad sin registrar en el .dpr o .dproj): 3
+- R2 (SQL armado con +): 2
+- R3 (acentos sin BOM UTF-8): 10
+[R1] error C:\Tienda\legado\Formato.pas: La unidad Formato no está en ningún proyecto del trabajo. El IDE no la compila hasta que la añadas al .dpr.
+[R1] error C:\Tienda\src\Muerto.pas: La unidad Muerto no está en ningún proyecto del trabajo. El IDE no la compila hasta que la añadas al .dpr.
+[R1] error C:\Tienda\tests\PruebasPedidos.pas: La unidad PruebasPedidos no está en ningún proyecto del trabajo. El IDE no la compila hasta que la añadas al .dpr.
+[R2] aviso C:\Tienda\src\Datos.pas:28: LConsulta.Open('SELECT id, fecha, total FROM pedidos WHERE cliente_id = ' + IntToStr(AClienteId));
+[R2] aviso C:\Tienda\src\Datos.pas:36: AConexion.ExecSQL('INSERT INTO lineas (pedido_id, producto_id, unidades) VALUES (' + IntToStr(APedidoId) + ', ' +
+[R3] error C:\Tienda\legado\Formato.pas: Guárdalo en UTF-8 con BOM; sin BOM los textos con acentos salen rotos (Ã­ndice).
+[R3] error C:\Tienda\src\Clientes.pas: Guárdalo en UTF-8 con BOM; sin BOM los textos con acentos salen rotos (Ã­ndice).
+[R3] error C:\Tienda\src\Datos.pas: Guárdalo en UTF-8 con BOM; sin BOM los textos con acentos salen rotos (Ã­ndice).
+[R3] error C:\Tienda\src\Descuentos.pas: Guárdalo en UTF-8 con BOM; sin BOM los textos con acentos salen rotos (Ã­ndice).
+[R3] error C:\Tienda\src\FormaPedido.pas: Guárdalo en UTF-8 con BOM; sin BOM los textos con acentos salen rotos (Ã­ndice).
+[R3] error C:\Tienda\src\Formato.pas: Guárdalo en UTF-8 con BOM; sin BOM los textos con acentos salen rotos (Ã­ndice).
+[R3] error C:\Tienda\src\Muerto.pas: Guárdalo en UTF-8 con BOM; sin BOM los textos con acentos salen rotos (Ã­ndice).
+[R3] error C:\Tienda\src\Pedidos.pas: Guárdalo en UTF-8 con BOM; sin BOM los textos con acentos salen rotos (Ã­ndice).
+[R3] error C:\Tienda\src\Producto.pas: Guárdalo en UTF-8 con BOM; sin BOM los textos con acentos salen rotos (Ã­ndice).
+[R3] error C:\Tienda\tests\PruebasPedidos.pas: Guárdalo en UTF-8 con BOM; sin BOM los textos con acentos salen rotos (Ã­ndice).

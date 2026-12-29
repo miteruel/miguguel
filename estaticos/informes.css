@@ -1,0 +1,87 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* Notas, informes y menú de herramientas. */
+.dependencias .tabla-ancha { overflow-x: auto; }
+.dependencias .ruta { overflow-wrap: anywhere; }
+.dependencias ul.lista-simple, .dependencias ul.motivos { list-style: none; margin: .5rem 0 1rem; padding: 0; }
+.dependencias ul.lista-simple li, .dependencias ul.motivos li { padding: .25rem 0; }
+.dependencias .tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .75rem; margin-top: 1rem; }
+.dependencias .tarjeta { display: flex; flex-direction: column; gap: .25rem; padding: .85rem 1rem; border: 1px solid var(--borde); border-radius: 10px; background: var(--superficie); color: var(--texto); text-decoration: none; }
+.dependencias .tarjeta:hover { border-color: var(--acento); }
+.dependencias .tarjeta span { font-size: .9rem; opacity: .75; }
+/* Notas dentro de las tarjetas de resultado y en /notas */
+.notas { margin: .5rem 0 0; }
+.notas-panel { padding: .6rem .8rem; border-top: 1px dashed var(--borde); margin-top: .6rem; }
+ul.notas { list-style: none; margin: 0 0 .6rem; padding: 0; }
+ul.notas li { padding: .35rem 0; border-bottom: 1px solid var(--borde); overflow-wrap: anywhere; }
+.texto-nota { white-space: pre-wrap; }
+.etiqueta { display: inline-block; padding: 0 .5rem; margin-right: .25rem; border-radius: 999px; background: var(--acento-suave, rgba(80, 100, 240, .12)); color: var(--acento); font-size: .8rem; text-decoration: none; }
+.nueva-nota { display: flex; flex-direction: column; gap: .4rem; }
+.nueva-nota textarea, .nueva-nota input { width: 100%; box-sizing: border-box; }
+button.borrar { margin-left: .4rem; padding: 0 .4rem; border: 0; background: transparent; color: var(--error, #c0392b); cursor: pointer; }
+.error { color: var(--error, #c0392b); }
+
+/* Tablas con un log dentro de una fila (Tareas): la celda del log no ensancha la tabla; el log se desplaza dentro. */
+.tabla.con-log td.log { max-width: 0; padding-top: 0; }
+.tabla.con-log td.log pre { margin: 0; overflow-x: auto; }
+/* Visor multimedia (/multimedia): vídeos, sonidos e imágenes de la carpeta de un trabajo. */
+.medios-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+.medio { margin: 0; padding: .6rem; border: 1px solid var(--borde, #ccc); border-radius: 8px; background: var(--fondo-tarjeta, transparent); }
+.medio video, .medio audio, .medio img { display: block; width: 100%; max-width: 100%; }
+.medio video { background: #000; border-radius: 4px; }
+.medio img { height: 200px; object-fit: contain; }
+.medio figcaption, .medio-audio > div { margin-top: .4rem; font-size: .9rem; overflow-wrap: anywhere; }
+.medio-nombre { font-weight: 600; }
+.medio-audio audio { margin-top: .4rem; }
+/* Página Herramientas (herramientas.js): buscador y estrella de favorita. */
+.buscar-herramienta { display: block; width: 100%; max-width: 480px; box-sizing: border-box; margin: 12px 0 20px; padding: 10px 16px;
+  border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie); color: var(--texto); font: inherit; }
+.tarjeta-marco { position: relative; display: grid; }
+.tarjeta-marco[hidden] { display: none; }
+.tarjeta-marco .tarjeta strong { padding-right: 1.8rem; }
+.tarjeta-marco .estrella { position: absolute; top: .45rem; right: .45rem; padding: .2rem .45rem; border: 0; background: transparent;
+  color: var(--acento); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.tarjeta-marco .estrella:hover { background: var(--acento-suave); }
+/* Bitácora: un bloque por sesión. */
+.grupo-sesion { margin: 0 0 18px; }
+.grupo-sesion > summary { padding: 6px 0; cursor: pointer; }
+/* Cuántos encargos hay por revisar, en el menú y en el inicio. */
+.insignia { display: inline-block; min-width: 1.2em; padding: 0 .4em; border-radius: 999px; background: var(--acento); color: #fff;
+  font-size: .8em; line-height: 1.5; text-align: center; }
+#resumen-atencion { margin: 24px 0 8px; }
+#resumen-atencion h2 { font-size: 1.1rem; }
+#resumen-atencion .estadisticas a { color: inherit; text-decoration: none; }
+#resumen-atencion .estadisticas a.error { color: var(--error, #c0392b); }
+#resumen-atencion .estadisticas a.error strong { color: inherit; }
+
+/* Los filtros de encargos, mi día, fallos repetidos y archivos conflictivos. */
+.ambito { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.ambito input:not([type="checkbox"]) {
+  padding: 8px 10px;
+  font: inherit;
+  color: inherit;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+/* En una pantalla estrecha, ni un cuadro ni un selector se salen, y las cabeceras no se parten por la mitad de una palabra. */
+.ambito label, .ambito input, .ambito select { max-width: 100%; }
+.ambito input { box-sizing: border-box; }
+.ambito ~ table th { overflow-wrap: normal; text-align: left; }
+
+/* Asistente de configuración (/asistente). */
+.asistente { max-width: 860px; }
+.asistente .pasos { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 20px; padding: 0 0 0 1.2em; }
+.asistente .pasos li { padding-right: 8px; opacity: .65; }
+.asistente .pasos li[aria-current] { font-weight: 700; color: var(--acento); opacity: 1; }
+.opcion-asistente { margin: 0 0 14px; padding: 6px 16px 10px; border: 1px solid var(--borde); border-radius: 10px; background: var(--superficie); }
+.opcion-asistente legend { padding: 0 6px; font-weight: 700; }
+.opcion-asistente p { margin: 6px 0; }
+.asistente select, .asistente input[type="number"] { padding: 6px 8px; font: inherit; color: inherit; background: var(--superficie);
+  border: 1px solid var(--borde); border-radius: 8px; }
+.asistente pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 10px 14px; border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); }
+.asistente .tabla td { overflow-wrap: normal; word-break: normal; }
+.asistente p code, .asistente td br + code { overflow-wrap: anywhere; }
+.botones-asistente { display: flex; flex-direction: row-reverse; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+.asistente button.secundario { background: transparent; border-color: var(--borde); color: var(--acento); }
+.asistente button.secundario:hover { border-color: var(--acento); background: var(--acento-suave); }

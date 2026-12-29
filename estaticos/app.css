@@ -1,0 +1,731 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* MiGuguel: estilos del panel. Los nombres de clase los genera el código Pascal: no los cambies sin buscarlos. */
+
+:root {
+  --fondo: #f5f6fa;
+  --superficie: #ffffff;
+  --texto: #1c2130;
+  --secundario: #5d6679;
+  --acento: #3457d5;
+  --acento-texto: #ffffff;
+  --acento-suave: #e9eefc;
+  --borde: #e2e5ee;
+  --peligro: #c62f3f;
+  --aviso-fondo: #fff5d6;
+  --aviso-texto: #5c4700;
+  --marca: #fde293;
+  --radio: 12px;
+  --sombra: 0 1px 2px rgba(20, 28, 48, 0.06), 0 6px 18px rgba(20, 28, 48, 0.06);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #111318;
+    --superficie: #1a1d25;
+    --texto: #e6e8ee;
+    --secundario: #9ba3b5;
+    --acento: #8fb0ff;
+    --acento-texto: #0d1220;
+    --acento-suave: #232c45;
+    --borde: #2c3140;
+    --peligro: #ff7b86;
+    --aviso-fondo: #3a3115;
+    --aviso-texto: #ffe49a;
+    --marca: #7a6100;
+    --sombra: none;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --fondo: #111318;
+  --superficie: #1a1d25;
+  --texto: #e6e8ee;
+  --secundario: #9ba3b5;
+  --acento: #8fb0ff;
+  --acento-texto: #0d1220;
+  --acento-suave: #232c45;
+  --borde: #2c3140;
+  --peligro: #ff7b86;
+  --aviso-fondo: #3a3115;
+  --aviso-texto: #ffe49a;
+  --marca: #7a6100;
+  --sombra: none;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 0 20px 56px;
+  font-family: system-ui, "Segoe UI Variable", "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--fondo);
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; border-radius: 4px; }
+
+/* Portada */
+.inicio {
+  max-width: 640px;
+  margin: 14vh auto 0;
+  text-align: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 28px;
+  background: linear-gradient(90deg, var(--acento), #8a5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.estadisticas {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  color: var(--secundario);
+}
+
+.estadisticas > * {
+  min-width: 120px;
+  padding: 12px 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.estadisticas strong {
+  display: block;
+  font-size: 1.4rem;
+  color: var(--texto);
+}
+
+.cargando { color: var(--secundario); }
+
+.inicio-enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
+.inicio-enlaces a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  color: var(--acento);
+  text-decoration: none;
+  font-weight: 500;
+}
+.inicio-enlaces a:hover { background: var(--acento-suave); }
+
+/* Cabecera y navegación */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 0 -20px 24px;
+  padding: 12px 20px;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+  color: var(--secundario);
+  font-size: 0.95rem;
+}
+
+.cabecera a {
+  color: var(--acento);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.cabecera a:hover { background: var(--acento-suave); }
+.cabecera strong { color: var(--texto); }
+.cabecera .marca { display: inline-flex; align-items: center; gap: 6px; }
+.cabecera .marca img { display: block; }
+.separador { color: var(--borde); margin: 0 2px; }
+
+/* Páginas de contenido: ocupan el ancho disponible; solo se limitan en pantallas muy anchas para que el texto
+ * siga siendo legible. Las tablas se desplazan dentro de su contenedor (tablas.js), no encogen el resto. */
+.trabajos, .buscar, .manual {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.barra { margin: 0 0 16px; }
+
+/* Botones */
+button {
+  font: inherit;
+  min-height: 40px;
+  padding: 8px 14px;
+  margin: 3px 6px 3px 0;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--acento);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover { border-color: var(--acento); background: var(--acento-suave); }
+button[type="submit"] { background: var(--acento); border-color: var(--acento); color: var(--acento-texto); }
+button[type="submit"]:hover { filter: brightness(1.08); background: var(--acento); }
+button.peligro { color: var(--peligro); }
+button.peligro:hover { border-color: var(--peligro); background: transparent; }
+/* Sin esto, el azul de los botones de envío deja el texto rojo sobre azul. */
+button[type="submit"].peligro { background: transparent; border-color: var(--peligro); color: var(--peligro); }
+button[type="submit"].peligro:hover { background: var(--peligro); color: var(--superficie); }
+
+/* Página de un encargo */
+.recuento-encargo { display: flex; flex-wrap: wrap; gap: 8px; }
+.recuento-encargo .cuenta-encargo { padding: 4px 12px; border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie);
+  color: var(--secundario); text-decoration: none; }
+.recuento-encargo .cuenta-encargo strong { color: var(--texto); }
+.recuento-encargo .mal, .recuento-encargo .mal strong { color: var(--peligro); border-color: var(--peligro); }
+.recuento-encargo .duda, .recuento-encargo .duda strong { background: var(--aviso-fondo); color: var(--aviso-texto); }
+.respuesta-agente { margin-bottom: 10px; }
+.zona-peligro { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--borde); }
+.lineas-cambiadas { width: 100%; border-collapse: collapse; font-family: Consolas, monospace; font-size: 0.85rem; }
+.tabla .lineas-cambiadas td { padding: 1px 8px; border: 0; }
+.lineas-cambiadas .numero { width: 1%; white-space: nowrap; overflow-wrap: normal; text-align: right; color: var(--secundario); user-select: none; }
+.lineas-cambiadas .signo { width: 1%; user-select: none; }
+.lineas-cambiadas .texto-linea { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lineas-cambiadas .tramo td { color: var(--secundario); background: var(--fondo); }
+.lineas-cambiadas .commit td { font-weight: 600; background: var(--acento-suave); }
+
+/* Tabla de trabajos (en pantallas pequeñas, cada fila es una tarjeta) */
+.tabla {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.tabla th, .tabla td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.tabla tr:last-child td { border-bottom: 0; }
+.tabla tbody tr:hover { background: var(--acento-suave); }
+.tabla th {
+  color: var(--secundario);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--fondo);
+}
+
+.ruta { color: var(--secundario); font-size: 0.82rem; word-break: break-all; }
+
+/* Las cabeceras no se cortan a mitad de palabra: si no caben, la tabla se desplaza (no se aplasta). */
+.tabla th { white-space: nowrap; }
+.tabla-envoltura { width: 100%; overflow-x: auto; }
+/* Ancho mínimo para que ninguna tabla se comprima por debajo de lo legible (tablas.js la envuelve si hace falta). */
+.tabla { min-width: 360px; }
+
+/* body parte cualquier palabra, y así el navegador cree que una columna cabe en una letra: las de texto corto («terminado»)
+   salían partidas. Solo se parte lo que puede ser muy largo; si no cabe, la tabla se desplaza. */
+.tabla-ancha { overflow-x: auto; }
+.tabla-ancha .tabla td { overflow-wrap: break-word; }
+.tabla-ancha .tabla td :is(a, code, pre, small, p, li, .ruta) { overflow-wrap: anywhere; }
+
+/* Tabla de trabajos: anchos mínimos por columna. Las palabras largas (rutas, errores) sí pueden partirse. */
+/* Casillas de /trabajos: «Ver solo visibles» esconde los que no salen en las búsquedas; «Ver solo con resúmenes», los que no
+   tienen ninguno. Si entre las dos no queda ninguna fila, sale el aviso. */
+.trabajos.solo-visibles tr.oculta, .trabajos.con-resumenes tr.sin-resumenes, .trabajos .sin-filas { display: none; }
+.trabajos.solo-visibles:not(:has(tbody tr:not(.oculta))) .sin-filas,
+.trabajos.con-resumenes:not(:has(tbody tr:not(.sin-resumenes))) .sin-filas,
+.trabajos.solo-visibles.con-resumenes:not(:has(tbody tr:not(.oculta, .sin-resumenes))) .sin-filas { display: block; }
+.tabla.trabajos { min-width: 680px; }
+.tabla.trabajos th:nth-child(1), .tabla.trabajos td:nth-child(1) { min-width: 170px; }
+.tabla.trabajos th:nth-child(2), .tabla.trabajos td:nth-child(2) { min-width: 150px; white-space: nowrap; }
+.tabla.trabajos th:nth-child(3), .tabla.trabajos td:nth-child(3) { min-width: 160px; }
+.tabla.trabajos th:nth-child(4), .tabla.trabajos td:nth-child(4) { min-width: 120px; white-space: nowrap; }
+.tabla.trabajos th:nth-child(5), .tabla.trabajos td:nth-child(5) { min-width: 240px; }
+/* Los botones de acción pueden pasar a otra línea en vez de salirse de la tabla. */
+.tabla.trabajos td:last-child { white-space: normal; }
+.tabla.trabajos td:last-child button { margin: 2px 4px 2px 0; }
+
+@media (max-width: 720px) {
+  /* En pantallas pequeñas la tabla pasa a tarjetas: sin anchos mínimos ni desplazamiento. */
+  .tabla-envoltura { overflow: visible; }
+  .tabla { min-width: 0; }
+  .tabla.trabajos { min-width: 0; }
+  .tabla.trabajos th, .tabla.trabajos td { min-width: 0; white-space: normal; }
+}
+.error { color: var(--peligro); font-size: 0.85rem; }
+.aviso { background: var(--aviso-fondo); color: var(--aviso-texto); padding: 10px 14px; border-radius: 8px; }
+.vacio { color: var(--secundario); text-align: center; padding: 28px 16px; }
+.progreso progress { width: 140px; max-width: 100%; height: 10px; vertical-align: middle; accent-color: var(--acento); }
+.tipos tr.tipo-analisis td:first-child { border-left: 4px solid #2e7d32; }
+.tipos tr.tipo-formato td:first-child { border-left: 4px solid #1565c0; }
+.tipos tr.tipo-texto td:first-child { border-left: 4px solid #f9a825; }
+.tipos tr.tipo-binario td:first-child { border-left: 4px solid #757575; }
+.leyenda { padding: 0 6px; border-radius: 4px; color: #fff; }
+.leyenda.tipo-analisis { background: #2e7d32; }
+.leyenda.tipo-formato { background: #1565c0; }
+.leyenda.tipo-texto { background: #f9a825; color: #222; }
+.leyenda.tipo-binario { background: #757575; }
+form.en-linea { display: inline; margin: 0; }
+.acciones-pagina { margin: 8px 0 14px; }
+.boton-voz { position: fixed; right: 16px; bottom: 16px; z-index: 50; border-radius: 999px; padding: 8px 14px;
+  background: var(--superficie); color: var(--acento); border: 1px solid var(--borde); box-shadow: var(--sombra);
+  cursor: pointer; white-space: nowrap; }
+.boton-voz:hover { background: var(--acento-suave); }
+.grupo-herramientas { margin-bottom: 26px; }
+.grupo-herramientas h2 { margin-bottom: 4px; }
+.mapa-envoltura { overflow: auto; max-height: 75vh; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--fondo); }
+.mapa { display: block; }
+.mapa rect { fill: var(--superficie); stroke: var(--borde); stroke-width: 1; }
+.mapa text { fill: var(--texto); font-size: 12px; font-family: inherit; }
+.mapa .nodo-ciclo rect { stroke: var(--peligro); stroke-width: 2; }
+.mapa .arista { stroke: var(--secundario); stroke-width: 1.2; fill: none; }
+.mapa .arista-ciclo { stroke: var(--peligro); stroke-width: 1.6; fill: none; }
+.decision { border-bottom: 1px solid var(--borde); padding: 8px 0; }
+.decision p { margin: 4px 0; }
+.decision-nueva { display: grid; gap: 8px; max-width: 640px; margin-bottom: 16px; }
+.decision-nueva textarea, .decision-nueva input, .busqueda-parejas input { width: 100%; }
+.receta-dia select { padding: 7px 9px; font: inherit; color: inherit; background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; }
+.decision-archivos label { display: block; overflow-wrap: anywhere; }
+.decision-nueva .decision-archivos input { width: auto; }
+.busqueda-parejas { display: flex; gap: 8px; max-width: 640px; margin-bottom: 16px; }
+.busqueda-parejas input { flex: 1; }
+.resultado-federado { border: 1px solid var(--borde); border-radius: var(--radio); padding: 10px 14px; margin-bottom: 10px; background: var(--superficie); }
+.resultado-federado pre { white-space: pre-wrap; margin: 6px 0 0; font-size: 0.85rem; }
+.botones { white-space: nowrap; }
+
+/* Formularios */
+.formulario {
+  display: grid;
+  gap: 14px;
+  max-width: 580px;
+  margin: 18px 0;
+  padding: 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.formulario label {
+  display: grid;
+  gap: 6px;
+  color: var(--secundario);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.formulario input {
+  font: inherit;
+  font-size: 16px;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.formulario input:focus { border-color: var(--acento); outline: none; box-shadow: 0 0 0 3px var(--acento-suave); }
+.formulario .casilla { display: flex; align-items: center; gap: 10px; color: var(--texto); }
+.formulario .casilla input { min-height: 0; width: 18px; height: 18px; }
+#mensaje:empty { display: none; }
+
+/* Portada: buscador grande */
+.buscador-inicio { display: flex; gap: 8px; max-width: 580px; margin: 0 auto; }
+
+.buscador-inicio input,
+.buscador .caja input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 18px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: var(--sombra);
+}
+
+.buscador-inicio input:focus,
+.buscador .caja input:focus { border-color: var(--acento); outline: none; box-shadow: 0 0 0 4px var(--acento-suave); }
+
+/* Búsqueda */
+.buscador { margin: 14px 0 6px; }
+.buscador .caja { display: flex; gap: 8px; }
+.buscador .ambito { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+.buscador .ambito input,
+.buscador .ambito select {
+  font: inherit;
+  font-size: 16px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.buscador .ambito input[name="carpeta"] { flex: 1; min-width: 220px; }
+
+.pestanas {
+  display: flex;
+  gap: 4px;
+  margin: 18px 0 10px;
+  border-bottom: 1px solid var(--borde);
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.pestanas::-webkit-scrollbar { display: none; }
+
+.pestanas a {
+  padding: 10px 14px;
+  color: var(--secundario);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 2px solid transparent;
+}
+
+.pestanas a:hover { color: var(--texto); background: var(--acento-suave); }
+.pestanas a.activa { color: var(--acento); border-bottom-color: var(--acento); }
+.cuenta { font-size: 0.82rem; opacity: 0.85; }
+
+.ambito-activo { display: flex; gap: 6px; flex-wrap: wrap; min-height: 4px; }
+
+.chip {
+  background: var(--acento-suave);
+  color: var(--texto);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.85rem;
+}
+
+.chip a { color: var(--acento); text-decoration: none; margin-left: 6px; font-weight: 700; }
+
+.resumen { color: var(--secundario); font-size: 0.88rem; margin: 10px 0; }
+
+.resultado {
+  margin: 12px 0;
+  padding: 16px 18px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.resultado h3 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--acento);
+}
+
+.migas { font-size: 0.84rem; color: var(--secundario); word-break: break-all; }
+.migas a { color: var(--secundario); }
+/* Las migas reutilizan la clase .accion para ser clicables: aquí deben parecer texto, no botones. */
+.migas a.accion { display: inline; min-height: 0; padding: 1px 3px; background: none; color: var(--secundario); font-size: inherit; font-weight: 400; border-radius: 4px; }
+.migas a.accion:hover { background: var(--acento-suave); color: var(--acento); }
+.meta { font-size: 0.82rem; color: var(--secundario); margin-top: 4px; }
+
+.lineas {
+  list-style: none;
+  padding: 10px;
+  margin: 10px 0 0;
+  background: var(--fondo);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+  font-size: 0.86rem;
+}
+
+.lineas li { padding: 2px 0; white-space: pre; }
+/* Cabecera de rutina dentro de la lista de líneas: «en TCliente.Guardar». */
+.lineas li.contexto {
+  margin: 8px 0 2px;
+  padding: 0;
+  color: var(--acento);
+  font-family: system-ui, "Segoe UI Variable", "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.lineas li.contexto:first-child { margin-top: 0; }
+.lineas .num {
+  color: var(--secundario);
+  display: inline-block;
+  min-width: 3em;
+  text-align: right;
+  margin-right: 10px;
+  user-select: none;
+}
+
+pre.fragmento {
+  white-space: pre-wrap;
+  margin: 10px 0 0;
+  padding: 10px;
+  background: var(--fondo);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+  font-size: 0.86rem;
+}
+
+mark { background: var(--marca); color: inherit; border-radius: 3px; padding: 0 2px; }
+
+/* Celda de un trabajo: los botones, que hacen algo, en una fila; los enlaces a sus paginas, en otra. */
+.acciones-trabajo { display: flex; flex-wrap: wrap; gap: 6px; }
+.enlaces-trabajo { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; }
+
+.acciones { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.accion {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--acento-suave);
+  color: var(--acento);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.accion:hover { filter: brightness(0.97); }
+.ver-mas { margin: 8px 0 0; font-size: 0.9rem; }
+.ver-mas a { color: var(--acento); font-weight: 500; }
+
+.paginas {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 22px 0;
+  color: var(--secundario);
+}
+
+code {
+  background: var(--acento-suave);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+  font-size: 0.9em;
+}
+
+/* Preguntar al código */
+.indicador { display: none; align-self: center; color: var(--secundario); font-size: 0.9rem; white-space: nowrap; }
+.htmx-request .indicador { display: inline; }
+
+.respuesta {
+  margin: 14px 0;
+  padding: 18px 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--acento);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  line-height: 1.6;
+}
+.respuesta h2 { margin: 0 0 8px; font-size: 1.1rem; color: var(--acento); }
+.respuesta p:first-of-type { margin-top: 0; }
+.respuesta pre { background: var(--fondo); padding: 10px; border-radius: 8px; overflow-x: auto; }
+.respuesta pre code { background: none; padding: 0; }
+.fuentes-titulo { margin: 22px 0 4px; font-size: 1rem; color: var(--secundario); font-weight: 600; }
+.fuente details { margin-top: 8px; }
+.fuente summary { cursor: pointer; color: var(--acento); font-size: 0.9rem; font-weight: 500; }
+
+/* Manual (docs\*.md convertidos a HTML) */
+.indice-manual {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 18px;
+  color: var(--secundario);
+}
+
+.indice-manual a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  color: var(--acento);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.indice-manual a:hover { background: var(--acento-suave); }
+
+/* La tarjeta ocupa el ancho de la página, para las tablas; el texto corrido se queda en una línea que aún se lee bien. */
+.manual-texto {
+  padding: 24px 28px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  line-height: 1.6;
+}
+
+.manual-texto h1 { font-size: 1.7rem; margin: 6px 0 12px; letter-spacing: -0.01em; }
+.manual-texto h2 {
+  font-size: 1.3rem;
+  margin: 30px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--borde);
+}
+.manual-texto h3 { font-size: 1.08rem; margin: 20px 0 4px; }
+.manual-texto p, .manual-texto li { max-width: 140ch; }
+.manual-texto td p, .manual-texto td li { max-width: none; }
+.manual-texto pre {
+  background: var(--fondo);
+  padding: 12px;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+}
+.manual-texto pre code { background: none; padding: 0; }
+.manual-texto table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 12px 0;
+  width: 100%;
+  font-size: 0.95rem;
+}
+.manual-texto th, .manual-texto td { border: 1px solid var(--borde); padding: 7px 10px; text-align: left; vertical-align: top; }
+/* Sin esto, el «anywhere» del body deja columnas tan estrechas que parten las palabras. */
+.manual-texto th, .manual-texto td { overflow-wrap: break-word; }
+/* Un valor largo sin espacios no puede ensanchar su columna a costa de la que lleva el texto: se parte. */
+.manual-texto td:not(:first-child) { min-width: 8.5rem; }
+.manual-texto td:not(:first-child) code { overflow-wrap: anywhere; }
+.manual-texto th { background: var(--fondo); }
+.manual-texto blockquote {
+  margin: 12px 0;
+  padding: 6px 14px;
+  border-left: 3px solid var(--acento);
+  background: var(--acento-suave);
+  border-radius: 0 8px 8px 0;
+  color: var(--secundario);
+}
+
+/* El libro y la ayuda de Delphi */
+.manual-texto img { max-width: 100%; height: auto; }
+.libro > p, .libro > ul, .libro > ol, .libro > blockquote { max-width: 90ch; }
+.pasar-pagina { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin: 4px 0 18px; }
+.manual-texto > .pasar-pagina:last-child { margin: 28px 0 0; }
+.ayuda-delphi { margin-top: 14px; }
+
+/* Pantallas pequeñas */
+@media (max-width: 720px) {
+  body { padding: 0 12px 40px; }
+  .cabecera { margin: 0 -12px 16px; padding: 10px 12px; font-size: 0.9rem; }
+  .separador { display: none; }
+  .logo { font-size: 2.2rem; margin-bottom: 20px; }
+  .inicio { margin-top: 8vh; }
+  .buscador-inicio { flex-direction: column; }
+  .buscador-inicio button { min-height: 46px; border-radius: 999px; }
+  .buscador .caja { flex-direction: column; }
+  .buscador .caja button { min-height: 46px; border-radius: 999px; }
+  .buscador .ambito { flex-direction: column; align-items: stretch; }
+  .buscador .ambito input[name="carpeta"] { min-width: 0; }
+  .resultado { padding: 14px; }
+  .manual-texto { padding: 16px; }
+
+  /* La tabla de trabajos pasa a tarjetas */
+  .tabla, .tabla tbody, .tabla tr, .tabla td { display: block; width: 100%; }
+  .tabla thead { display: none; }
+  .tabla { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+  .tabla tr {
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+  }
+  .tabla tbody tr:hover { background: var(--superficie); }
+  .tabla td { border: 0; padding: 4px 0; }
+  .tabla td[data-etiqueta]::before {
+    content: attr(data-etiqueta);
+    display: block;
+    font-size: 0.72rem;
+    color: var(--secundario);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .tabla td:empty { display: none; }
+  .tabla td.botones { white-space: normal; padding-top: 8px; }
+  .progreso progress { width: 100%; }
+  .botones button { margin-bottom: 6px; }
+}
+
+/* Resumen de la unidad generado por el modelo (ResumenesActivos=1). */
+.resumen-unidad { margin: .25rem 0 .5rem; color: var(--texto-suave, var(--texto)); font-style: italic; }
+
+/* Preguntar con memoria: turnos anteriores de la conversación. */
+.turno { margin: 0 0 1rem; padding: .5rem .9rem; border-left: 3px solid var(--borde); opacity: .9; }
+.turno .pregunta-previa { margin: 0 0 .4rem; font-size: 1rem; }
+.turno details { margin-top: .4rem; font-size: .9rem; }
+.nueva-conversacion { margin: .25rem 0 1rem; font-size: .9rem; }
+
+/* Buscar por ejemplo: cuadro de texto en lugar del campo de una línea. */
+.buscador .caja textarea { flex: 1 1 auto; min-width: 0; font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: .9rem; padding: .5rem .75rem; border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); color: var(--texto); resize: vertical; }
+
+/* Perfil: filas de rutinas con datos raros. */
+table.perfil tr.rara td { background: var(--aviso-fondo); color: var(--aviso-texto); }
+
+/* Enlaces: el acento de la web (con su variante oscura) en lugar del azul por defecto del navegador. Se deja el
+ * subrayado para que se reconozcan como enlaces. Las reglas de cada componente (cabecera, chips, tarjetas...) son más
+ * específicas y siguen mandando. */
+a { color: var(--acento); }
+
+/* /atencion y /mi-dia: ni el nombre del trabajo ni los botones se parten a mitad de palabra. */
+.tabla.encargos-atencion td:nth-child(1), .tabla.encargos-atencion td:nth-child(3) { white-space: nowrap; }
+.tabla.encargos-atencion td:nth-child(2) { width: 38%; }
+.tabla td.acciones-encargo { width: 1%; white-space: nowrap; }
+.tabla td.acciones-encargo form { display: inline-block; margin: 0 6px 0 0; }
+
+/* «¿Me lo creo?» de un encargo. */
+.puntos-confianza { list-style: none; margin: 8px 0; padding: 0; }
+.puntos-confianza li { padding: 2px 0 2px 1.6em; text-indent: -1.4em; }
+.puntos-confianza li span { display: inline-block; width: 1.2em; text-indent: 0; font-weight: 700; }

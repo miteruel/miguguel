@@ -1,0 +1,1 @@
+Ninguna pareja de archivos ha cambiado junta al menos 2 veces sin estar enlazada por uses.

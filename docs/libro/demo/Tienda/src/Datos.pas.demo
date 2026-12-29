@@ -1,0 +1,40 @@
+unit Datos;
+
+// Acceso a la base de datos de la tienda. El SQL va armado con «+», que es justo lo que no se debe hacer.
+
+interface
+
+uses
+  FireDAC.Comp.Client;
+
+/// <summary>Los pedidos de un cliente.</summary>
+procedure PedidosDeCliente(AConexion: TFDConnection; AClienteId: Integer);
+
+/// <summary>Guarda una línea de pedido.</summary>
+procedure GuardarLinea(AConexion: TFDConnection; APedidoId, AProductoId, AUnidades: Integer);
+
+implementation
+
+uses
+  System.SysUtils;
+
+procedure PedidosDeCliente(AConexion: TFDConnection; AClienteId: Integer);
+var
+  LConsulta: TFDQuery;
+begin
+  LConsulta := TFDQuery.Create(nil);
+  try
+    LConsulta.Connection := AConexion;
+    LConsulta.Open('SELECT id, fecha, total FROM pedidos WHERE cliente_id = ' + IntToStr(AClienteId));
+  finally
+    LConsulta.Free;
+  end;
+end;
+
+procedure GuardarLinea(AConexion: TFDConnection; APedidoId, AProductoId, AUnidades: Integer);
+begin
+  AConexion.ExecSQL('INSERT INTO lineas (pedido_id, producto_id, unidades) VALUES (' + IntToStr(APedidoId) + ', ' +
+    IntToStr(AProductoId) + ', ' + IntToStr(AUnidades) + ')');
+end;
+
+end.

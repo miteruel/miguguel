@@ -1,0 +1,3 @@
+Error en C:\Tienda\src\Pedidos.pas:98.
+Rutina: TPedido.Total
+No hay casos parecidos registrados.

@@ -1,0 +1,7 @@
+Impacto de los cambios en «tienda» (cifras de la última indexación):
+- Redondear · Redondeo.pas:13 · riesgo medio
+    usos en código: 4 · en tests: 0
+    ningún test la nombra
+
+1 rutina(s), 0 nueva(s), 1 usada(s) sin test.
+Las referencias del archivo editado pueden estar desfasadas hasta reindexar.

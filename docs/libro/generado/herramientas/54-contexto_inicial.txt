@@ -1,0 +1,22 @@
+# Contexto inicial: tienda
+
+## Arquitectura
+16 unidades en el grafo (con las externas que usa), 22 dependencias, 1 grupos en ciclo.
+Consulta capas, dependencias y cambios juntos para el detalle.
+
+## Vocabulario (lo más usado en este trabajo)
+- TPedido · src\Pedidos.pas · usos: 15
+- TProducto · src\Producto.pas · usos: 12
+- TProductoFisico · src\Producto.pas · usos: 7
+- TLineaPedido · src\Pedidos.pas · usos: 6
+- TFormaPedido · src\FormaPedido.dfm · usos: 3
+- TFormaPedido · src\FormaPedido.pas · usos: 3
+- TCliente · src\Clientes.pas · usos: 2
+- TProductoFragil · src\Producto.pas · usos: 2
+- TProductoDigital · src\Producto.pas · usos: 1
+
+## Decisiones recientes
+- Ninguna registrada todavía.
+
+## Qué suele cambiar junto
+- Nada repetido todavía.

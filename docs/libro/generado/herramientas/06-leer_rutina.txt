@@ -1,0 +1,19 @@
+--- C:\Tienda\src\Pedidos.pas:26 · Total: Double
+26:     function Total: Double;
+--- C:\Tienda\src\Pedidos.pas:84 · Total: Double
+84: function TPedido.Total: Double;
+85: var
+86:   LLinea: TLineaPedido;
+87: begin
+88:   Result := 0;
+89:   if FLineas.Count = 0 then
+90:     raise EInvalidOpException.Create('Pedido sin líneas');
+91:   for LLinea in FLineas do
+92:     Result := Result + ImporteConDescuento(LLinea.Producto, LLinea.Unidades);
+93:   { Antes se aplicaba el IVA aquí:
+94:   Result := Result * 1.21;
+95:   if Result > 1000 then
+96:     Result := Result - 10;
+97:   Result := Result + GastosDeEnvio; }
+98:   Result := Redondear(Result);
+99: end;

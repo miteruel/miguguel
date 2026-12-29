@@ -1,0 +1,13 @@
+Identificador: Redondear
+Riesgo: medio
+Lo usan 4 archivos de código. No hay tests indexados que lo usen.
+Definiciones: 1
+Archivos de código que lo usan: 4
+Archivos de tests que lo usan: 0
+  - C:\Tienda\src\Descuentos.pas
+  - C:\Tienda\src\Pedidos.pas
+  - C:\Tienda\src\Producto.pas
+  - C:\Tienda\src\Redondeo.pas
+Proyectos que la compilan:
+  - C:\Tienda\Tienda.dpr
+Aviso: los usos se buscan por nombre; dos símbolos con el mismo nombre en unidades distintas se cuentan juntos.

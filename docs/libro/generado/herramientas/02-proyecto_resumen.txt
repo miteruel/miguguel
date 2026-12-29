@@ -1,0 +1,14 @@
+Carpeta: C:\Tienda (trabajo «tienda»)
+Tipo: Aplicación Delphi
+Comandos declarados (no se ejecutan desde aquí):
+- ninguno.
+Requisitos: ninguno detectado.
+Licencia: Sin licencia detectada.
+Salud:
+- Info: sin git. Última modificación de la carpeta: 2026-01-01
+Unidades más acopladas del trabajo:
+- Pedidos (la usan 3, usa 6)
+- Descuentos (la usan 1, usa 3)
+- Producto (la usan 3, usa 1)
+- PruebasPedidos (la usan 0, usa 4)
+- Redondeo (la usan 3, usa 1)

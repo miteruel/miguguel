@@ -1,0 +1,12 @@
+Modulos configurado: todos
+- basico: compilado, activo
+- revision: compilado, activo
+- calidad: compilado, activo
+- equipo: compilado, activo
+- coordinacion: compilado, activo
+- ia: compilado, activo
+- documentacion: compilado, activo
+- gugullm: compilado, activo
+- pastree: compilado, activo
+- makerai: compilado, activo
+- atlas: compilado, activo

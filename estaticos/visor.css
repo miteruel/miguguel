@@ -1,0 +1,153 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* Visor de archivos con resaltado de sintaxis Pascal. */
+
+:root {
+  --pas-kw: #0b5cad;
+  --pas-cm: #6b7385;
+  --pas-st: #9a3412;
+  --pas-nm: #0f766e;
+  --pas-dr: #6d28d9;
+  --visor-activa: rgba(52, 87, 213, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pas-kw: #6cb6ff;
+    --pas-cm: #8b93a5;
+    --pas-st: #f0a070;
+    --pas-nm: #5eead4;
+    --pas-dr: #c4b5fd;
+    --visor-activa: rgba(143, 176, 255, 0.16);
+  }
+}
+
+:root[data-theme="dark"] {
+  --pas-kw: #6cb6ff;
+  --pas-cm: #8b93a5;
+  --pas-st: #f0a070;
+  --pas-nm: #5eead4;
+  --pas-dr: #c4b5fd;
+  --visor-activa: rgba(143, 176, 255, 0.16);
+}
+
+.visor-pagina {
+  padding: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.visor-cabecera h1 {
+  font-size: 1.25rem;
+  margin: 12px 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.visor-cabecera .migas,
+.visor-cabecera .meta {
+  color: var(--secundario);
+  font-size: 0.9rem;
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+}
+
+.visor-aviso {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 14px 16px;
+}
+
+.visor-llegada {
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.visor-llegada > summary {
+  cursor: pointer;
+}
+
+.codigo {
+  font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  margin-top: 12px;
+  padding: 8px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  tab-size: 4;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.linea {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  white-space: pre;
+}
+
+.num {
+  flex: 0 0 4.5em;
+  text-align: right;
+  padding-right: 1em;
+  color: var(--secundario);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cod {
+  flex: 1 0 auto;
+  padding-right: 1em;
+}
+
+.linea-activa {
+  background: var(--visor-activa);
+}
+
+.linea-activa .num {
+  color: var(--acento);
+  font-weight: 600;
+}
+
+.pas-kw { color: var(--pas-kw); font-weight: 600; }
+.pas-cm { color: var(--pas-cm); font-style: italic; }
+.pas-st { color: var(--pas-st); }
+.pas-nm { color: var(--pas-nm); }
+.pas-dr { color: var(--pas-dr); }
+
+@media (max-width: 480px) {
+  .visor-pagina {
+    padding: 12px 16px;
+  }
+  .codigo {
+    font-size: 12px;
+  }
+  .num {
+    flex-basis: 3.5em;
+  }
+}
+
+/* Motivo de una línea y ayuda de Delphi: se abren debajo de la línea (visor.js). */
+.con-motivo .num { cursor: pointer; }
+.con-motivo .num:hover { color: var(--acento); text-decoration: underline; }
+.motivo-linea {
+  position: sticky;
+  left: 0;
+  box-sizing: border-box;
+  max-width: 60rem;
+  margin: 4px 0 4px 4.5em;
+  padding: 8px 12px;
+  white-space: normal;
+  font-family: system-ui, sans-serif;
+  border-left: 3px solid var(--acento);
+  background: var(--fondo);
+}
+.motivo-linea p, .motivo-linea ul { margin: 0 0 4px; }
+.ayuda-linea pre { margin: 0 0 6px; white-space: pre-wrap; font-size: 0.9em; }
+.ayuda-linea .cerrar { float: right; margin-left: 12px; }

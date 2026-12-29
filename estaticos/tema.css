@@ -1,0 +1,73 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* MiGuguel: botón de tema y ajustes de color para el modo oscuro conmutable (estaticos\tema.js).
+ * Las variables base están en app.css (:root, @media oscuro y [data-theme]). Aquí solo se completa lo que
+ * faltaba: tokens que usan los CSS de dependencias, el botón y un par de colores fijos.
+ */
+
+/* Tokens usados por dependencias.css con un valor de respaldo, ahora definidos para los dos temas. */
+:root {
+  --error: var(--peligro);
+  --ok: #1e8e3e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ok: #6ee7a0;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ok: #6ee7a0;
+}
+
+/* Botón de tema: esquina superior derecha, por encima de la cabecera sticky. */
+.tema-boton {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  z-index: 20;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  border-radius: 999px;
+  box-shadow: var(--sombra);
+}
+
+/* La cabecera sticky ocupa todo el ancho: se deja hueco a la derecha para que el botón no tape enlaces.
+ * Va después de app.css, así que también gana en móvil (donde app.css fija el padding de la cabecera). */
+.cabecera {
+  padding-right: 58px;
+}
+
+/* Colores fijos de dependencias.css que no servían en el modo oscuro (blanco sobre el acento claro). */
+.grafo text.nodo.centro { fill: var(--acento-texto); }
+
+/* Filas de tablas con fondo de cambio (Capas, Gemelas): antes iban con style fijo y el texto claro del modo oscuro
+ * no se leía sobre ellas. En claro los colores son los de siempre. */
+:root {
+  --cambio-quitado: #fde8e8;
+  --cambio-anadido: #e6f7e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cambio-quitado: #4a1d24;
+    --cambio-anadido: #1b3a26;
+  }
+}
+
+:root[data-theme="dark"] {
+  --cambio-quitado: #4a1d24;
+  --cambio-anadido: #1b3a26;
+}
+
+.infraccion, .quitada { background: var(--cambio-quitado); color: var(--texto); }
+.permitida, .anadida { background: var(--cambio-anadido); color: var(--texto); }

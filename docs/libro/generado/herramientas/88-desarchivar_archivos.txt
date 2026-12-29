@@ -1,0 +1,2 @@
+Restaurados 1 archivo(s).
+- mover C:\Tienda\_Archivados\src\Muerto.pas -> C:\Tienda\src\Muerto.pas

@@ -1,0 +1,218 @@
+{
+ "descripcion": "Banco para medir cuánto cuesta saber dónde se declara un nombre: 30 nombres reales de src\\ (clases y rutinas con cuerpo) con el archivo que los define, sacado aparte con una expresión regular sobre el código y no con la herramienta medida. Compara dos búsquedas de texto (el nombre suelto y la declaración adivinada) con search_code sym: y buscar_firma. Las de diagnostico sirven para ajustar; las de reserva se miden una vez al final y no se miran al ajustar. Lo usa tools\\banco-definiciones.ps1. Método tomado de bench\\codenav de PasClaw.",
+ "diagnostico": [
+  {
+   "nombre": "TNombreMejorable",
+   "tipo": "clase",
+   "esperado": [
+    "MiGuguel.Busqueda.Diagnostico.pas"
+   ]
+  },
+  {
+   "nombre": "TAmbitoAnalisis",
+   "tipo": "clase",
+   "esperado": [
+    "MiGuguel.Busqueda.Analisis.pas"
+   ]
+  },
+  {
+   "nombre": "TSumaUnidades",
+   "tipo": "clase",
+   "esperado": [
+    "MiGuguel.Busqueda.SumaUnidades.pas"
+   ]
+  },
+  {
+   "nombre": "TClasificadorPureza",
+   "tipo": "clase",
+   "esperado": [
+    "MiGuguel.Semantica.PurezaRutinas.pas"
+   ]
+  },
+  {
+   "nombre": "TEstadoBom",
+   "tipo": "clase",
+   "esperado": [
+    "MiGuguel.Busqueda.Bom.pas"
+   ]
+  },
+  {
+   "nombre": "TRepositorioResumenes",
+   "tipo": "clase",
+   "esperado": [
+    "MiGuguel.Datos.Resumenes.pas"
+   ]
+  },
+  {
+   "nombre": "TAristaUnidad",
+   "tipo": "clase",
+   "esperado": [
+    "MiGuguel.Busqueda.Grafo.pas"
+   ]
+  },
+  {
+   "nombre": "RespaldoOrUltimo",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Busqueda.Buscador.pas"
+   ]
+  },
+  {
+   "nombre": "MarcarFin",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Datos.Trabajos.pas"
+   ]
+  },
+  {
+   "nombre": "DescripcionDe",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Web.Controladores.UsoMcp.pas"
+   ]
+  },
+  {
+   "nombre": "VerificarAuditoria",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Datos.GuguLlm.pas"
+   ]
+  },
+  {
+   "nombre": "Respuestas",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Web.Controladores.Evaluar.pas"
+   ]
+  },
+  {
+   "nombre": "HerramientaUsoHerramientas",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Web.Mcp.Calidad.pas"
+   ]
+  },
+  {
+   "nombre": "MinusculasAscii",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Nucleo.MoverUnidad.pas"
+   ]
+  },
+  {
+   "nombre": "CargarPares",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Busqueda.ReglasPropias.pas"
+   ]
+  },
+  {
+   "nombre": "ContarParametros",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Busqueda.Aridad.pas"
+   ]
+  },
+  {
+   "nombre": "HerramientaPurezaRutinas",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Web.Mcp.Calidad.pas"
+   ]
+  },
+  {
+   "nombre": "IdCarpeta",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Semantica.Ultraresumen.pas"
+   ]
+  },
+  {
+   "nombre": "ListarSobres",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Datos.GuguLlm.pas"
+   ]
+  },
+  {
+   "nombre": "Coordenadas",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Web.Controladores.Parcelas.pas"
+   ]
+  }
+ ],
+ "reserva": [
+  {
+   "nombre": "TTipoHallazgo",
+   "tipo": "clase",
+   "esperado": [
+    "MiGuguel.Nucleo.TipologiaHallazgos.pas"
+   ]
+  },
+  {
+   "nombre": "TLexerPascal",
+   "tipo": "clase",
+   "esperado": [
+    "MiGuguel.Parsers.Pascal.Lexer.pas"
+   ]
+  },
+  {
+   "nombre": "TLlamadaMcp",
+   "tipo": "clase",
+   "esperado": [
+    "MiGuguel.Web.Mcp.pas"
+   ]
+  },
+  {
+   "nombre": "ResumirArgumentos",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Datos.AuditoriaMcp.pas"
+   ]
+  },
+  {
+   "nombre": "NombreMd",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Semantica.ConsultasGrafo.pas"
+   ]
+  },
+  {
+   "nombre": "EstaEnLista",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Web.Controladores.Hallazgos.pas"
+   ]
+  },
+  {
+   "nombre": "ExtrasCustom",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Nucleo.TuGuguel.pas"
+   ]
+  },
+  {
+   "nombre": "RegistrarEvento",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Datos.Bloqueos.pas"
+   ]
+  },
+  {
+   "nombre": "LeerFuente",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Busqueda.FusionUnidades.pas"
+   ]
+  },
+  {
+   "nombre": "ArchivoPorId",
+   "tipo": "rutina",
+   "esperado": [
+    "MiGuguel.Busqueda.Lectura.pas",
+    "MiGuguel.Datos.Evaluaciones.pas"
+   ]
+  }
+ ]
+}

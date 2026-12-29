@@ -1,0 +1,26 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* Selector «Ordenar por» junto al resumen de resultados (contenido y archivos). */
+.barra-resumen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.barra-resumen .resumen { margin: 0; }
+.orden { margin: 0; font-size: 0.9rem; }
+.orden label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto);
+}
+.orden select {
+  font: inherit;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--superficie);
+  color: var(--texto);
+}

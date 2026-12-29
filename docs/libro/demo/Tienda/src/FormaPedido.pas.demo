@@ -1,0 +1,33 @@
+unit FormaPedido;
+
+// La pantalla del pedido. btnAceptar tiene manejador; btnCancelar lo declara en el .dfm pero nadie lo escribió.
+
+interface
+
+uses
+  Vcl.Forms,
+  Vcl.StdCtrls,
+  Pedidos;
+
+type
+  TFormaPedido = class(TForm)
+    btnAceptar: TButton;
+    btnCancelar: TButton;
+    procedure btnAceptarClick(Sender: TObject);
+  private
+    FPedido: TPedido;
+  end;
+
+implementation
+
+{$R *.dfm}
+
+procedure TFormaPedido.btnAceptarClick(Sender: TObject);
+begin
+  if FPedido <> nil then
+    ModalResult := 1
+  else
+    raise Exception.Create('Cantidad no válida');
+end;
+
+end.

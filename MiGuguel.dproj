@@ -1,0 +1,1468 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{5C2F8A41-7D3B-4E19-9A6C-2B8E0F1D7A93}</ProjectGuid>
+        <MainSource>MiGuguel.dpr</MainSource>
+        <ProjectVersion>20.3</ProjectVersion>
+        <FrameworkType>None</FrameworkType>
+        <Base>True</Base>
+        <Config Condition="'$(Config)'==''">Debug</Config>
+        <Platform Condition="'$(Platform)'==''">Win64</Platform>
+        <TargetedPlatforms>2</TargetedPlatforms>
+        <AppType>Console</AppType>
+        <ProjectName Condition="'$(ProjectName)'==''">MiGuguel</ProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Android' and '$(Base)'=='true') or '$(Base_Android)'!=''">
+        <Base_Android>true</Base_Android>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Android64' and '$(Base)'=='true') or '$(Base_Android64)'!=''">
+        <Base_Android64>true</Base_Android64>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Base)'=='true') or '$(Base_Win32)'!=''">
+        <Base_Win32>true</Base_Win32>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Debug' or '$(Cfg_1)'!=''">
+        <Cfg_1>true</Cfg_1>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Release' or '$(Cfg_2)'!=''">
+        <Cfg_2>true</Cfg_2>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win64' and '$(Cfg_2)'=='true') or '$(Cfg_2_Win64)'!=''">
+        <Cfg_2_Win64>true</Cfg_2_Win64>
+        <CfgParent>Cfg_2</CfgParent>
+        <Cfg_2>true</Cfg_2>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base)'!=''">
+        <DCC_ExeOutput>.</DCC_ExeOutput>
+        <DCC_DcuOutput>dcu\$(Platform)\$(Config)</DCC_DcuOutput>
+        <DCC_Hints>true</DCC_Hints>
+        <DCC_Warnings>true</DCC_Warnings>
+        <SanitizedProjectName>MiGuguel</SanitizedProjectName>
+        <Icon_MainIcon>$(BDS)\bin\delphi_PROJECTICON.ico</Icon_MainIcon>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Android)'!=''">
+        <VerInfo_Keys>package=com.embarcadero.$(MSBuildProjectName);label=$(MSBuildProjectName);versionCode=1;versionName=1.0.0;persistent=False;restoreAnyVersion=False;installLocation=auto;largeHeap=False;theme=TitleBar;hardwareAccelerated=true;apiKey=;minSdkVersion=23;targetSdkVersion=35</VerInfo_Keys>
+        <BT_BuildType>Debug</BT_BuildType>
+        <EnabledSysJars>activity-1.7.2.dex.jar;annotation-experimental-1.4.1.dex.jar;annotation-jvm-1.8.1.dex.jar;annotations-13.0.dex.jar;appcompat-1.2.0.dex.jar;appcompat-resources-1.2.0.dex.jar;billing-7.1.1.dex.jar;biometric-1.1.0.dex.jar;browser-1.4.0.dex.jar;cloud-messaging.dex.jar;collection-jvm-1.4.2.dex.jar;concurrent-futures-1.1.0.dex.jar;core-1.15.0.dex.jar;core-common-2.2.0.dex.jar;core-ktx-1.15.0.dex.jar;core-runtime-2.2.0.dex.jar;cursoradapter-1.0.0.dex.jar;customview-1.0.0.dex.jar;documentfile-1.0.0.dex.jar;drawerlayout-1.0.0.dex.jar;error_prone_annotations-2.9.0.dex.jar;exifinterface-1.3.6.dex.jar;firebase-annotations-16.2.0.dex.jar;firebase-common-20.3.1.dex.jar;firebase-components-17.1.0.dex.jar;firebase-datatransport-18.1.7.dex.jar;firebase-encoders-17.0.0.dex.jar;firebase-encoders-json-18.0.0.dex.jar;firebase-encoders-proto-16.0.0.dex.jar;firebase-iid-interop-17.1.0.dex.jar;firebase-installations-17.1.3.dex.jar;firebase-installations-interop-17.1.0.dex.jar;firebase-measurement-connector-19.0.0.dex.jar;firebase-messaging-23.1.2.dex.jar;fmx.dex.jar;fragment-1.2.5.dex.jar;google-play-licensing.dex.jar;interpolator-1.0.0.dex.jar;javax.inject-1.dex.jar;kotlin-stdlib-1.8.22.dex.jar;kotlin-stdlib-common-1.8.22.dex.jar;kotlin-stdlib-jdk7-1.8.22.dex.jar;kotlin-stdlib-jdk8-1.8.22.dex.jar;kotlinx-coroutines-android-1.6.4.dex.jar;kotlinx-coroutines-core-jvm-1.6.4.dex.jar;legacy-support-core-utils-1.0.0.dex.jar;lifecycle-common-2.6.2.dex.jar;lifecycle-livedata-2.6.2.dex.jar;lifecycle-livedata-core-2.6.2.dex.jar;lifecycle-runtime-2.6.2.dex.jar;lifecycle-service-2.6.2.dex.jar;lifecycle-viewmodel-2.6.2.dex.jar;lifecycle-viewmodel-savedstate-2.6.2.dex.jar;listenablefuture-1.0.dex.jar;loader-1.0.0.dex.jar;localbroadcastmanager-1.0.0.dex.jar;okio-jvm-3.4.0.dex.jar;play-services-ads-22.2.0.dex.jar;play-services-ads-base-22.2.0.dex.jar;play-services-ads-identifier-18.0.0.dex.jar;play-services-ads-lite-22.2.0.dex.jar;play-services-appset-16.0.1.dex.jar;play-services-base-18.5.0.dex.jar;play-services-basement-18.4.0.dex.jar;play-services-cloud-messaging-17.0.1.dex.jar;play-services-location-21.0.1.dex.jar;play-services-maps-18.1.0.dex.jar;play-services-measurement-base-20.1.2.dex.jar;play-services-measurement-sdk-api-20.1.2.dex.jar;play-services-stats-17.0.2.dex.jar;play-services-tasks-18.2.0.dex.jar;print-1.0.0.dex.jar;profileinstaller-1.3.0.dex.jar;room-common-2.2.5.dex.jar;room-runtime-2.2.5.dex.jar;savedstate-1.2.1.dex.jar;sqlite-2.1.0.dex.jar;sqlite-framework-2.1.0.dex.jar;startup-runtime-1.1.1.dex.jar;tracing-1.2.0.dex.jar;transport-api-3.0.0.dex.jar;transport-backend-cct-3.1.8.dex.jar;transport-runtime-3.1.8.dex.jar;user-messaging-platform-2.0.0.dex.jar;vectordrawable-1.1.0.dex.jar;vectordrawable-animated-1.1.0.dex.jar;versionedparcelable-1.1.1.dex.jar;viewpager-1.0.0.dex.jar;work-runtime-2.7.0.dex.jar</EnabledSysJars>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Android64)'!=''">
+        <VerInfo_Keys>package=com.embarcadero.$(MSBuildProjectName);label=$(MSBuildProjectName);versionCode=1;versionName=1.0.0;persistent=False;restoreAnyVersion=False;installLocation=auto;largeHeap=False;theme=TitleBar;hardwareAccelerated=true;apiKey=;minSdkVersion=23;targetSdkVersion=35</VerInfo_Keys>
+        <BT_BuildType>Debug</BT_BuildType>
+        <EnabledSysJars>activity-1.7.2.dex.jar;annotation-experimental-1.4.1.dex.jar;annotation-jvm-1.8.1.dex.jar;annotations-13.0.dex.jar;appcompat-1.2.0.dex.jar;appcompat-resources-1.2.0.dex.jar;billing-7.1.1.dex.jar;biometric-1.1.0.dex.jar;browser-1.4.0.dex.jar;cloud-messaging.dex.jar;collection-jvm-1.4.2.dex.jar;concurrent-futures-1.1.0.dex.jar;core-1.15.0.dex.jar;core-common-2.2.0.dex.jar;core-ktx-1.15.0.dex.jar;core-runtime-2.2.0.dex.jar;cursoradapter-1.0.0.dex.jar;customview-1.0.0.dex.jar;documentfile-1.0.0.dex.jar;drawerlayout-1.0.0.dex.jar;error_prone_annotations-2.9.0.dex.jar;exifinterface-1.3.6.dex.jar;firebase-annotations-16.2.0.dex.jar;firebase-common-20.3.1.dex.jar;firebase-components-17.1.0.dex.jar;firebase-datatransport-18.1.7.dex.jar;firebase-encoders-17.0.0.dex.jar;firebase-encoders-json-18.0.0.dex.jar;firebase-encoders-proto-16.0.0.dex.jar;firebase-iid-interop-17.1.0.dex.jar;firebase-installations-17.1.3.dex.jar;firebase-installations-interop-17.1.0.dex.jar;firebase-measurement-connector-19.0.0.dex.jar;firebase-messaging-23.1.2.dex.jar;fmx.dex.jar;fragment-1.2.5.dex.jar;google-play-licensing.dex.jar;interpolator-1.0.0.dex.jar;javax.inject-1.dex.jar;kotlin-stdlib-1.8.22.dex.jar;kotlin-stdlib-common-1.8.22.dex.jar;kotlin-stdlib-jdk7-1.8.22.dex.jar;kotlin-stdlib-jdk8-1.8.22.dex.jar;kotlinx-coroutines-android-1.6.4.dex.jar;kotlinx-coroutines-core-jvm-1.6.4.dex.jar;legacy-support-core-utils-1.0.0.dex.jar;lifecycle-common-2.6.2.dex.jar;lifecycle-livedata-2.6.2.dex.jar;lifecycle-livedata-core-2.6.2.dex.jar;lifecycle-runtime-2.6.2.dex.jar;lifecycle-service-2.6.2.dex.jar;lifecycle-viewmodel-2.6.2.dex.jar;lifecycle-viewmodel-savedstate-2.6.2.dex.jar;listenablefuture-1.0.dex.jar;loader-1.0.0.dex.jar;localbroadcastmanager-1.0.0.dex.jar;okio-jvm-3.4.0.dex.jar;play-services-ads-22.2.0.dex.jar;play-services-ads-base-22.2.0.dex.jar;play-services-ads-identifier-18.0.0.dex.jar;play-services-ads-lite-22.2.0.dex.jar;play-services-appset-16.0.1.dex.jar;play-services-base-18.5.0.dex.jar;play-services-basement-18.4.0.dex.jar;play-services-cloud-messaging-17.0.1.dex.jar;play-services-location-21.0.1.dex.jar;play-services-maps-18.1.0.dex.jar;play-services-measurement-base-20.1.2.dex.jar;play-services-measurement-sdk-api-20.1.2.dex.jar;play-services-stats-17.0.2.dex.jar;play-services-tasks-18.2.0.dex.jar;print-1.0.0.dex.jar;profileinstaller-1.3.0.dex.jar;room-common-2.2.5.dex.jar;room-runtime-2.2.5.dex.jar;savedstate-1.2.1.dex.jar;sqlite-2.1.0.dex.jar;sqlite-framework-2.1.0.dex.jar;startup-runtime-1.1.1.dex.jar;tracing-1.2.0.dex.jar;transport-api-3.0.0.dex.jar;transport-backend-cct-3.1.8.dex.jar;transport-runtime-3.1.8.dex.jar;user-messaging-platform-2.0.0.dex.jar;vectordrawable-1.1.0.dex.jar;vectordrawable-animated-1.1.0.dex.jar;versionedparcelable-1.1.1.dex.jar;viewpager-1.0.0.dex.jar;work-runtime-2.7.0.dex.jar</EnabledSysJars>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Win32)'!=''">
+        <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
+        <BT_BuildType>Debug</BT_BuildType>
+        <VerInfo_Keys>CompanyName=;FileDescription=$(MSBuildProjectName);FileVersion=1.3.0.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.3.0.0;Comments=</VerInfo_Keys>
+        <VerInfo_Locale>1033</VerInfo_Locale>
+        <UWP_DelphiLogo44>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_44.png</UWP_DelphiLogo44>
+        <UWP_DelphiLogo150>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_150.png</UWP_DelphiLogo150>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2_Win64)'!=''">
+        <DCC_AssertionsAtRuntime>false</DCC_AssertionsAtRuntime>
+        <DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
+        <DCC_IOChecking>false</DCC_IOChecking>
+        <VerInfo_Locale>3082</VerInfo_Locale>
+        <Manifest_File>(None)</Manifest_File>
+        <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
+    </PropertyGroup>
+    <ItemGroup>
+        <DelphiCompile Include="$(MainSource)">
+            <MainSource>MainSource</MainSource>
+        </DelphiCompile>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Listas.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Formato.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Tokens.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Bandeja.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Configuracion.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.AsistenteConfig.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.ClavesIni.pas"/>
+        <DCCReference Include="src\Aplicacion\MiGuguel.Aplicacion.AjustesIni.pas"/>
+        <DCCReference Include="src\Aplicacion\MiGuguel.Aplicacion.Aplicacion.pas"/>
+        <DCCReference Include="src\Aplicacion\MiGuguel.Aplicacion.Bases.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Publicar.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Secretos.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Registro.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.PilaHilo.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.RegistroVuelo.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Simbolos.pas"/>
+        <DCCReference Include="src\Aplicacion\MiGuguel.Aplicacion.Nocturna.pas"/>
+        <DCCReference Include="src\Aplicacion\MiGuguel.Aplicacion.CopiaDiaria.pas"/>
+        <DCCReference Include="src\Aplicacion\MiGuguel.Aplicacion.ProyectosWeb.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.RegistroMcp.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Cancelacion.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.PerfilAnomalias.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Comprobaciones.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.ScriptsProyecto.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Rafagas.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Rutas.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Subpalabras.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Ambito.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.UsosVisibles.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Conexion.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Esquema.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Migraciones.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Estadisticas.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.CambiosRecientes.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Trabajos.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.TrabajosJson.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Copias.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.CopiaDatos.pas"/>
+        <DCCReference Include="src\Indexador\MiGuguel.Indexador.Codificacion.pas"/>
+        <DCCReference Include="src\Indexador\MiGuguel.Indexador.Exclusiones.pas"/>
+        <DCCReference Include="src\Indexador\MiGuguel.Indexador.Motor.pas"/>
+        <DCCReference Include="src\Indexador\MiGuguel.Indexador.Gestor.pas"/>
+        <DCCReference Include="src\Indexador\MiGuguel.Indexador.Parcelas.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Interfaces.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Ollama.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Generador.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Buscador.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.FueraDeLugar.pas"/>
+        <DCCReference Include="src\Estructuras\MiGuguel.Estructuras.Consulta.pas"/>
+        <DCCReference Include="src\Estructuras\MiGuguel.Estructuras.Preguntas.pas"/>
+        <DCCReference Include="src\Estructuras\MiGuguel.Estructuras.Perfil.pas"/>
+        <DCCReference Include="src\Estructuras\MiGuguel.Estructuras.Cabeceras.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Repositorios.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Docker.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.TareasGugu.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Hallazgos.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Evaluaciones.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.ResumenesPasos.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.AuditoriaMcp.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Redaccion.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.TareasGugu.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.GuguLlmCifrado.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.GuguLlmSobre.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.GuguLlmValidador.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Proteccion.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.GuguLlm.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Tareas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Tareas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.ArbolClases.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Relaciones.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.TiposRepetidos.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.UsosCompilador.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Enlaces.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.DireccionLocal.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Enlaces.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.IndexadorEnlaces.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.ProyectosWeb.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.MoverUnidad.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Mover.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.TuGuguel.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.TuGuguel.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Rutas.TuGuguel.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.TuGuguel.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Contratos.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Servicios.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Servicios.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Minimo.Servidor.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Custom.Pagina.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Minimo.Enrutador.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Consejos.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Trozos.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Vectores.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.OllamaChat.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Preguntas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Dependencias.pas"/>
+        <DCCReference Include="src\Indexador\MiGuguel.Indexador.Vigilancia.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Duplicados.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.MapaSemantico.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Gemelas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Diferencias.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Impacto.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Reglas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Capas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Incorporacion.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.ReglasPropias.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.InventarioMigracion.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Consenso.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Secretos.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.PlantillaTest.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.ExplicarRutina.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.SumaUnidades.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.FusionUnidades.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.MismosUsos.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Suma.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Clics.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Archivado.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.ListaRdc.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.ConexionPareja.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.EscrituraSegura.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.RutaLarga.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Idioma.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Papelera.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.TipoProyecto.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.TiposManuales.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.FichaProyecto.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Ejecucion.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Cambio.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Buzon.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Vision.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Coordinacion.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Asistencia.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Ficha.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Paquete.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Gugu.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Parejas.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Decisiones.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Fases.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Instantaneas.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.UsoMcp.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Verificacion.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Falso.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.EnlaceRevision.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Modulos.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.RutasPropias.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Herramientas.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.ErroresMcp.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.ResultadosPendientes.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.LlamadasCompartidas.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.LanzarProceso.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Bitacora.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Encargos.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.EncargoTokens.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.FotosEncargo.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.ComandoAgente.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Bitacora.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Bitacora.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Encargos.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.CambiosEncargo.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.DeshacerEncargo.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Contraste.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.ConfianzaEncargo.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Jornada.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Repetidos.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Jornada.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Reincidencias.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.MisReglas.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.MisReglas.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.Pascal.SentenciasWith.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.Pascal.Cadena.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.SentenciasWith.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.MisReglas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.MisReglas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Atencion.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Atencion.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Encargos.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.DeshacerEncargo.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.HooksAgentes.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.RegistrarAgentes.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Experimentos.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Llegada.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.FichaIde.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.VistasIde.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.EditorIde.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Todo.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Llegada.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Ide.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.IdeEditor.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.BuscarTodo.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Bitacora.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Recetas.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.PerfilesTrabajo.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Perfil.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.GuguAvisos.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Decisiones.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Mapa.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Progreso.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Gugu.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.GuguCliente.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Ramas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Ramas.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.MapaBD.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Tablas.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Vaciado.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Publicar.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Csv.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Esquema.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.AnalisisTrabajo.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Diff.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.InformePdf.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Paneles.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.HerramientaWeb.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Tablas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Bases.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Proyecto.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Comprobaciones.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Proyecto.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Fotos.pas"/>
+        <DCCReference Include="src\Adaptadores\MiGuguel.Adaptadores.Interfaz.pas"/>
+        <DCCReference Include="src\Adaptadores\MiGuguel.Adaptadores.Xml.pas"/>
+        <DCCReference Include="src\Adaptadores\MiGuguel.Adaptadores.Zip.pas"/>
+        <DCCReference Include="src\Adaptadores\MiGuguel.Adaptadores.Formatos.pas"/>
+        <DCCReference Include="src\Adaptadores\MiGuguel.Adaptadores.Sqlite.pas"/>
+        <DCCReference Include="src\Adaptadores\MiGuguel.Adaptadores.Registro.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Calibracion.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Ejemplo.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Notas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Informes.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Editor.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.ColaIde.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Pendientes.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Conversaciones.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Saneador.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Resumenes.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.HallazgosIA.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.TipologiaHallazgos.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Decision.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.ClasificadorHallazgos.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Pureza.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.PurezaRutinas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.UsesSinUsar.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.EvaluadorModelos.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Ultraresumen.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.CarpetasVectores.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Entidades.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Grafo.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.GrafoExportacion.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.CoCambios.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Federada.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Ruta.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Boletin.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Riesgo.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.BorradorRevision.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Glosario.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Informe.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Intencion.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Comparar.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Conocimiento.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Capsula.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Aridad.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.AuditarSesion.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.HallazgosEstaticos.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Sarif.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Auditor.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.TablasSql.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Calidad.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.UnidadesRepetidas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.PruebasDe.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.EstadoDeCambios.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.CopiaAislada.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.ImpactoCambios.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.PlanArchivado.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Bom.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.CodificacionDe.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.PerfilesAfectados.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.ContextoSesion.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Afirmaciones.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.DondeVaEsto.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.DiffSemantico.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.CoberturaDeCambio.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.BancoBusqueda.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.DecisionesAbiertas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.PorQueLento.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.ReproducirLlamada.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.PlanDeCambio.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Refactor.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.AsistenteLocal.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Resumenes.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Archivos.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Filas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.DatosRiesgo.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.DatosParcelas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.CarpetasCubiertas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.DatosLectura.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Suscripciones.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Entorno.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Avance.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Proveedores.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.ProyectosDelphi.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Pastree.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.PastreeVivo.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Pastree.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Pastree.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Rutas.Pastree.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Atlas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Atlas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Atlas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Rutas.Atlas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.FalsosPositivos.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Estructura.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Prompts.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.Consultas.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.ConsultasGrafo.pas"/>
+        <DCCReference Include="src\Semantica\MiGuguel.Semantica.MakerAi.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Procesos.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Prompts.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.A2A.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.A2A.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Estilo.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Etiquetas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Prediccion.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Carnet.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Pantallas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Cuaderno.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Diagnostico.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Firmas.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Dificil.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Confianza.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Lectura.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Red.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Errores.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.TareasPerfil.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Bloqueos.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.CentinelaSql.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Mantenimiento.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Recorrido.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Revision.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Secuencia.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Mapa.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.TiposArchivo.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Entidades.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Entidades.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.Interfaz.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.Pascal.Lexer.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.Formulario.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.Proyecto.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.Pascal.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.Pascal.Tipos.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.Texto.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.Lexico.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.Python.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.ActionScript.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.Mxml.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.JavaScript.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.CSharp.pas"/>
+        <DCCReference Include="src\Parsers\MiGuguel.Parsers.Registro.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.FiltrosExtra.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Consulta.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Buscador.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Fusion.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Orden.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Exportacion.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Sugerencias.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Arbol.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Sugerir.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Parametros.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Buscar.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Plantillas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Rutas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Rutas.Revision.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Revision.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Rutas.Calidad.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Rutas.Documentacion.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Rutas.Ia.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Rutas.Equipo.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Inicio.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Mcp.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Basico.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Catalogo.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Flujo.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Comun.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Revision.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Calidad.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Utilidades.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Documentacion.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Trazado.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Ia.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Coordinacion.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.GuguLlm.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.GuguLlmEntrega.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.GuguCapturados.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.GuguLlm.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Dialogos.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Rutas.GuguLlm.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Mcp.Equipo.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Api.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Api.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Dependencias.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.GrafoDependencias.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Duplicados.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Gemelas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Hallazgos.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Evaluar.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.UsoMcp.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Reglas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Capas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.ArbolClases.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Relaciones.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Semantica.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Repetidos.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.UsosCompilador.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Enlaces.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Llamadas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Parcelas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Asistentes.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Ultraresumen.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Errores.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Perfil.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Log.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Repos.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.ProyectosWeb.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Repos.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Git.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.ProcesoExterno.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.ProyectosWeb.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Lectura.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.RiesgoRevision.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Pendientes.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Sugerir.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Calibracion.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Notas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Informes.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Ayuda.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Seguridad.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.CacheEstaticos.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Copias.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Libro.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.Chm.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.AyudaDelphi.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.AyudaDelphi.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.AyudaDelphi.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Manual.pas"/>
+        <DCCReference Include="src\Nucleo\MiGuguel.Nucleo.CompararTextos.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.Recetas.pas"/>
+        <DCCReference Include="src\Datos\MiGuguel.Datos.InformesReceta.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Recetas.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.AsistenteConfig.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Estado.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Explorar.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Analisis.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Analisis.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Markdown.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Trabajos.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Exportar.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Visor.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Idioma.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Controladores.Multimedia.pas"/>
+        <DCCReference Include="src\Busqueda\MiGuguel.Busqueda.Multimedia.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.ResaltadoPascal.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.Enrutador.pas"/>
+        <DCCReference Include="src\Web\MiGuguel.Web.WebModule.pas">
+            <Form>WebModuleMiGuguel</Form>
+            <DesignClass>TWebModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="src\Web\MiGuguel.Web.Servidor.pas"/>
+        <BuildConfiguration Include="Base">
+            <Key>Base</Key>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Debug">
+            <Key>Cfg_1</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Release">
+            <Key>Cfg_2</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+    </ItemGroup>
+    <Import Project="$(BDS)\bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\bin\CodeGear.Delphi.Targets')"/>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType>Console</Borland.ProjectType>
+        <BorlandProject>
+            <Delphi.Personality>
+                <Source>
+                    <Source Name="MainSource">MiGuguel.dpr</Source>
+                </Source>
+                <Excluded_Packages>
+                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\37.0\Bpl\MITPackMakerAI.bpl">(untitled)</Excluded_Packages>
+                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\37.0\Bpl\RaizeComponentsVcl_Design370.bpl">File C:\Users\Public\Documents\Embarcadero\Studio\37.0\Bpl\RaizeComponentsVcl_Design370.bpl not found</Excluded_Packages>
+                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\37.0\Bpl\RaizeComponentsVclDb_Design370.bpl">File C:\Users\Public\Documents\Embarcadero\Studio\37.0\Bpl\RaizeComponentsVclDb_Design370.bpl not found</Excluded_Packages>
+                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\37.0\Bpl\uMakerAi.UI.bpl">(untitled)</Excluded_Packages>
+                    <Excluded_Packages Name="dclfrControlsLibrary37.bpl">File dclfrControlsLibrary37.bpl not found</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dcloffice2k370.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dclofficexp370.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
+                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\37.0\Bpl\MITPackPythonMakerAI.bpl">(untitled)</Excluded_Packages>
+                </Excluded_Packages>
+            </Delphi.Personality>
+            <Platforms>
+                <Platform value="Android">False</Platform>
+                <Platform value="Android64">False</Platform>
+                <Platform value="Win32">False</Platform>
+                <Platform value="Win64">True</Platform>
+            </Platforms>
+            <Deployment Version="5">
+                <DeployFile LocalName="$(BDS)\Redist\iossimulator\libcgunwind.1.0.dylib" Class="DependencyModule">
+                    <Platform Name="iOSSimulator">
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployFile LocalName="$(BDS)\Redist\iossimulator\libpcre.dylib" Class="DependencyModule">
+                    <Platform Name="iOSSimulator">
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployFile LocalName="$(BDS)\Redist\osx32\libcgunwind.1.0.dylib" Class="DependencyModule">
+                    <Platform Name="OSX32">
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployFile LocalName="MiGuguel.exe" Configuration="Debug" Class="ProjectOutput">
+                    <Platform Name="Win64">
+                        <RemoteName>MiGuguel.exe</RemoteName>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployClass Name="AdditionalDebugSymbols">
+                    <Platform Name="OSX32">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidFileProvider">
+                    <Platform Name="Android">
+                        <RemoteDir>res\xml</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\xml</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidLibnativeArmeabiFile">
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\armeabi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\armeabi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidLibnativeArmeabiv7aFile">
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidLibnativeMipsFile">
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\mips</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\mips</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidServiceOutput">
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\arm64-v8a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidServiceOutput_Android32">
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashImageDef">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashImageDefV21">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-anydpi-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-anydpi-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashStyles">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashStylesV21">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashStylesV31">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashStylesV35">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values-v35</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values-v35</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_AdaptiveIcon">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-anydpi-v26</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-anydpi-v26</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_AdaptiveIconBackground">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_AdaptiveIconForeground">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_AdaptiveIconMonochrome">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_AdaptiveIconV33">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-anydpi-v33</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-anydpi-v33</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_Colors">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_ColorsDark">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values-night-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values-night-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_DefaultAppIcon">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon144">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon192">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xxxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xxxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon36">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-ldpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-ldpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon48">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-mdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-mdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon72">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-hdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-hdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon96">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_NotificationIcon24">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-mdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-mdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_NotificationIcon36">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-hdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-hdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_NotificationIcon48">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_NotificationIcon72">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_NotificationIcon96">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xxxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xxxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_SplashImage426">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-small</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-small</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_SplashImage470">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-normal</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-normal</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_SplashImage640">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-large</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-large</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_SplashImage960">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xlarge</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-xlarge</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_Strings">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\values</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_VectorizedNotificationIcon">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-anydpi-v24</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-anydpi-v24</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_VectorizedSplash">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_VectorizedSplashDark">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-night-anydpi-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-night-anydpi-v21</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_VectorizedSplashV31">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-anydpi-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-anydpi-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_VectorizedSplashV31Dark">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-night-anydpi-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>res\drawable-night-anydpi-v31</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="DebugSymbols">
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="DependencyFramework">
+                    <Platform Name="OSX32">
+                        <Operation>1</Operation>
+                        <Extensions>.framework</Extensions>
+                    </Platform>
+                    <Platform Name="OSX64">
+                        <Operation>1</Operation>
+                        <Extensions>.framework</Extensions>
+                    </Platform>
+                    <Platform Name="OSXARM64">
+                        <Operation>1</Operation>
+                        <Extensions>.framework</Extensions>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="DependencyModule">
+                    <Platform Name="OSX32">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="OSX64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="OSXARM64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                        <Extensions>.dll;.bpl</Extensions>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Required="true" Name="DependencyPackage">
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="OSX64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="OSXARM64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                        <Extensions>.bpl</Extensions>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="File">
+                    <Platform Name="Android">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="OSX64">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="OSXARM64">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectAndroidManifest">
+                    <Platform Name="Android">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectOSXDebug"/>
+                <DeployClass Name="ProjectOSXEntitlements"/>
+                <DeployClass Name="ProjectOSXInfoPList"/>
+                <DeployClass Name="ProjectOSXResource">
+                    <Platform Name="OSX32">
+                        <RemoteDir>Contents\Resources</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSX64">
+                        <RemoteDir>Contents\Resources</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSXARM64">
+                        <RemoteDir>Contents\Resources</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Required="true" Name="ProjectOutput">
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\arm64-v8a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Linux64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSX64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSXARM64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectOutput_Android32">
+                    <Platform Name="Android64">
+                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectUWPManifest">
+                    <Platform Name="Win32">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win64x">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectiOSDeviceDebug">
+                    <Platform Name="iOSDevice32">
+                        <RemoteDir>..\$(PROJECTNAME).app.dSYM\Contents\Resources\DWARF</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).app.dSYM\Contents\Resources\DWARF</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).app.dSYM\Contents\Resources\DWARF</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectiOSEntitlements"/>
+                <DeployClass Name="ProjectiOSInfoPList"/>
+                <DeployClass Name="ProjectiOSLaunchScreen"/>
+                <DeployClass Name="ProjectiOSResource">
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="UWP_DelphiLogo150">
+                    <Platform Name="Win32">
+                        <RemoteDir>Assets</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win64">
+                        <RemoteDir>Assets</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="UWP_DelphiLogo44">
+                    <Platform Name="Win32">
+                        <RemoteDir>Assets</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Win64">
+                        <RemoteDir>Assets</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iOS_AppStore1024">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_AppIcon152">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_AppIcon167">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_Launch2x">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_LaunchDark2x">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_Notification40">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_Setting58">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_SpotLight80">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_AppIcon120">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_AppIcon180">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Launch2x">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Launch3x">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_LaunchDark2x">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_LaunchDark3x">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\LaunchScreenImage.imageset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Notification40">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Notification60">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Setting58">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Setting87">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Spotlight120">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Spotlight80">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimARM64">
+                        <RemoteDir>..\$(PROJECTNAME).launchscreen\Assets\AppIcon.appiconset</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <ProjectRoot Platform="Android" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="Android64" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="iOSDevice32" Name="$(PROJECTNAME).app"/>
+                <ProjectRoot Platform="iOSDevice64" Name="$(PROJECTNAME).app"/>
+                <ProjectRoot Platform="iOSSimARM64" Name="$(PROJECTNAME).app"/>
+                <ProjectRoot Platform="Linux64" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="OSX32" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="OSX64" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="OSXARM64" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="Win32" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="Win64" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="Win64x" Name="$(PROJECTNAME)"/>
+            </Deployment>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+    <Import Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj" Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj')"/>
+    <Import Project="$(MSBuildProjectName).deployproj" Condition="Exists('$(MSBuildProjectName).deployproj')"/>
+</Project>

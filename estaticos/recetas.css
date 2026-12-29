@@ -1,0 +1,38 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* MiGuguel: recetas (/recetas, el editor y el informe). */
+.receta { margin: 0 0 14px; padding: 10px 16px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
+.receta h3 { margin: 4px 0; }
+.receta p { margin: 4px 0; }
+.receta-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 8px 0; }
+.receta-acciones form { margin: 0; }
+.recetas button.secundario { background: transparent; border-color: var(--borde); color: var(--acento); }
+.receta-datos, .receta-buscador { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 16px; margin: 10px 0; }
+.receta-datos label { display: flex; flex-direction: column; flex: 1 1 260px; font-size: 14px; }
+.receta-editor { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; }
+#receta-lienzo { height: 68vh; min-height: 420px; border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; }
+#receta-panel { max-height: 68vh; overflow-y: auto; padding: 4px 14px; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie); }
+#receta-panel h2 { margin: 8px 0; font-size: 18px; overflow-wrap: anywhere; }
+#receta-panel label { display: block; margin-top: 10px; font-weight: 600; }
+#receta-panel input { display: block; width: 100%; }
+.recetas input[type="text"], .recetas input[type="search"], .recetas input[type="number"], .recetas select { box-sizing: border-box; padding: 7px 9px;
+  font: inherit; font-weight: 400; color: inherit; background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; }
+.receta-buscador { align-items: center; }
+#receta-panel .meta { margin: 2px 0 6px; font-size: 13px; }
+.receta-hueco { margin: 12px 0; padding: 10px 14px; border: 1px dashed var(--borde); border-radius: var(--radio); color: var(--secundario); }
+.receta-paso h3 { margin: 18px 0 2px; }
+.recetas .hw-texto { white-space: pre-wrap; overflow-wrap: anywhere; padding: 10px 12px; font-size: 13px; border: 1px solid var(--borde);
+  border-radius: var(--radio); background: var(--superficie); }
+.recetas .hw-error { border-color: var(--peligro); }
+@media (max-width: 900px) {
+  .receta-editor { grid-template-columns: 1fr; }
+  #receta-panel { max-height: none; }
+}
+@media print {
+  .no-imprimir, .cabecera, .tema-boton { display: none !important; }
+}
+.receta-anteriores { margin: 6px 0; font-size: 14px; }
+.receta-cambios h4 { margin: 8px 0 2px; font-size: 14px; }
+.receta-cambio { margin: 0; padding: 0; list-style: none; font-family: Consolas, monospace; font-size: 13px; }
+.receta-cambio li { padding: 1px 8px; white-space: pre-wrap; overflow-wrap: anywhere; border-left: 3px solid var(--borde); }
+.receta-datos .regla-activa { flex: 0 0 auto; padding-bottom: 8px; }
+.recetas details ul { margin: 6px 0; font-size: 14px; overflow-wrap: anywhere; }

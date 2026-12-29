@@ -1,0 +1,6 @@
+## Paso 1 de 5: Forma general
+16 unidades, 22 dependencias y 6 capas.
+
+**Pregunta:** Antes de leer nada: ¿qué unidad crees que arranca la aplicación?
+
+Siguiente: recorrido con step=2.

@@ -1,0 +1,3 @@
+Vista previa, no se ha escrito nada. Pasaría a «utf8» 1 archivo(s):
+- C:\Tienda\src\Clientes.pas
+Con modo «ansi», los que tengan caracteres que ANSI no tiene se quedan como están. Para aplicarlo, repite con confirmar=1.

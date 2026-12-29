@@ -1,0 +1,2 @@
+Trabajos: 1. Los de estado distinto de terminado pueden tener resultados incompletos.
+- tienda: terminado, 13/13 archivos · última indexación terminada: 2026-01-01 00:00

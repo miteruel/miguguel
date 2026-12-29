@@ -1,0 +1,6 @@
+5 rutinas sin usos aparentes (se muestran de la confianza más alta a la más baja):
+- [alta] PedidosDeCliente · C:\Tienda\src\Datos.pas:21
+- [alta] EnvioAntiguo · C:\Tienda\src\Muerto.pas:12
+- [alta] GuardarLinea · C:\Tienda\src\Datos.pas:34
+- [baja] TPruebasPedidos.AnadirLaMismaLineaSumaLasUnidades · C:\Tienda\tests\PruebasPedidos.pas:37
+- [baja] TPruebasPedidos.UnPedidoSinLineasNoSePuedeTotalizar · C:\Tienda\tests\PruebasPedidos.pas:25

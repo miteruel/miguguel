@@ -1,0 +1,173 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* Página /analisis: filtro, tablas de métricas e histograma. Usa las variables de app.css (tema claro y oscuro). */
+
+.analisis {
+  max-width: none;
+  margin: 0 auto;
+}
+
+.analisis h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 4px 0 4px;
+}
+
+.analisis-filtro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 16px 0 8px;
+  padding: 12px 14px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.analisis-filtro label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--secundario);
+  min-width: 0;
+}
+
+.analisis-filtro select,
+.analisis-filtro input[type="text"] {
+  font: inherit;
+  color: var(--texto);
+  background: var(--fondo, transparent);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 6px 8px;
+  min-width: 0;
+}
+
+.analisis-filtro input[type="text"] {
+  width: min(360px, 70vw);
+}
+
+.analisis-filtro button {
+  font: inherit;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--acento);
+  background: var(--acento);
+  color: var(--acento-texto);
+  cursor: pointer;
+}
+
+.analisis-filtro .quitar {
+  align-self: center;
+  font-size: 0.9rem;
+}
+
+.analisis-ambito {
+  margin: 8px 0 0;
+}
+
+.analisis-seccion {
+  margin-top: 20px;
+  min-width: 0;
+}
+
+.analisis-seccion h2 {
+  font-size: 1.05rem;
+  margin: 0 0 6px;
+  color: var(--texto);
+}
+
+.analisis-seccion > .resumen {
+  margin: 0 0 8px;
+}
+
+/* El contenedor deja desplazar la tabla en horizontal si no cabe. */
+.analisis-tabla {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.analisis-tabla .tabla th,
+.analisis-tabla .tabla td {
+  white-space: nowrap;
+}
+
+.analisis-tabla .tabla td code,
+.analisis-tabla .tabla td .ruta {
+  white-space: normal;
+  word-break: break-all;
+}
+
+.analisis-tabla .tabla td span[title] {
+  white-space: nowrap;
+}
+
+.analisis-histograma {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.analisis-barra {
+  display: grid;
+  grid-template-columns: minmax(96px, max-content) 1fr minmax(48px, max-content);
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.analisis-rango,
+.analisis-cuenta {
+  color: var(--secundario);
+  white-space: nowrap;
+}
+
+.analisis-cuenta {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.analisis-pista {
+  display: block;
+  height: 14px;
+  background: var(--acento-suave);
+  border-radius: 7px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.analisis-relleno {
+  display: block;
+  height: 100%;
+  background: var(--acento);
+  border-radius: 7px;
+}
+
+@media (max-width: 720px) {
+  .analisis-filtro {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .analisis-filtro input[type="text"] {
+    width: 100%;
+  }
+
+  .analisis-tabla .tabla td span[title] {
+    white-space: normal;
+  }
+
+  .analisis-barra {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .analisis-cuenta {
+    text-align: left;
+  }
+}

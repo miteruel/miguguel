@@ -1,0 +1,26 @@
+program Tienda;
+
+// Proyecto de demostración del libro de MiGuguel: una tienda pequeña con defectos puestos a propósito
+// (herencia, un ciclo de dependencias, código muerto, un duplicado, una llamada con un argumento de menos...).
+
+uses
+  Producto in 'src\Producto.pas',
+  Redondeo in 'src\Redondeo.pas',
+  Descuentos in 'src\Descuentos.pas',
+  Clientes in 'src\Clientes.pas',
+  Pedidos in 'src\Pedidos.pas',
+  Formato in 'src\Formato.pas',
+  Datos in 'src\Datos.pas',
+  FormaPedido in 'src\FormaPedido.pas' {FormaPedido};
+
+var
+  LPedido: TPedido;
+begin
+  LPedido := TPedido.Create(nil);
+  try
+    LPedido.AnadirLinea(TProductoFisico.Create('Lámpara', 24.90, 1.2), 2);
+    Writeln(FormatoPrecio(LPedido.Total));
+  finally
+    LPedido.Free;
+  end;
+end.

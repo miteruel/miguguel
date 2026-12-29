@@ -1,0 +1,17 @@
+@LayoutPage "layout.html"
+<main class="inicio">
+  <h1 class="logo"><img src="/estaticos/logo.svg" alt="" width="72" height="72"> <span class="logo-colores logo-animado"><span>Mi</span><span>Gu</span><span>Gu</span><span>El</span></span></h1>
+  <form class="buscador-inicio" action="/buscar" method="get">
+    <input type="search" name="q" placeholder="{{t:Buscar en el código}}" autofocus>
+    <button type="submit">{{t:Buscar}}</button>
+  </form>
+  <!--RESUMEN_ATENCION-->
+  <nav class="inicio-enlaces"><!--INICIO_ATENCION--><a href="/trabajos">{{t:Trabajos}}</a><a href="/manual">{{t:Manual}}</a><a href="/estado">{{t:Estado}}</a><a href="/tareas"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-2px"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 12h6M9 16h6"/></svg> {{t:Tareas}}</a><a href="/herramientas">{{t:Herramientas}}</a></nav>
+  <section id="busquedas-recientes"></section>
+  <section id="cambios-recientes" hx-get="/parciales/cambios-recientes" hx-trigger="load">
+    <p class="cargando">{{t:Cargando cambios…}}</p>
+  </section>
+  <section id="estadisticas" hx-get="/parciales/estadisticas" hx-trigger="load">
+    <p class="cargando">{{t:Cargando estadísticas…}}</p>
+  </section>
+</main>

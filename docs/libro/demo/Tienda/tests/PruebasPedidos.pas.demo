@@ -1,0 +1,57 @@
+unit PruebasPedidos;
+
+// Las únicas pruebas de la tienda: solo cubren Pedidos. El resto de unidades no tiene ninguna.
+
+interface
+
+uses
+  DUnitX.TestFramework;
+
+type
+  [TestFixture]
+  TPruebasPedidos = class
+  public
+    [Test] procedure UnPedidoSinLineasNoSePuedeTotalizar;
+    [Test] procedure AnadirLaMismaLineaSumaLasUnidades;
+  end;
+
+implementation
+
+uses
+  System.SysUtils,
+  Pedidos,
+  Producto;
+
+procedure TPruebasPedidos.UnPedidoSinLineasNoSePuedeTotalizar;
+var
+  LPedido: TPedido;
+begin
+  LPedido := TPedido.Create(nil);
+  try
+    Assert.WillRaise(procedure begin LPedido.Total; end, EInvalidOpException);
+  finally
+    LPedido.Free;
+  end;
+end;
+
+procedure TPruebasPedidos.AnadirLaMismaLineaSumaLasUnidades;
+var
+  LPedido: TPedido;
+  LProducto: TProducto;
+begin
+  LPedido := TPedido.Create(nil);
+  LProducto := TProducto.Create('Taza', 8.0);
+  try
+    LPedido.AnadirLinea(LProducto, 2);
+    LPedido.AnadirLinea(LProducto, 3);
+    Assert.IsTrue(LPedido.Total > 0);
+  finally
+    LProducto.Free;
+    LPedido.Free;
+  end;
+end;
+
+initialization
+  TDUnitX.RegisterTestFixture(TPruebasPedidos);
+
+end.

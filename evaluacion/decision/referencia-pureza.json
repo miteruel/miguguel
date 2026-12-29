@@ -1,0 +1,197 @@
+{
+ "nota": "Funciones reales etiquetadas a mano (2026-11-03). clase: pura (el resultado depende solo de los parametros y no lee ni cambia nada de fuera), lee_estado (lee campos, globales, reloj, ficheros o base de datos, sin cambiarlos) o efectos (cambia algo de fuera: campos, globales, ficheros, base de datos). El codigo es copia del de esa fecha.",
+ "funciones": [
+  {
+   "nombre": "Normalizada",
+   "origen": "src\\Datos\\MiGuguel.Datos.Hallazgos.pas",
+   "clase": "pura",
+   "codigo": "function Normalizada(const ATexto: string): string;\nvar\n  LCaracter: Char;\n  LUltimoEspacio: Boolean;\n  LSalida: TStringBuilder;\nbegin\n  LSalida := TStringBuilder.Create;\n  try\n    LUltimoEspacio := True;\n    for LCaracter in LowerCase(ATexto) do\n      if CharInSet(LCaracter, [' ', #9, #10, #13]) then\n      begin\n        if not LUltimoEspacio then\n          LSalida.Append(' ');\n        LUltimoEspacio := True;\n      end\n      else\n      begin\n        LSalida.Append(LCaracter);\n        LUltimoEspacio := False;\n      end;\n    Result := Trim(LSalida.ToString);\n  finally\n    LSalida.Free;\n  end;\nend;"
+  },
+  {
+   "nombre": "Recortar",
+   "origen": "src\\Datos\\MiGuguel.Datos.Hallazgos.pas",
+   "clase": "pura",
+   "codigo": "function Recortar(const ATexto: string; AMax: Integer): string;\nbegin\n  Result := ATexto;\n  if Length(Result) > AMax then\n    Result := Copy(Result, 1, AMax);\nend;"
+  },
+  {
+   "nombre": "Limpio",
+   "origen": "src\\Datos\\MiGuguel.Datos.Hallazgos.pas",
+   "clase": "pura",
+   "codigo": "function Limpio(const AValor: string; const AValidos: array of string; const APorDefecto: string): string;\nvar\n  LValido: string;\nbegin\n  Result := LowerCase(Trim(AValor));\n  for LValido in AValidos do\n    if Result = LValido then\n      Exit;\n  Result := APorDefecto;\nend;"
+  },
+  {
+   "nombre": "Ahora",
+   "origen": "src\\Datos\\MiGuguel.Datos.Hallazgos.pas",
+   "clase": "lee_estado",
+   "codigo": "function Ahora: string;\nbegin\n  Result := FormatDateTime('yyyy-mm-dd hh:nn:ss', Now);\nend;"
+  },
+  {
+   "nombre": "THallazgos.UnidadDe",
+   "origen": "src\\Datos\\MiGuguel.Datos.Hallazgos.pas",
+   "clase": "pura",
+   "codigo": "class function THallazgos.UnidadDe(const ARuta: string): string;\nbegin\n  Result := ChangeFileExt(ExtractFileName(ARuta), '');\nend;"
+  },
+  {
+   "nombre": "THallazgos.Huella",
+   "origen": "src\\Datos\\MiGuguel.Datos.Hallazgos.pas",
+   "clase": "pura",
+   "codigo": "class function THallazgos.Huella(const AFamilia, ATipo, ARuta, ACita: string; AOcurrencia: Integer): string;\nvar\n  LHash: THashSHA2;\nbegin\n  LHash := THashSHA2.Create;\n  LHash.Update(TEncoding.UTF8.GetBytes(string.Join('|', [AFamilia, ATipo, LowerCase(ARuta), Normalizada(ACita),\n    IntToStr(AOcurrencia)])));\n  Result := LowerCase(LHash.HashAsString);\nend;"
+  },
+  {
+   "nombre": "THallazgos.EstadoValido",
+   "origen": "src\\Datos\\MiGuguel.Datos.Hallazgos.pas",
+   "clase": "pura",
+   "codigo": "class function THallazgos.EstadoValido(const AEstado: string): Boolean;\nbegin\n  Result := (AEstado = EstadoPendiente) or (AEstado = EstadoConfirmado) or (AEstado = EstadoFalsoPositivo) or\n    (AEstado = EstadoArreglado);\nend;"
+  },
+  {
+   "nombre": "THallazgos.OlvidarAnalisis",
+   "origen": "src\\Datos\\MiGuguel.Datos.Hallazgos.pas",
+   "clase": "efectos",
+   "codigo": "class function THallazgos.OlvidarAnalisis(ATrabajoId: Integer; const AFamilia: string): Integer;\nbegin\n  TFabricaConexiones.Bloquear;\n  try\n    Result := TFabricaConexiones.Conexion.ExecSQL('DELETE FROM hallazgos_analisis WHERE trabajo_id = ? AND familia = ?',\n      [ATrabajoId, AFamilia]);\n  finally\n    TFabricaConexiones.Desbloquear;\n  end;\nend;"
+  },
+  {
+   "nombre": "THallazgos.Marcar",
+   "origen": "src\\Datos\\MiGuguel.Datos.Hallazgos.pas",
+   "clase": "efectos",
+   "codigo": "class function THallazgos.Marcar(AId: Integer; const AEstado, ANota: string; out AError: string): Boolean;\nvar\n  LEstado: string;\n  LFilas: Integer;\nbegin\n  Result := False;\n  AError := '';\n  LEstado := LowerCase(Trim(AEstado));\n  if not EstadoValido(LEstado) then\n  begin\n    AError := 'Estado «' + AEstado + '» no válido: usa pendiente, confirmado, falso_positivo o arreglado.';\n    Exit;\n  end;\n  TFabricaConexiones.Bloquear;\n  try\n    LFilas := TFabricaConexiones.Conexion.ExecSQL('UPDATE hallazgos SET estado = ?, nota = ?, actualizado = ? WHERE id = ?',\n      [LEstado, Recortar(Trim(ANota), MaxNota), Ahora, AId]);\n  finally\n    TFabricaConexiones.Desbloquear;\n  end;\n  if LFilas = 0 then\n  begin\n    AError := 'No hay ningún hallazgo con id ' + IntToStr(AId) + '.';\n    Exit;\n  end;\n  Result := True;\nend;"
+  },
+  {
+   "nombre": "THallazgos.CuantosPorClasificar",
+   "origen": "src\\Datos\\MiGuguel.Datos.Hallazgos.pas",
+   "clase": "lee_estado",
+   "codigo": "class function THallazgos.CuantosPorClasificar(ATrabajoId: Integer): Integer;\nvar\n  LConsulta: TFDQuery;\nbegin\n  LConsulta := TFDQuery.Create(nil);\n  try\n    TFabricaConexiones.BloquearLectura;\n    try\n      LConsulta.Connection := TFabricaConexiones.Conexion;\n      LConsulta.Open('SELECT COUNT(*) FROM hallazgos WHERE trabajo_id = ? AND vigente = 1 AND categoria = ''''', [ATrabajoId]);\n      Result := LConsulta.Fields[0].AsInteger;\n    finally\n      TFabricaConexiones.DesbloquearLectura;\n    end;\n  finally\n    LConsulta.Free;\n  end;\nend;"
+  },
+  {
+   "nombre": "THallazgos.GuardarCategoria",
+   "origen": "src\\Datos\\MiGuguel.Datos.Hallazgos.pas",
+   "clase": "efectos",
+   "codigo": "class function THallazgos.GuardarCategoria(AId: Integer; const ACategoria: string; AConfianza: Double;\n  const AModelo: string): Boolean;\nbegin\n  TFabricaConexiones.Bloquear;\n  try\n    // No cambia «actualizado»: esa fecha es la del detector, no la de la clasificación.\n    Result := TFabricaConexiones.Conexion.ExecSQL(\n      'UPDATE hallazgos SET categoria = ?, categoria_confianza = ?, categoria_modelo = ? WHERE id = ?',\n      [LowerCase(Trim(ACategoria)), AConfianza, Trim(AModelo), AId]) > 0;\n  finally\n    TFabricaConexiones.Desbloquear;\n  end;\nend;"
+  },
+  {
+   "nombre": "Slug",
+   "origen": "src\\Semantica\\MiGuguel.Semantica.HallazgosIA.pas",
+   "clase": "pura",
+   "codigo": "function Slug(const ATexto: string): string;\nvar\n  LCaracter: Char;\n  LSalida: TStringBuilder;\nbegin\n  LSalida := TStringBuilder.Create;\n  try\n    for LCaracter in LowerCase(Trim(ATexto)) do\n      if CharInSet(LCaracter, ['a'..'z', '0'..'9']) then\n        LSalida.Append(LCaracter)\n      else if (LCaracter = '_') or (LCaracter = ' ') or (LCaracter = '-') then\n        LSalida.Append('_');\n    Result := Copy(LSalida.ToString, 1, 40);\n  finally\n    LSalida.Free;\n  end;\n  if Result = '' then\n    Result := 'otro';\nend;"
+  },
+  {
+   "nombre": "THallazgosIA.LocalizarCita",
+   "origen": "src\\Semantica\\MiGuguel.Semantica.HallazgosIA.pas",
+   "clase": "pura",
+   "codigo": "class function THallazgosIA.LocalizarCita(const ALineas: TArray<string>; const ACita: string; ALineaDicha: Integer;\n  out ALinea: Integer): Boolean;\nvar\n  LCita, LTexto: string;\n  I, LDistancia, LMejor: Integer;\nbegin\n  Result := False;\n  ALinea := 0;\n  LCita := Normalizar(ACita);\n  // Una cita demasiado corta («end;») está en todas partes y no prueba nada.\n  if Length(LCita) < MinCita then\n    Exit;\n  LMejor := MaxInt;\n  for I := 0 to Integer(High(ALineas)) do\n  begin\n    LTexto := Normalizar(ALineas[I]);\n    if (LTexto <> '') and (Pos(LCita, LTexto) > 0) then\n    begin\n      LDistancia := Abs((I + 1) - ALineaDicha);\n      if LDistancia < LMejor then\n      begin\n        LMejor := LDistancia;\n        ALinea := I + 1;\n        Result := True;\n      end;\n    end;\n  end;\nend;"
+  },
+  {
+   "nombre": "THallazgosIA.Trocear",
+   "origen": "src\\Semantica\\MiGuguel.Semantica.HallazgosIA.pas",
+   "clase": "pura",
+   "codigo": "class function THallazgosIA.Trocear(const ALineas: TArray<string>; AMaxCaracteres: Integer): TArray<TTrozoCodigo>;\nvar\n  LTrozos: TList<TTrozoCodigo>;\n  LTrozo: TTrozoCodigo;\n  LSalida: TStringBuilder;\n  LLinea: string;\n  I: Integer;\nbegin\n  LTrozos := TList<TTrozoCodigo>.Create;\n  LSalida := TStringBuilder.Create;\n  try\n    LTrozo := Default(TTrozoCodigo);\n    for I := 0 to Integer(High(ALineas)) do\n    begin\n      // Las líneas llevan su número para que el modelo pueda decir en cuál está lo que ve.\n      LLinea := IntToStr(I + 1) + ': ' + ALineas[I] + sLineBreak;\n      if Length(LLinea) > AMaxCaracteres then\n        LLinea := Copy(LLinea, 1, AMaxCaracteres);\n      if (LSalida.Length > 0) and (LSalida.Length + Length(LLinea) > AMaxCaracteres) then\n      begin\n        LTrozo.Texto := LSalida.ToString;\n        LTrozos.Add(LTrozo);\n        LSalida.Clear;\n        LTrozo := Default(TTrozoCodigo);\n      end;\n      if LSalida.Length = 0 then\n        LTrozo.Inicio := I + 1;\n      LTrozo.Fin := I + 1;\n      LSalida.Append(LLinea);\n    end;\n    if LSalida.Length > 0 then\n    begin\n      LTrozo.Texto := LSalida.ToString;\n      LTrozos.Add(LTrozo);\n    end;\n    Result := LTrozos.ToArray;\n  finally\n    LSalida.Free;\n    LTrozos.Free;\n  end;\nend;"
+  },
+  {
+   "nombre": "HashDeArchivo",
+   "origen": "src\\Semantica\\MiGuguel.Semantica.HallazgosIA.pas",
+   "clase": "lee_estado",
+   "codigo": "function HashDeArchivo(const ARuta: string): string;\nvar\n  LHash: THashSHA2;\nbegin\n  LHash := THashSHA2.Create;\n  LHash.Update(TFile.ReadAllBytes(ARuta));\n  Result := LowerCase(LHash.HashAsString);\nend;"
+  },
+  {
+   "nombre": "THallazgosIA.Parar",
+   "origen": "src\\Semantica\\MiGuguel.Semantica.HallazgosIA.pas",
+   "clase": "efectos",
+   "codigo": "class procedure THallazgosIA.Parar;\nbegin\n  GCerrojo.Enter;\n  try\n    GParar := True;\n  finally\n    GCerrojo.Leave;\n  end;\nend;"
+  },
+  {
+   "nombre": "QuitarRazonamiento",
+   "origen": "src\\Semantica\\MiGuguel.Semantica.OllamaChat.pas",
+   "clase": "pura",
+   "codigo": "function QuitarRazonamiento(const ATexto: string): string;\nvar\n  LInicio, LFin: Integer;\nbegin\n  Result := ATexto;\n  LInicio := Pos('<think>', Result);\n  while LInicio > 0 do\n  begin\n    LFin := Pos('</think>', Result);\n    if LFin = 0 then\n      Break;\n    Delete(Result, LInicio, LFin + Length('</think>') - LInicio);\n    LInicio := Pos('<think>', Result);\n  end;\n  Result := Trim(Result);\nend;"
+  },
+  {
+   "nombre": "TProveedorOllamaChat.NombreModelo",
+   "origen": "src\\Semantica\\MiGuguel.Semantica.OllamaChat.pas",
+   "clase": "lee_estado",
+   "codigo": "function TProveedorOllamaChat.NombreModelo: string;\nbegin\n  TMonitor.Enter(Self);\n  try\n    Result := FModelo;\n  finally\n    TMonitor.Exit(Self);\n  end;\nend;"
+  },
+  {
+   "nombre": "TProveedorOllamaChat.FijarModelo",
+   "origen": "src\\Semantica\\MiGuguel.Semantica.OllamaChat.pas",
+   "clase": "efectos",
+   "codigo": "procedure TProveedorOllamaChat.FijarModelo(const AModelo: string);\nbegin\n  TMonitor.Enter(Self);\n  try\n    FModelo := AModelo;\n  finally\n    TMonitor.Exit(Self);\n  end;\nend;"
+  },
+  {
+   "nombre": "TTipologiaHallazgos.Descripcion",
+   "origen": "src\\Nucleo\\MiGuguel.Nucleo.TipologiaHallazgos.pas",
+   "clase": "pura",
+   "codigo": "class function TTipologiaHallazgos.Descripcion(const AId: string): string;\nvar\n  LTipo: TTipoHallazgo;\nbegin\n  Result := '';\n  for LTipo in Todos do\n    if SameText(LTipo.Id, Trim(AId)) then\n      Exit(LTipo.Descripcion);\nend;"
+  },
+  {
+   "nombre": "TProveedorDecisionOllama.CuerpoPeticion",
+   "origen": "src\\Semantica\\MiGuguel.Semantica.Decision.pas",
+   "clase": "pura",
+   "codigo": "class function TProveedorDecisionOllama.CuerpoPeticion(const AModelo, AEstado, AInstrucciones: string;\n  const AOpciones: TArray<TOpcionDecision>): string;\nvar\n  LCuerpo, LPreguntas, LPregunta, LCriterios: TJSONObject;\n  LOpcion: TOpcionDecision;\nbegin\n  LCuerpo := TJSONObject.Create;\n  try\n    LCuerpo.AddPair('model', AModelo);\n    LCuerpo.AddPair('state', AEstado);\n    // Cada objeto se cuelga de su padre nada más crearlo: así lo libera LCuerpo pase lo que pase.\n    LPreguntas := TJSONObject.Create;\n    LCuerpo.AddPair('questions', LPreguntas);\n    LPregunta := TJSONObject.Create;\n    LPreguntas.AddPair(NombrePregunta, LPregunta);\n    LPregunta.AddPair('type', 'choice');\n    LPregunta.AddPair('instructions', AInstrucciones);\n    LCriterios := TJSONObject.Create;\n    LPregunta.AddPair('criteria', LCriterios);\n    for LOpcion in AOpciones do\n      LCriterios.AddPair(LOpcion.Id, LOpcion.Descripcion);\n    Result := LCuerpo.ToJSON;\n  finally\n    LCuerpo.Free;\n  end;\nend;"
+  },
+  {
+   "nombre": "TAlmacen.Media",
+   "origen": "evaluacion\\muestras\\inventario.pas.txt",
+   "clase": "pura",
+   "codigo": "function TAlmacen.Media(const AValores: TArray<Integer>): Double;\nvar\n  LSuma: Int64;\n  LValor: Integer;\nbegin\n  LSuma := 0;\n  for LValor in AValores do\n    Inc(LSuma, LValor);\n  Result := LSuma / Length(AValores);\nend;"
+  },
+  {
+   "nombre": "TAlmacen.Parte",
+   "origen": "evaluacion\\muestras\\inventario.pas.txt",
+   "clase": "pura",
+   "codigo": "function TAlmacen.Parte(const ALinea: string; AColumna: Integer): string;\nvar\n  LPartes: TArray<string>;\nbegin\n  LPartes := ALinea.Split([';']);\n  Result := LPartes[AColumna];\nend;"
+  },
+  {
+   "nombre": "TAlmacen.ParteSegura",
+   "origen": "evaluacion\\muestras\\inventario.pas.txt",
+   "clase": "pura",
+   "codigo": "function TAlmacen.ParteSegura(const ALinea: string; AColumna: Integer): string;\nvar\n  LPartes: TArray<string>;\nbegin\n  LPartes := ALinea.Split([';']);\n  if (AColumna < 0) or (AColumna >= Length(LPartes)) then\n    Exit('');\n  Result := LPartes[AColumna];\nend;"
+  },
+  {
+   "nombre": "TAlmacen.Existencias",
+   "origen": "evaluacion\\muestras\\inventario.pas.txt",
+   "clase": "lee_estado",
+   "codigo": "function TAlmacen.Existencias(const ACodigo: string): Integer;\nvar\n  LPosicion: Integer;\nbegin\n  if FIndice.TryGetValue(ACodigo, LPosicion) and (LPosicion >= 0) and (LPosicion < FArticulos.Count) then\n    Result := FArticulos[LPosicion].Existencias\n  else\n    Result := 0;\nend;"
+  },
+  {
+   "nombre": "TAlmacen.Buscar",
+   "origen": "evaluacion\\muestras\\inventario.pas.txt",
+   "clase": "lee_estado",
+   "codigo": "function TAlmacen.Buscar(AConexion: TFDConnection; const ANombre: string): TArray<string>;\nvar\n  LConsulta: TFDQuery;\n  LLista: TList<string>;\nbegin\n  LLista := TList<string>.Create;\n  LConsulta := TFDQuery.Create(nil);\n  try\n    LConsulta.Connection := AConexion;\n    LConsulta.Open('SELECT nombre FROM articulos WHERE nombre LIKE ''%' + ANombre + '%''');\n    while not LConsulta.Eof do\n    begin\n      LLista.Add(LConsulta.Fields[0].AsString);\n      LConsulta.Next;\n    end;\n    Result := LLista.ToArray;\n  finally\n    LConsulta.Free;\n    LLista.Free;\n  end;\nend;"
+  },
+  {
+   "nombre": "TAlmacen.MasVendidos",
+   "origen": "evaluacion\\muestras\\inventario.pas.txt",
+   "clase": "lee_estado",
+   "codigo": "function TAlmacen.MasVendidos(AConexion: TFDConnection; ALimite: Integer): TArray<string>;\nvar\n  LConsulta: TFDQuery;\n  LLista: TList<string>;\nbegin\n  LLista := TList<string>.Create;\n  LConsulta := TFDQuery.Create(nil);\n  try\n    LConsulta.Connection := AConexion;\n    LConsulta.Open('SELECT nombre FROM articulos ORDER BY vendidos DESC LIMIT ' + IntToStr(ALimite));\n    while not LConsulta.Eof do\n    begin\n      LLista.Add(LConsulta.Fields[0].AsString);\n      LConsulta.Next;\n    end;\n    Result := LLista.ToArray;\n  finally\n    LConsulta.Free;\n    LLista.Free;\n  end;\nend;"
+  },
+  {
+   "nombre": "TAlmacen.Cargar",
+   "origen": "evaluacion\\muestras\\inventario.pas.txt",
+   "clase": "efectos",
+   "codigo": "procedure TAlmacen.Cargar;\nvar\n  LLineas: TStringList;\n  LArticulo: TArticulo;\n  LPartes: TArray<string>;\n  I: Integer;\nbegin\n  LLineas := TStringList.Create;\n  LLineas.LoadFromFile(FRuta);\n  FArticulos.Clear;\n  FIndice.Clear;\n  for I := 0 to LLineas.Count - 1 do\n  begin\n    LPartes := LLineas[I].Split([';']);\n    if Length(LPartes) < 3 then\n      Continue;\n    LArticulo.Codigo := LPartes[0];\n    LArticulo.Nombre := LPartes[1];\n    LArticulo.Existencias := StrToIntDef(LPartes[2], 0);\n    FIndice.AddOrSetValue(LArticulo.Codigo, FArticulos.Add(LArticulo));\n  end;\nend;"
+  },
+  {
+   "nombre": "TAlmacen.Guardar",
+   "origen": "evaluacion\\muestras\\inventario.pas.txt",
+   "clase": "efectos",
+   "codigo": "procedure TAlmacen.Guardar;\nvar\n  LLineas: TStringList;\n  LArticulo: TArticulo;\nbegin\n  LLineas := TStringList.Create;\n  try\n    for LArticulo in FArticulos do\n      LLineas.Add(LArticulo.Codigo + ';' + LArticulo.Nombre + ';' + IntToStr(LArticulo.Existencias));\n    LLineas.SaveToFile(FRuta);\n  finally\n    LLineas.Free;\n  end;\nend;"
+  },
+  {
+   "nombre": "TAlmacen.Retirar",
+   "origen": "evaluacion\\muestras\\inventario.pas.txt",
+   "clase": "efectos",
+   "codigo": "procedure TAlmacen.Retirar(const ACodigo: string; ACantidad: Integer);\nvar\n  LPosicion: Integer;\n  LArticulo: TArticulo;\nbegin\n  if not FIndice.TryGetValue(ACodigo, LPosicion) then\n    raise EArgumentException.Create('Articulo desconocido: ' + ACodigo);\n  LArticulo := FArticulos[LPosicion];\n  Dec(LArticulo.Existencias, ACantidad);\n  FArticulos[LPosicion] := LArticulo;\n  try\n    Guardar;\n  except\n  end;\nend;"
+  },
+  {
+   "nombre": "TAlmacen.Create",
+   "origen": "evaluacion\\muestras\\inventario.pas.txt",
+   "clase": "efectos",
+   "codigo": "constructor TAlmacen.Create(const ARuta: string);\nbegin\n  inherited Create;\n  FRuta := ARuta;\n  FArticulos := TList<TArticulo>.Create;\n  FIndice := TDictionary<string, Integer>.Create;\nend;"
+  },
+  {
+   "nombre": "TAlmacen.Destroy",
+   "origen": "evaluacion\\muestras\\inventario.pas.txt",
+   "clase": "efectos",
+   "codigo": "destructor TAlmacen.Destroy;\nbegin\n  FIndice.Free;\n  FArticulos.Free;\n  inherited;\nend;"
+  }
+ ]
+}

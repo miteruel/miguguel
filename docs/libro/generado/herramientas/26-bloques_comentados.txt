@@ -1,0 +1,2 @@
+Bloques comentados con pinta de código:
+- C:\Tienda\src\Pedidos.pas:93 · 3 líneas de código dentro de un comentario hasta la línea 97

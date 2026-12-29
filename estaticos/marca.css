@@ -1,0 +1,30 @@
+.logo-colores span:nth-child(1) { color: #4f46e5; }
+.logo-colores span:nth-child(2) { color: #0ea5e9; }
+.logo-colores span:nth-child(3) { color: #f59e0b; }
+.logo-colores span:nth-child(4) { color: #10b981; }
+
+/* Portada: los dos Gu se juntan, chocan, y de detrás salen Mi y El. Una vez al abrir la página; en reposo queda el nombre
+ * en su sitio, así que sin animaciones se ve igual. */
+/* El degradado de .logo, recortado al texto, pinta las letras que se mueven en la esquina de la página. */
+.inicio .logo { background: none; }
+.logo-animado { white-space: nowrap; isolation: isolate; }
+.logo-animado span { display: inline-block; animation: gu-llega 1.1s both; }
+.logo-animado span:nth-child(2) { --lado: -1; transform-origin: right bottom; }
+.logo-animado span:nth-child(3) { --lado: 1; transform-origin: left bottom; }
+.logo-animado span:nth-child(1), .logo-animado span:nth-child(4) { z-index: -1; position: relative; animation: sale-de-detras .55s 1s cubic-bezier(.34, 1.56, .64, 1) both; }
+.logo-animado span:nth-child(1) { --lado: 1; }
+.logo-animado span:nth-child(4) { --lado: -1; }
+@keyframes gu-llega {
+  0% { transform: translateX(calc(var(--lado) * 1.8em)); opacity: 0; animation-timing-function: ease-in; }
+  25% { opacity: 1; }
+  60% { transform: scale(.8, 1.12); animation-timing-function: ease-out; }
+  78% { transform: translateX(calc(var(--lado) * .1em)) scale(1.05, .95); animation-timing-function: ease-in; }
+  100% { transform: none; }
+}
+@keyframes sale-de-detras {
+  from { transform: translateX(calc(var(--lado) * 1.1em)) scale(.4); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-animado span:nth-child(n) { animation: none; }
+}

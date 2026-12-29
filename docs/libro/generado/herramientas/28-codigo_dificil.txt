@@ -1,0 +1,21 @@
+Puntuación: 1 por cada 10 líneas (máx. 10), 1 por cada 5 usos (máx. 5) y 5 si es larga y nadie la ha anotado.
+- [4] AnadirLinea · C:\Tienda\src\Pedidos.pas · 30 líneas, 5 usos, 0 notas
+- [2] Total · C:\Tienda\src\Pedidos.pas · 16 líneas, 5 usos, 0 notas
+- [1] AnadirLaMismaLineaSumaLasUnidades · C:\Tienda\tests\PruebasPedidos.pas · 16 líneas, 2 usos, 0 notas
+- [1] AnadirLinea · C:\Tienda\src\Pedidos.pas · 1 líneas, 5 usos, 0 notas
+- [1] GastosDeEnvio · C:\Tienda\src\Producto.pas · 1 líneas, 8 usos, 0 notas
+- [1] GastosDeEnvio · C:\Tienda\src\Producto.pas · 1 líneas, 8 usos, 0 notas
+- [1] GastosDeEnvio · C:\Tienda\src\Pedidos.pas · 12 líneas, 3 usos, 0 notas
+- [1] GastosDeEnvio · C:\Tienda\src\Producto.pas · 4 líneas, 8 usos, 0 notas
+- [1] GastosDeEnvio · C:\Tienda\src\Producto.pas · 4 líneas, 8 usos, 0 notas
+- [1] PedidosDeCliente · C:\Tienda\src\Datos.pas · 12 líneas, 2 usos, 0 notas
+- [1] PorcentajeDescuento · C:\Tienda\src\Descuentos.pas · 11 líneas, 3 usos, 0 notas
+- [1] Redondear · C:\Tienda\src\Redondeo.pas · 1 líneas, 6 usos, 0 notas
+- [1] Redondear · C:\Tienda\src\Redondeo.pas · 4 líneas, 6 usos, 0 notas
+- [1] Total · C:\Tienda\src\Pedidos.pas · 1 líneas, 5 usos, 0 notas
+- [1] UnPedidoSinLineasNoSePuedeTotalizar · C:\Tienda\tests\PruebasPedidos.pas · 11 líneas, 2 usos, 0 notas
+- [0] AnadirLaMismaLineaSumaLasUnidades · C:\Tienda\tests\PruebasPedidos.pas · 1 líneas, 2 usos, 0 notas
+- [0] btnAceptarClick · C:\Tienda\src\FormaPedido.dfm · 1 líneas, 1 usos, 0 notas
+- [0] btnAceptarClick · C:\Tienda\src\FormaPedido.pas · 1 líneas, 2 usos, 0 notas
+- [0] btnAceptarClick · C:\Tienda\src\FormaPedido.pas · 7 líneas, 2 usos, 0 notas
+- [0] btnCancelarClick · C:\Tienda\src\FormaPedido.dfm · 1 líneas, 1 usos, 0 notas

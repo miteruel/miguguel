@@ -1,0 +1,15 @@
+Pedidos usa:
+  Producto (interface)
+  System.Generics.Collections (interface)
+  Clientes (implementation)
+  Descuentos (implementation)
+  Redondeo (implementation)
+  System.SysUtils (implementation)
+
+La usan:
+  Clientes (interface)
+  FormaPedido (interface)
+  PruebasPedidos (implementation)
+  Tienda.dpr (programa)
+
+Dependencia circular directa con Clientes.

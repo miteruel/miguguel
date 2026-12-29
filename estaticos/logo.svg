@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="MiGuguel">
+  <defs>
+    <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3457d5"/>
+      <stop offset="1" stop-color="#8a5cf6"/>
+    </linearGradient>
+  </defs>
+  <!-- Mango de la lupa -->
+  <line x1="82" y1="82" x2="109" y2="109" stroke="url(#mg)" stroke-width="15" stroke-linecap="round"/>
+  <!-- Antenas -->
+  <path d="M40 16 Q34 6 26 4" stroke="url(#mg)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="24" cy="4" r="5" fill="#8a5cf6"/>
+  <path d="M64 14 Q70 4 78 2" stroke="url(#mg)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="80" cy="2" r="5" fill="#3457d5"/>
+  <!-- Cristal de la lupa -->
+  <circle cx="52" cy="54" r="40" fill="#ffffff" stroke="url(#mg)" stroke-width="10"/>
+  <!-- Ojos grandes que miran hacia abajo a la derecha, hacia el código -->
+  <ellipse cx="38" cy="48" rx="8" ry="10" fill="#ffffff" stroke="#1c2130" stroke-width="3"/>
+  <ellipse cx="66" cy="48" rx="8" ry="10" fill="#ffffff" stroke="#1c2130" stroke-width="3"/>
+  <circle cx="41" cy="52" r="4.5" fill="#1c2130"/>
+  <circle cx="69" cy="52" r="4.5" fill="#1c2130"/>
+  <circle cx="42.5" cy="50.5" r="1.4" fill="#ffffff"/>
+  <circle cx="70.5" cy="50.5" r="1.4" fill="#ffffff"/>
+  <!-- Sonrisa y mejillas -->
+  <path d="M38 70 Q52 82 66 70" stroke="#1c2130" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="28" cy="66" r="5" fill="#ff9ab5" opacity="0.7"/>
+  <circle cx="76" cy="66" r="5" fill="#ff9ab5" opacity="0.7"/>
+  <!-- Destello -->
+  <path d="M90 26 L93 18 L96 26 L104 29 L96 32 L93 40 L90 32 L82 29 Z" fill="#fde293"/>
+</svg>

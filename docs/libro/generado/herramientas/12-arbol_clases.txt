@@ -1,0 +1,11 @@
+Árbol de clases: 8 clases, 5 con padre indexado o declarado.
+
+TProducto · C:\Tienda\src\Producto.pas:8
+  └ TProductoDigital · C:\Tienda\src\Producto.pas:33
+  └ TProductoFisico · C:\Tienda\src\Producto.pas:20
+    └ TProductoFragil · C:\Tienda\src\Producto.pas:28
+
+Clases sin padre en el índice y sin hijos (4), por el padre que declaran. Su archivo y su línea: search_code con «sym:Nombre».
+- TObject, sin declararlo (2): TCliente, TPedido
+- FormaPedido: TFormaPedido (1): TFormaPedido
+- TForm (1): TFormaPedido

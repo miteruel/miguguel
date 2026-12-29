@@ -1,0 +1,4 @@
+Unidades con el mismo nombre en rutas distintas del mismo trabajo:
+- Formato · trabajo tienda · 2 rutas:
+  · C:\Tienda\legado\Formato.pas
+  · C:\Tienda\src\Formato.pas

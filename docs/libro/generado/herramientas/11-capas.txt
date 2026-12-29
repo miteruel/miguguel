@@ -1,0 +1,5 @@
+Orden de capas (de la superior a la inferior): Web > Busqueda > Semantica > Indexador > Parsers > Datos > Nucleo.
+Una capa puede usar las que están por debajo, nunca al revés.
+Dependencias entre capas:
+- ninguna entre capas indexadas.
+Infracciones: 0.

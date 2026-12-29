@@ -1,0 +1,246 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* Página /pendientes: marcas con recuento, filtros, lista agrupada por marca. Usa las variables de app.css. */
+
+.pendientes {
+  max-width: none;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.pendientes h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  margin: 4px 0 4px;
+}
+
+/* Cada marca es un filtro: enlace con su recuento. */
+.pendientes-marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+
+.pendientes-marcas a {
+  --marca-color: var(--secundario);
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--marca-color);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pendientes-marcas a span {
+  color: var(--secundario);
+  font-weight: 400;
+}
+
+.pendientes-marcas a.activa {
+  background: var(--acento-suave);
+  border-color: var(--acento);
+}
+
+.pendientes-marcas a.marca-todo { --marca-color: #3457d5; }
+.pendientes-marcas a.marca-fixme { --marca-color: #c62f3f; }
+.pendientes-marcas a.marca-hack { --marca-color: #b26a00; }
+.pendientes-marcas a.marca-xxx { --marca-color: #7a3fb8; }
+.pendientes-marcas a.marca-bug { --marca-color: #a1122b; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pendientes-marcas a.marca-todo { --marca-color: #8fb0ff; }
+  :root:not([data-theme="light"]) .pendientes-marcas a.marca-fixme { --marca-color: #ff7b86; }
+  :root:not([data-theme="light"]) .pendientes-marcas a.marca-hack { --marca-color: #ffb24d; }
+  :root:not([data-theme="light"]) .pendientes-marcas a.marca-xxx { --marca-color: #c69bff; }
+  :root:not([data-theme="light"]) .pendientes-marcas a.marca-bug { --marca-color: #ff8a9a; }
+}
+
+:root[data-theme="dark"] .pendientes-marcas a.marca-todo { --marca-color: #8fb0ff; }
+:root[data-theme="dark"] .pendientes-marcas a.marca-fixme { --marca-color: #ff7b86; }
+:root[data-theme="dark"] .pendientes-marcas a.marca-hack { --marca-color: #ffb24d; }
+:root[data-theme="dark"] .pendientes-marcas a.marca-xxx { --marca-color: #c69bff; }
+:root[data-theme="dark"] .pendientes-marcas a.marca-bug { --marca-color: #ff8a9a; }
+
+.pendientes-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.pendientes-filtros label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--secundario);
+  min-width: 0;
+}
+
+.pendientes-filtros label.casilla {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 6px;
+}
+
+.pendientes-filtros select,
+.pendientes-filtros input[type="text"] {
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 8px;
+  font: inherit;
+  color: var(--texto);
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.pendientes-filtros input[type="text"] {
+  width: 260px;
+}
+
+.pendientes-filtros button {
+  padding: 7px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--acento-texto);
+  background: var(--acento);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.pendientes-total {
+  color: var(--secundario);
+  margin: 14px 0 8px;
+}
+
+.pendientes-paginas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0 4px;
+  font-size: 0.9rem;
+  color: var(--secundario);
+}
+
+.pendientes-paginas .inactivo {
+  opacity: 0.5;
+}
+
+.grupo-marca {
+  margin-top: 18px;
+  min-width: 0;
+}
+
+.grupo-marca h2 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+
+.marca-etiqueta {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
+  color: var(--acento-texto);
+  background: var(--marca-color, var(--secundario));
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.grupo-marca.marca-todo { --marca-color: #3457d5; }
+.grupo-marca.marca-fixme { --marca-color: #c62f3f; }
+.grupo-marca.marca-hack { --marca-color: #b26a00; }
+.grupo-marca.marca-xxx { --marca-color: #7a3fb8; }
+.grupo-marca.marca-bug { --marca-color: #a1122b; }
+
+.pendientes-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.pendiente {
+  min-width: 0;
+  padding: 10px 14px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.pendiente-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-width: 0;
+}
+
+.pendiente-archivo {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.85rem;
+  color: var(--texto);
+}
+
+.pendiente-linea {
+  font-size: 0.8rem;
+  color: var(--secundario);
+  white-space: nowrap;
+}
+
+.pendiente-ver {
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--acento);
+}
+
+.pendiente-texto {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.pendiente-texto.vacio {
+  color: var(--secundario);
+  font-style: italic;
+}
+
+.pendiente-meta {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--secundario);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .pendientes-filtros input[type="text"] {
+    width: 100%;
+  }
+
+  .pendientes-filtros label {
+    width: 100%;
+  }
+
+  .pendientes-filtros label.casilla {
+    width: auto;
+  }
+
+  .pendientes-filtros button {
+    width: 100%;
+  }
+}

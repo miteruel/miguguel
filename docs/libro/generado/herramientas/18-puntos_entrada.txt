@@ -1,0 +1,8 @@
+Rutinas públicas que ningún otro archivo usa (candidatas a punto de entrada o a API sobrante):
+- PedidosDeCliente · C:\Tienda\src\Datos.pas:11
+- GuardarLinea · C:\Tienda\src\Datos.pas:14
+- PorcentajeDescuento · C:\Tienda\src\Descuentos.pas:9
+- EnvioAntiguo · C:\Tienda\src\Muerto.pas:8
+- Destroy · C:\Tienda\src\Pedidos.pas:24
+- UnPedidoSinLineasNoSePuedeTotalizar · C:\Tienda\tests\PruebasPedidos.pas:14
+- AnadirLaMismaLineaSumaLasUnidades · C:\Tienda\tests\PruebasPedidos.pas:15

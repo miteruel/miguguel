@@ -1,0 +1,8 @@
+16 unidades, 22 dependencias, 1 grupos en ciclo.
+Capa 0: Datos FormaPedido Formato PruebasPedidos
+Capa 1: Clientes* DUnitX.TestFramework FireDAC.Comp.Client Pedidos* Vcl.Forms Vcl.StdCtrls
+Capa 2: Descuentos System.Generics.Collections
+Capa 3: Producto System.SysUtils
+Capa 4: Redondeo
+Capa 5: System.Math
+* = parte de un ciclo de dependencias.

@@ -1,0 +1,6 @@
+# Arquitectura de tienda
+
+Documento completo (11 unidades, 2019 caracteres) guardado en: C:\MiGuguel-demo\bin\datos\documentacion\arquitectura-1-20260101-000000.md
+Léelo por partes, o pide una capa con capa=<nombre>.
+
+- Otras: 11 unidades

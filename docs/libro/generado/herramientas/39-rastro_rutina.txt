@@ -1,0 +1,3 @@
+## C:\Tienda\src\Redondeo.pas
+- 2026-01-01 00:00: primera vez, firma: Redondear(AValor: Double; ADecimales: Integer): Double (llamadas desde tests: 0)
+1 indexaciones; cambios de firma: 0.

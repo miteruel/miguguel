@@ -1,0 +1,20 @@
+- C:\Tienda\legado\Formato.pas:6 · FormatoPrecio(AImporte: Double): string
+- C:\Tienda\legado\Formato.pas:13 · FormatoPrecio(AImporte: Double): string
+- C:\Tienda\src\Descuentos.pas:12 · ImporteConDescuento(AProducto: TProducto; AUnidades: Integer): Double
+- C:\Tienda\src\Descuentos.pas:32 · ImporteConDescuento(AProducto: TProducto; AUnidades: Integer): Double
+- C:\Tienda\src\Formato.pas:6 · FormatoPrecio(AImporte: Double): string
+- C:\Tienda\src\Formato.pas:13 · FormatoPrecio(AImporte: Double): string
+- C:\Tienda\src\Muerto.pas:8 · EnvioAntiguo(APeso: Double): Double
+- C:\Tienda\src\Muerto.pas:12 · EnvioAntiguo(APeso: Double): Double
+- C:\Tienda\src\Pedidos.pas:26 · Total: Double
+- C:\Tienda\src\Pedidos.pas:28 · GastosDeEnvio: Double
+- C:\Tienda\src\Pedidos.pas:84 · Total: Double
+- C:\Tienda\src\Pedidos.pas:101 · GastosDeEnvio: Double
+- C:\Tienda\src\Producto.pas:13 · Create(const ANombre: string; APrecio: Double)
+- C:\Tienda\src\Producto.pas:15 · PrecioConIva: Double
+- C:\Tienda\src\Producto.pas:24 · Create(const ANombre: string; APrecio, APeso: Double)
+- C:\Tienda\src\Producto.pas:25 · GastosDeEnvio: Double
+- C:\Tienda\src\Producto.pas:30 · GastosDeEnvio: Double
+- C:\Tienda\src\Producto.pas:45 · Create(const ANombre: string; APrecio: Double)
+- C:\Tienda\src\Producto.pas:52 · PrecioConIva: Double
+- C:\Tienda\src\Producto.pas:57 · Create(const ANombre: string; APrecio, APeso: Double)

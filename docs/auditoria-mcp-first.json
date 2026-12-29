@@ -1,0 +1,220 @@
+{
+  "target": "MiGuguel: servidor MCP local (POST /mcp), 197 herramientas, commit 27de77a",
+  "manifest_version": "1.0.0",
+  "results": [
+    {
+      "id": "R1",
+      "verdict": "partial",
+      "reason": "Las herramientas MCP cubren casi todo lo que el panel lee y el índice, pero hay acciones solo en la web: crear, editar y eliminar trabajos, editar la configuración, copias de seguridad, ramas excluidas, edición de tablas, mover carpetas y activar plugins (96 rutas POST en la web frente a 56 herramientas que no son de solo lectura)."
+    },
+    {
+      "id": "R2",
+      "verdict": "partial",
+      "reason": "La lógica está en Busqueda, Datos y Semantica, no en el MCP, pero los manejadores de Mcp.*.pas también orquestan y validan (p. ej. HerramientaEvaluarModelos y HerramientaAnalizarHallazgos): el MCP es más que un adaptador delgado."
+    },
+    {
+      "id": "R3",
+      "verdict": "partial",
+      "reason": "La web y el MCP llaman a los mismos repositorios y servicios, pero no hay una capa de acciones única: cada adaptador repite las comprobaciones previas (lanzar el análisis con modelo está en LanzarModelo del controlador web y otra vez en HerramientaAnalizarHallazgos)."
+    },
+    {
+      "id": "R4",
+      "verdict": "fail",
+      "reason": "No existe una función única can(principal, acción, recurso, contexto). El control está repartido: Modulos y ?modulos=, SoloLectura, ApiToken (solo /api), Host/Origin locales y BuzonTokens."
+    },
+    {
+      "id": "R5",
+      "verdict": "partial",
+      "reason": "Se prefiere archivar a borrar (archivar_archivos mueve a _Archivados) y casi nada se borra, pero las entidades no ofrecen el conjunto list/search/get/create/update/archive/audit/permissions/related/recommended_next_actions."
+    },
+    {
+      "id": "R6",
+      "verdict": "partial",
+      "reason": "Las 197 herramientas declaran inputSchema con sus campos obligatorios, pero todos los argumentos son de tipo string (también números y booleanos): el tipado es débil."
+    },
+    {
+      "id": "R7",
+      "verdict": "fail",
+      "reason": "Ninguna herramienta declara outputSchema: devuelven un bloque de texto (content[0].text) con isError."
+    },
+    {
+      "id": "R8",
+      "verdict": "fail",
+      "reason": "No hay un conjunto declarado de fallos por herramienta: los errores son frases libres con isError=true, sin códigos."
+    },
+    {
+      "id": "R9",
+      "verdict": "pass",
+      "reason": "Cada ficha declara los ámbitos que usa (indice:leer, indice:escribir, disco:escribir, proceso:ejecutar, modelo:usar, red:pareja...) y salen en _meta de tools/list; una prueba exige que ninguno esté vacío. Se declaran, no se aplican por cliente."
+    },
+    {
+      "id": "R10",
+      "verdict": "pass",
+      "reason": "Cada ficha declara su riesgo, que sale como miguguel/riesgo en _meta además de las anotaciones MCP; una prueba exige que lo que escribe sea al menos medio y lo que ejecuta código, al menos alto."
+    },
+    {
+      "id": "R11",
+      "verdict": "pass",
+      "reason": "Cada ficha declara si puede ir autónoma (riesgo low o medium) y qué confirmación pide (ninguna, parametro o humana). Es una declaración: la confirmación por parámetro la manda el propio agente (ver R30)."
+    },
+    {
+      "id": "R12",
+      "verdict": "pass",
+      "reason": "Los efectos están en la descripción y en las anotaciones (readOnlyHint, destructiveHint, openWorldHint) y el evento de auditoría que deja cada llamada, mcp.tool_call, sale declarado en _meta (miguguel/evento_auditoria)."
+    },
+    {
+      "id": "R13",
+      "verdict": "pass",
+      "reason": "Las herramientas son idempotentes salvo las marcadas rhNoIdempotente, que salen como idempotentHint=false."
+    },
+    {
+      "id": "R14",
+      "verdict": "pass",
+      "reason": "Las acciones de alto impacto o en bloque tienen vista previa y piden confirmar=1: bom_corregir, archivar y desarchivar, comprobar_proyecto, ejecutar_script, compactar_base, limpiar_historial_resumenes, analizar_hallazgos y evaluar_modelos."
+    },
+    {
+      "id": "R15",
+      "verdict": "fail",
+      "reason": "Las respuestas son texto libre sin esquema declarado, así que se devuelve un bloque sin tipar en lugar de un esquema (ver R7)."
+    },
+    {
+      "id": "R16",
+      "verdict": "pass",
+      "reason": "Los riesgos de las fichas son los seis niveles (low, medium, high, critical, restricted, forbidden); una prueba comprueba que ninguna herramienta usa restricted ni forbidden, que se reservan para lo que no se expone."
+    },
+    {
+      "id": "R17",
+      "verdict": "n/a",
+      "reason": "Permiso, no requisito: no verificable."
+    },
+    {
+      "id": "R18",
+      "verdict": "n/a",
+      "reason": "Permiso, no requisito: no verificable."
+    },
+    {
+      "id": "R19",
+      "verdict": "partial",
+      "reason": "De las 29 herramientas de riesgo alto o crítico, 21 piden confirmar=1 o confirmación humana; las otras ocho siguen como deuda en la prueba de contrato, las mismas que el 2026-11-03: tuguguel_compilar, enlace_revision, reindexar_en_pareja, recibir_repo, enviar, desuscribir, gugu_enviar_sobre y gugu_entregar_sobre."
+    },
+    {
+      "id": "R20",
+      "verdict": "fail",
+      "reason": "No hay autenticación reforzada (step-up) para ninguna acción: ni siquiera para las que ejecutan scripts o escriben en otra máquina."
+    },
+    {
+      "id": "R21",
+      "verdict": "partial",
+      "reason": "No existe la clase restricted: el código indexado se devuelve tal cual (puede contener secretos) y no hay redacción de campos."
+    },
+    {
+      "id": "R22",
+      "verdict": "partial",
+      "reason": "No se leen por MCP las claves de GuGu-LLM (salvo GuguLlmClaveEnMcp=1, opt-in), ni ApiToken, ni hay herramienta que apague la auditoría; pero registrar_sesion devuelve el token del buzón y enlace_revision un enlace firmado, y leer_archivo devuelve cualquier archivo indexado."
+    },
+    {
+      "id": "R23",
+      "verdict": "pass",
+      "reason": "Están clasificadas como críticas la comunicación hacia fuera (enviar, tarea_pedir, gugu_enviar_sobre, gugu_entregar_sobre), dar acceso (enlace_revision), ejecutar código (ejecutar_script, tarea_aprobar), actuar sobre otra máquina (reindexar_en_pareja, recibir_repo) y las operaciones en bloque (bom_corregir, archivar y desarchivar, limpiar_historial_resumenes). No hay pagos ni cambios de permisos. Varias siguen sin confirmación (deuda de R19)."
+    },
+    {
+      "id": "R24",
+      "verdict": "fail",
+      "reason": "El MCP no autentica clientes: solo escucha en 127.0.0.1 y rechaza Host u Origin no locales (403) y cuerpos grandes (413). No hay OAuth 2.1 con PKCE ni tokens de acceso; ApiToken protege solo /api."
+    },
+    {
+      "id": "R25",
+      "verdict": "partial",
+      "reason": "La comprobación de Host y Origin locales hace de lista de permitidos contra DNS rebinding, pero no hay lista de clientes ni redirecciones (no hay OAuth)."
+    },
+    {
+      "id": "R26",
+      "verdict": "partial",
+      "reason": "Hay un único contexto local sin identidad delegada: el agente recibe todas las herramientas de los grupos activos (se pueden recortar con ?modulos=), sin privilegios del sistema más allá de ellas. La herramienta usar, que ejecuta las que no se anuncian, no añade privilegios: aplica a la herramienta real los mismos módulos, solo lectura, tiempo máximo y auditoría, con pruebas que lo comprueban."
+    },
+    {
+      "id": "R27",
+      "verdict": "partial",
+      "reason": "tools/list se filtra por Modulos y por ?modulos= (solo recortando), y con McpHerramientas=esenciales se anuncian unas veinte; pero ningún filtro es por principal, rol, ámbito o inquilino, y con SoloLectura las herramientas que escriben siguen apareciendo y se rechazan al llamarlas."
+    },
+    {
+      "id": "R28",
+      "verdict": "n/a",
+      "reason": "No es multiinquilino: un único usuario local; el trabajo es el único ámbito."
+    },
+    {
+      "id": "R29",
+      "verdict": "fail",
+      "reason": "No hay una función de acceso efectivo: lo que el usuario ve (todo el índice) lo ve el agente, que es justo lo que la regla prohíbe como único criterio."
+    },
+    {
+      "id": "R30",
+      "verdict": "partial",
+      "reason": "Las acciones arriesgadas piden confirmar=1, pero lo envía el propio agente, no una persona; la confirmación humana real existe solo en la aprobación de tareas remotas (/tareas) y en los avisos del cliente MCP."
+    },
+    {
+      "id": "R31",
+      "verdict": "partial",
+      "reason": "Las vistas previas dicen qué se haría y cuánto (y avisan de que gasta modelo o de que escribe), pero no dicen por qué, a quién afecta ni si es reversible."
+    },
+    {
+      "id": "R32",
+      "verdict": "fail",
+      "reason": "No hay autenticación reforzada, aprobación de segundo operador ni paso de reautenticación para acciones críticas."
+    },
+    {
+      "id": "R33",
+      "verdict": "partial",
+      "reason": "Las tareas entre parejas guardan su aprobación y GuGu-LLM tiene su auditoría; las confirmaciones por MCP quedan en la auditoría como parte de la llamada (confirmar=1 en el resumen), pero no en un libro de consentimiento con caducidad."
+    },
+    {
+      "id": "R34",
+      "verdict": "partial",
+      "reason": "Cada tools/call deja una fila en mcp_auditoria (siempre activa) con herramienta, riesgo, resultado, tiempo, fecha, cliente (dirección y agente) y trabajo; desde el 2026-11-18 se resume por agente y semana (uso_herramientas por=semana|cliente y /uso-mcp). Falta un principal real: no hay identidades, y el cliente es la dirección y el agente que declara."
+    },
+    {
+      "id": "R35",
+      "verdict": "pass",
+      "reason": "La auditoría guarda un hash SHA-256 de los argumentos y un resumen sin los campos secretos; el registro opcional McpRegistro quita los tokens, claves y firmas que reconoce (red de seguridad por nombres y formas conocidas, no una garantía)."
+    },
+    {
+      "id": "R36",
+      "verdict": "pass",
+      "reason": "Las herramientas devuelven lo mínimo y con topes (líneas por defecto, 8 hallazgos por unidad, límites de listados y de caracteres). Desde el 2026-11-18 las cinco respuestas mayores devuelven un resumen y dejan el detalle en disco o lo paginan, y la clave McpMaxCaracteres pone un tope común a cualquier respuesta (apagada por defecto; recomendado 25000)."
+    },
+    {
+      "id": "R37",
+      "verdict": "pass",
+      "reason": "Los archivos se leen por rangos (leer_archivo) y a los modelos se manda por tramos con tope de caracteres y de unidades."
+    },
+    {
+      "id": "R38",
+      "verdict": "partial",
+      "reason": "Hay tiempo máximo por herramienta (McpTiempoMaximoSeg), tope de cuerpo de entrada y, opcional, de respuesta (McpMaxCaracteres), filtro anti DNS rebinding, y el servidor avisa de que los mensajes del buzón son datos y no órdenes; no hay límite de tasa."
+    },
+    {
+      "id": "R39",
+      "verdict": "fail",
+      "reason": "Los metadatos de las herramientas no se firman ni se validan: no hay protección contra su manipulación."
+    },
+    {
+      "id": "R40",
+      "verdict": "pass",
+      "reason": "Ninguna herramienta MCP cambia la configuración ni apaga el registro; SoloLectura y McpRegistro solo se cambian en MiGuguel.ini o en el panel, y ejecutar_script solo lanza scripts de una lista cerrada."
+    }
+  ],
+  "critical_failures": [
+    "R4",
+    "R7",
+    "R8",
+    "R15",
+    "R20",
+    "R24",
+    "R29",
+    "R32"
+  ],
+  "conformance_score": "12/37 = 0.32",
+  "summary": "MiGuguel sigue sin ser conforme con MCP-first 1.0.0 (nivel 0): 8 reglas MUST fallan y otras 11 MUST se cumplen solo en parte, las mismas que el 2026-11-03. Los cambios desde entonces (carga perezosa con usar, tope de tamaño de las respuestas, uso por agente y semana, poda de siete herramientas) refuerzan R36 y R38 y no rompen ninguna regla que se cumpliera, pero no tocan lo estructural: esquema de salida y errores declarados, una política de acceso única, confirmación humana en las acciones críticas y autenticación del MCP, que hoy se apoya en escuchar solo en 127.0.0.1.",
+  "conformance_level": 0,
+  "audited_at": "2026-11-20"
+}

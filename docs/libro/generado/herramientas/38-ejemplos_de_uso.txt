@@ -1,0 +1,6 @@
+Llamadas a «Total» (primero las de tests, que muestran cómo se usa):
+- C:\Tienda\tests\PruebasPedidos.pas:31 (test)
+- C:\Tienda\tests\PruebasPedidos.pas:47 (test)
+- C:\Tienda\Tienda.dpr:22
+- C:\Tienda\src\Pedidos.pas:26
+- C:\Tienda\src\Pedidos.pas:84

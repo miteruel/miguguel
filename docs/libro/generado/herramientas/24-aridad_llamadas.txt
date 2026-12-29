@@ -1,0 +1,2 @@
+Llamadas con distinto número de argumentos que la firma actual (posible cambio sin propagar):
+- C:\Tienda\src\Pedidos.pas:98 · redondear: espera 2, recibe 1

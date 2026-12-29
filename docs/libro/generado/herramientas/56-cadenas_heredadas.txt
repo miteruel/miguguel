@@ -1,0 +1,1 @@
+Sin hallazgos: Tipos de cadena heredados (AnsiString, WideString, AnsiChar).

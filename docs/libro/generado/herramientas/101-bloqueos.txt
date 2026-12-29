@@ -1,0 +1,8 @@
+Cerrojo de la base (trazado desactivado):
+  adquisiciones: 493
+  espera: media 0,0 ms, máxima 4,1 ms
+  retención: máxima 547,6 ms; esperas >= 500 ms: 0; retenciones >= 500 ms: 1
+  ahora nadie lo retiene
+
+Casos lentos recientes (más nuevos primero):
+  07:54:47  «»  espera 0,0 ms, retención 547,6 ms

@@ -1,0 +1,9 @@
+1. Pedidos: la usan 3, usa 6
+2. Descuentos: la usan 1, usa 3
+3. Producto: la usan 3, usa 1
+4. PruebasPedidos: la usan 0, usa 4
+5. Redondeo: la usan 3, usa 1
+6. FormaPedido: la usan 0, usa 3
+7. Clientes: la usan 1, usa 1
+8. Datos: la usan 0, usa 2
+9. Formato: la usan 0, usa 1

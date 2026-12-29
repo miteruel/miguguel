@@ -1,0 +1,7 @@
+Trabajo «tienda» (codigo)
+Raíz: C:\Tienda
+Extensiones que acepta: pas,dpr,dfm
+Tamaño máximo por archivo: 2 MB
+Carpetas excluidas por nombre, en cualquier nivel: 
+Ramas quitadas del índice: ninguna.
+Los informes de calidad dejan fuera vendor\ salvo incluir_vendor=true; eso es un filtro de consulta, no del indexado.

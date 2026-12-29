@@ -1,0 +1,18 @@
+NO PASA · puerta de commit de «tienda»
+
+1. Sin repositorio git en la raíz del trabajo: solo se mira lo cambiado desde la última indexación, 0 archivo(s).
+2. Hallazgos en los 0 archivo(s) revisados: 0 error(es), 0 aviso(s).
+3. .pas con acentos que Delphi no lee bien: 10.
+- C:\Tienda\legado\Formato.pas · UTF-8 sin BOM
+- C:\Tienda\src\Clientes.pas · UTF-8 sin BOM
+- C:\Tienda\src\Datos.pas · UTF-8 sin BOM
+- C:\Tienda\src\Descuentos.pas · UTF-8 sin BOM
+- C:\Tienda\src\FormaPedido.pas · UTF-8 sin BOM
+- C:\Tienda\src\Formato.pas · UTF-8 sin BOM
+- C:\Tienda\src\Muerto.pas · UTF-8 sin BOM
+- C:\Tienda\src\Pedidos.pas · UTF-8 sin BOM
+- C:\Tienda\src\Producto.pas · UTF-8 sin BOM
+- C:\Tienda\tests\PruebasPedidos.pas · UTF-8 sin BOM
+4. Decisiones: ya hay una registrada hoy en este trabajo.
+
+No se ha compilado ni corrido ninguna prueba: esta puerta solo mira el código y el índice. Compila y prueba antes de hacer commit.

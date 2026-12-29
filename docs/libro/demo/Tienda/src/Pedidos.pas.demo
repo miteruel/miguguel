@@ -1,0 +1,114 @@
+unit Pedidos;
+
+// Un pedido y sus líneas. Tiene varios defectos de adrede: una rutina con mucha sangría, una llamada a Redondear con un
+// argumento de menos, una excepción tragada y un bloque de código comentado.
+
+interface
+
+uses
+  System.Generics.Collections,
+  Producto;
+
+type
+  TLineaPedido = record
+    Producto: TProducto;
+    Unidades: Integer;
+  end;
+
+  TPedido = class
+  strict private
+    FLineas: TList<TLineaPedido>;
+    FCliente: TObject;
+  public
+    constructor Create(ACliente: TObject);
+    destructor Destroy; override;
+    procedure AnadirLinea(AProducto: TProducto; AUnidades: Integer);
+    function Total: Double;
+    /// <summary>Gastos de envío del pedido: la suma de los de sus productos físicos.</summary>
+    function GastosDeEnvio: Double;
+    property Cliente: TObject read FCliente;
+  end;
+
+implementation
+
+uses
+  System.SysUtils,
+  Clientes,
+  Descuentos,
+  Redondeo;
+
+constructor TPedido.Create(ACliente: TObject);
+begin
+  inherited Create;
+  FCliente := ACliente;
+  FLineas := TList<TLineaPedido>.Create;
+end;
+
+destructor TPedido.Destroy;
+begin
+  FLineas.Free;
+  inherited;
+end;
+
+procedure TPedido.AnadirLinea(AProducto: TProducto; AUnidades: Integer);
+var
+  LLinea: TLineaPedido;
+  I: Integer;
+begin
+  if AProducto <> nil then
+  begin
+    if AUnidades > 0 then
+    begin
+      for I := 0 to FLineas.Count - 1 do
+      begin
+        if FLineas[I].Producto = AProducto then
+        begin
+          if FLineas[I].Unidades + AUnidades > 0 then
+          begin
+            LLinea := FLineas[I];
+            LLinea.Unidades := LLinea.Unidades + AUnidades;
+            FLineas[I] := LLinea;
+            Exit;
+          end;
+        end;
+      end;
+      LLinea.Producto := AProducto;
+      LLinea.Unidades := AUnidades;
+      FLineas.Add(LLinea);
+    end
+    else
+      raise EArgumentException.Create('Cantidad no válida');
+  end;
+end;
+
+function TPedido.Total: Double;
+var
+  LLinea: TLineaPedido;
+begin
+  Result := 0;
+  if FLineas.Count = 0 then
+    raise EInvalidOpException.Create('Pedido sin líneas');
+  for LLinea in FLineas do
+    Result := Result + ImporteConDescuento(LLinea.Producto, LLinea.Unidades);
+  { Antes se aplicaba el IVA aquí:
+  Result := Result * 1.21;
+  if Result > 1000 then
+    Result := Result - 10;
+  Result := Result + GastosDeEnvio; }
+  Result := Redondear(Result);
+end;
+
+function TPedido.GastosDeEnvio: Double;
+var
+  LLinea: TLineaPedido;
+begin
+  Result := 0;
+  for LLinea in FLineas do
+  try
+    if LLinea.Producto is TProductoFisico then
+      Result := Result + TProductoFisico(LLinea.Producto).GastosDeEnvio;
+  except
+  end;
+end;
+
+end.

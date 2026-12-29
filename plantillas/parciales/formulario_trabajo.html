@@ -1,0 +1,21 @@
+<form class="formulario" hx-post="@Formulario.Accion" hx-target="#mensaje" hx-swap="innerHTML">
+  <label>{{t:Nombre}} <input name="nombre" value="@Formulario.Nombre" required></label>
+  <label>{{t:Tipo de trabajo}} <select name="tipo"@Formulario.TipoDeshabilitado>
+    <option value="codigo"@Formulario.TipoCodigo>{{t:Código: indexa el texto para buscar y navegar}}</option>
+    <option value="parcelas"@Formulario.TipoParcelas>{{t:Parcelas: nombres, tamaños y hash, para hallar carpetas duplicadas}}</option>
+  </select></label>
+  <p class="resumen">{{t:El tipo se fija al crear el trabajo.}}</p>
+  <label>{{t:Carpeta raíz}} <input name="raiz" value="@Formulario.RutaRaiz" required></label>
+  <label>{{t:Extensiones (separadas por comas)}} <input name="extensiones" value="@Formulario.Extensiones"></label>
+  <label>{{t:Exclusiones (nombres o comodines * ?)}} <input name="exclusiones" value="@Formulario.Exclusiones"></label>
+  <label>{{t:Tamaño máximo por archivo (MB)}} <input name="tamano" type="number" min="1" max="1024" value="@Formulario.TamanoMB"></label>
+  <label class="casilla"><input type="checkbox" name="embeddings" value="1"@Formulario.Embeddings> {{t:Generar embeddings tras indexar (necesario para la búsqueda semántica; tarda más)}}</label>
+  <label class="casilla"><input type="checkbox" name="resumenes" value="1"@Formulario.Resumenes> {{t:Resumir cada unidad y cada carpeta (ultraresumen) con el modelo de chat (lento; requiere ResumenesActivos=1 en MiGuguel.ini)}}</label>
+  <label class="casilla"><input type="checkbox" name="entidades" value="1"@Formulario.Entidades> {{t:Extraer entidades de los documentos md, txt y docx (lento; solo si EntidadesActivas=1 en MiGuguel.ini)}}</label>
+  <label class="casilla"><input type="checkbox" name="vigilar" value="1"@Formulario.Vigilar> {{t:Vigilar la carpeta: reindexar automáticamente cuando cambien los archivos}}</label>
+  <label class="casilla"><input type="checkbox" name="visible" value="1"@Formulario.Visible> {{t:Visible en búsquedas y relaciones (si no, el trabajo sigue indexado pero no sale en ellas)}}</label>
+  <div class="botones">
+    <button type="submit">{{t:Guardar}}</button>
+    <button type="button" onclick="document.getElementById('formulario').innerHTML=''">{{t:Cancelar}}</button>
+  </div>
+</form>

@@ -1,0 +1,192 @@
+unit Muestra.Inventario;
+
+// Muestra de evaluacion de modelos. Lleva cinco errores colocados a proposito y cinco construcciones que parecen un
+// error pero son correctas. Los datos del examen estan en inventario.pas.txt.esperado.json: si cambias una linea de
+// este fichero, actualiza alli los numeros.
+
+interface
+
+uses
+  System.SysUtils, System.Classes, System.Generics.Collections, FireDAC.Comp.Client;
+
+type
+  TArticulo = record
+    Codigo: string;
+    Nombre: string;
+    Existencias: Integer;
+  end;
+
+  TAlmacen = class
+  strict private
+    FArticulos: TList<TArticulo>;
+    FIndice: TDictionary<string, Integer>;
+    FRuta: string;
+  public
+    constructor Create(const ARuta: string);
+    destructor Destroy; override;
+    procedure Cargar;
+    procedure Guardar;
+    function Existencias(const ACodigo: string): Integer;
+    procedure Retirar(const ACodigo: string; ACantidad: Integer);
+    function Buscar(AConexion: TFDConnection; const ANombre: string): TArray<string>;
+    function MasVendidos(AConexion: TFDConnection; ALimite: Integer): TArray<string>;
+    function Media(const AValores: TArray<Integer>): Double;
+    function Parte(const ALinea: string; AColumna: Integer): string;
+    function ParteSegura(const ALinea: string; AColumna: Integer): string;
+  end;
+
+implementation
+
+constructor TAlmacen.Create(const ARuta: string);
+begin
+  inherited Create;
+  FRuta := ARuta;
+  FArticulos := TList<TArticulo>.Create;
+  FIndice := TDictionary<string, Integer>.Create;
+end;
+
+destructor TAlmacen.Destroy;
+begin
+  FIndice.Free;
+  FArticulos.Free;
+  inherited;
+end;
+
+procedure TAlmacen.Cargar;
+var
+  LLineas: TStringList;
+  LArticulo: TArticulo;
+  LPartes: TArray<string>;
+  I: Integer;
+begin
+  LLineas := TStringList.Create;
+  LLineas.LoadFromFile(FRuta);
+  FArticulos.Clear;
+  FIndice.Clear;
+  for I := 0 to LLineas.Count - 1 do
+  begin
+    LPartes := LLineas[I].Split([';']);
+    if Length(LPartes) < 3 then
+      Continue;
+    LArticulo.Codigo := LPartes[0];
+    LArticulo.Nombre := LPartes[1];
+    LArticulo.Existencias := StrToIntDef(LPartes[2], 0);
+    FIndice.AddOrSetValue(LArticulo.Codigo, FArticulos.Add(LArticulo));
+  end;
+end;
+
+procedure TAlmacen.Guardar;
+var
+  LLineas: TStringList;
+  LArticulo: TArticulo;
+begin
+  LLineas := TStringList.Create;
+  try
+    for LArticulo in FArticulos do
+      LLineas.Add(LArticulo.Codigo + ';' + LArticulo.Nombre + ';' + IntToStr(LArticulo.Existencias));
+    LLineas.SaveToFile(FRuta);
+  finally
+    LLineas.Free;
+  end;
+end;
+
+function TAlmacen.Existencias(const ACodigo: string): Integer;
+var
+  LPosicion: Integer;
+begin
+  if FIndice.TryGetValue(ACodigo, LPosicion) and (LPosicion >= 0) and (LPosicion < FArticulos.Count) then
+    Result := FArticulos[LPosicion].Existencias
+  else
+    Result := 0;
+end;
+
+procedure TAlmacen.Retirar(const ACodigo: string; ACantidad: Integer);
+var
+  LPosicion: Integer;
+  LArticulo: TArticulo;
+begin
+  if not FIndice.TryGetValue(ACodigo, LPosicion) then
+    raise EArgumentException.Create('Articulo desconocido: ' + ACodigo);
+  LArticulo := FArticulos[LPosicion];
+  Dec(LArticulo.Existencias, ACantidad);
+  FArticulos[LPosicion] := LArticulo;
+  try
+    Guardar;
+  except
+  end;
+end;
+
+function TAlmacen.Buscar(AConexion: TFDConnection; const ANombre: string): TArray<string>;
+var
+  LConsulta: TFDQuery;
+  LLista: TList<string>;
+begin
+  LLista := TList<string>.Create;
+  LConsulta := TFDQuery.Create(nil);
+  try
+    LConsulta.Connection := AConexion;
+    LConsulta.Open('SELECT nombre FROM articulos WHERE nombre LIKE ''%' + ANombre + '%''');
+    while not LConsulta.Eof do
+    begin
+      LLista.Add(LConsulta.Fields[0].AsString);
+      LConsulta.Next;
+    end;
+    Result := LLista.ToArray;
+  finally
+    LConsulta.Free;
+    LLista.Free;
+  end;
+end;
+
+function TAlmacen.MasVendidos(AConexion: TFDConnection; ALimite: Integer): TArray<string>;
+var
+  LConsulta: TFDQuery;
+  LLista: TList<string>;
+begin
+  LLista := TList<string>.Create;
+  LConsulta := TFDQuery.Create(nil);
+  try
+    LConsulta.Connection := AConexion;
+    LConsulta.Open('SELECT nombre FROM articulos ORDER BY vendidos DESC LIMIT ' + IntToStr(ALimite));
+    while not LConsulta.Eof do
+    begin
+      LLista.Add(LConsulta.Fields[0].AsString);
+      LConsulta.Next;
+    end;
+    Result := LLista.ToArray;
+  finally
+    LConsulta.Free;
+    LLista.Free;
+  end;
+end;
+
+function TAlmacen.Media(const AValores: TArray<Integer>): Double;
+var
+  LSuma: Int64;
+  LValor: Integer;
+begin
+  LSuma := 0;
+  for LValor in AValores do
+    Inc(LSuma, LValor);
+  Result := LSuma / Length(AValores);
+end;
+
+function TAlmacen.Parte(const ALinea: string; AColumna: Integer): string;
+var
+  LPartes: TArray<string>;
+begin
+  LPartes := ALinea.Split([';']);
+  Result := LPartes[AColumna];
+end;
+
+function TAlmacen.ParteSegura(const ALinea: string; AColumna: Integer): string;
+var
+  LPartes: TArray<string>;
+begin
+  LPartes := ALinea.Split([';']);
+  if (AColumna < 0) or (AColumna >= Length(LPartes)) then
+    Exit('');
+  Result := LPartes[AColumna];
+end;
+
+end.

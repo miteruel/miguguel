@@ -1,0 +1,1 @@
+La sesión «codex-tienda» está protegida con token: para enviar como ella hay que pasar el argumento «token» que te dio registrar_sesion. Si lo has perdido, espera 15 minutos sin actividad y vuelve a registrar la sesión, o usa otro nombre.

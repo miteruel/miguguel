@@ -1,0 +1,3 @@
+Rutinas llamadas desde algún test, por indexación (aproximación de cobertura):
+- 2026-01-01 00:00: 16 de 46 (35%)
+Es una aproximación: cuenta llamadas desde archivos de tests, no líneas ejecutadas.

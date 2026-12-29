@@ -1,0 +1,22 @@
+unit Muerto;
+
+// Código que nadie usa: era el cálculo antiguo de gastos de envío y se quedó en el proyecto.
+
+interface
+
+/// <summary>Gastos de envío por tramos de peso (sustituido por TProductoFisico.GastosDeEnvio).</summary>
+function EnvioAntiguo(APeso: Double): Double;
+
+implementation
+
+function EnvioAntiguo(APeso: Double): Double;
+begin
+  if APeso < 1 then
+    Result := 3.5
+  else if APeso < 5 then
+    Result := 6.9
+  else
+    Result := 12.0;
+end;
+
+end.

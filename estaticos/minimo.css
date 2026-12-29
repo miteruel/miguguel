@@ -1,0 +1,375 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* Estilos de las páginas mínimas de los proyectos TuGuguel. Usa los tokens de app.css y tema.css (colores y modo oscuro). */
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  margin: 0;
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.cabecera-minima {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borde);
+  box-shadow: var(--sombra);
+}
+
+.marca-minima {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.navegacion-minima {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.navegacion-minima a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--secundario);
+  text-decoration: none;
+}
+
+.navegacion-minima a:hover {
+  background: var(--acento-suave);
+  color: var(--texto);
+}
+
+.navegacion-minima a[aria-current="page"] {
+  background: var(--acento);
+  color: var(--acento-texto);
+}
+
+.contenido-minimo {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px));
+}
+
+.contenido-minimo h1 {
+  font-size: 24px;
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+
+.contenido-minimo h2 {
+  font-size: 17px;
+  margin: 24px 0 10px;
+}
+
+.pie-minimo {
+  color: var(--secundario);
+  font-size: 13px;
+  text-align: center;
+  padding: 16px;
+}
+
+/* Tarjetas en rejilla: se ajustan al ancho del teléfono. */
+.rejilla-minima {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.tarjeta-minima {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  min-width: 0;
+}
+
+.tarjeta-minima h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.tarjeta-minima p {
+  margin: 0;
+  color: var(--secundario);
+  font-size: 14px;
+}
+
+.tarjeta-enlace {
+  margin-top: auto;
+  align-self: flex-start;
+  color: var(--acento);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Paneles: formularios, listados y resultados. */
+.panel-minimo {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 16px;
+  margin: 0 0 16px;
+  min-width: 0;
+}
+
+.panel-minimo h2 {
+  margin-top: 0;
+}
+
+.panel-minimo .ayuda {
+  color: var(--secundario);
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+
+.formulario-minimo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.formulario-minimo label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--secundario);
+  min-width: 0;
+}
+
+.formulario-minimo input[type="text"],
+.formulario-minimo input[type="search"],
+.formulario-minimo input:not([type]) {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--fondo);
+  color: var(--texto);
+  font: inherit;
+}
+
+.boton-minimo {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--acento);
+  color: var(--acento-texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.boton-minimo:hover {
+  filter: brightness(1.08);
+}
+
+/* KPI: cifras de un vistazo. */
+.kpis-minimos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.kpi-minimo {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.kpi-minimo b {
+  display: block;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-minimo span {
+  color: var(--secundario);
+  font-size: 13px;
+}
+
+/* Tabla con desplazamiento horizontal en teléfonos. */
+.tabla-minima {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabla-minima th,
+.tabla-minima td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--borde);
+  vertical-align: top;
+}
+
+.tabla-minima th {
+  color: var(--secundario);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.tabla-envoltura-minima {
+  overflow-x: auto;
+  border-radius: var(--radio);
+}
+
+.tabla-minima code {
+  word-break: break-all;
+}
+
+/* Insignias de estado. */
+.insignia-minima {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--acento-suave);
+  color: var(--texto);
+  white-space: nowrap;
+}
+
+.insignia-ok {
+  background: color-mix(in srgb, var(--ok) 18%, transparent);
+  color: var(--ok);
+}
+
+.insignia-en-curso {
+  background: color-mix(in srgb, var(--acento) 18%, transparent);
+  color: var(--acento);
+}
+
+.insignia-error {
+  background: color-mix(in srgb, var(--peligro) 18%, transparent);
+  color: var(--peligro);
+}
+
+/* Barra de progreso. */
+.barra-progreso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+}
+
+.barra-progreso span.relleno {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--acento);
+}
+
+.barra-progreso span.pista {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--borde);
+  overflow: hidden;
+  display: block;
+}
+
+.barra-progreso small {
+  color: var(--secundario);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Avisos y estados vacíos. */
+.aviso-minimo {
+  background: var(--aviso-fondo);
+  color: var(--aviso-texto);
+  border-radius: var(--radio);
+  padding: 10px 14px;
+  margin: 0 0 16px;
+}
+
+.vacio-minimo {
+  color: var(--secundario);
+  padding: 16px;
+  text-align: center;
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio);
+}
+
+/* Resultados de búsqueda: un bloque por archivo. */
+.resultado-minimo {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 12px 14px;
+  margin: 0 0 12px;
+  min-width: 0;
+}
+
+.resultado-minimo h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.lineas-minimas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+
+.lineas-minimas li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 8px;
+  padding: 3px 0;
+  border-top: 1px dashed var(--borde);
+}
+
+.lineas-minimas .numero-linea {
+  color: var(--secundario);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.lineas-minimas code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+a.numero-linea {
+  text-decoration: none;
+}
+
+.lineas-minimas .linea-marcada {
+  background: var(--resaltado, #fff3bf);
+}
+
+@media (max-width: 600px) {
+  .cabecera-minima {
+    justify-content: center;
+  }
+  .contenido-minimo h1 {
+    font-size: 21px;
+  }
+}

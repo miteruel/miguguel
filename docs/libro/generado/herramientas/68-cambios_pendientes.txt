@@ -1,0 +1,3 @@
+Archivos que cambiaron desde la última indexación de «tienda»: 1 (de 13 revisados).
+- C:\Tienda\src\Redondeo.pas (unidad Redondeo)
+Se compara el contenido con el índice; no se ejecuta git. Reindexa el trabajo para actualizarlo.

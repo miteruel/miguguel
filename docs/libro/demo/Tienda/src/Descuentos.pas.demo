@@ -1,0 +1,39 @@
+unit Descuentos;
+
+interface
+
+uses
+  Producto;
+
+/// <summary>Descuento por volumen: a partir de 10 unidades, un 5 %; a partir de 50, un 10 %.</summary>
+function PorcentajeDescuento(AUnidades: Integer): Integer;
+
+/// <summary>Importe de una línea después del descuento.</summary>
+function ImporteConDescuento(AProducto: TProducto; AUnidades: Integer): Double;
+
+implementation
+
+uses
+  System.SysUtils,
+  Redondeo;
+
+function PorcentajeDescuento(AUnidades: Integer): Integer;
+begin
+  if AUnidades < 1 then
+    raise EArgumentException.Create('Cantidad no válida');
+  if AUnidades >= 50 then
+    Result := 10
+  else if AUnidades >= 10 then
+    Result := 5
+  else
+    Result := 0;
+end;
+
+function ImporteConDescuento(AProducto: TProducto; AUnidades: Integer): Double;
+begin
+  if AUnidades < 1 then
+    raise EArgumentException.Create('Cantidad no válida');
+  Result := Redondear(AProducto.PrecioConIva * AUnidades * (100 - PorcentajeDescuento(AUnidades)) / 100, 2);
+end;
+
+end.

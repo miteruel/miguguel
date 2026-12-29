@@ -1,0 +1,11 @@
+Unidad: Pedidos
+Ruta: C:\Tienda\src\Pedidos.pas
+Tamaño: 2603 bytes · indexado: 2026-01-01 00:00
+Rutinas: 5 implementadas, 5 públicas
+Usa (6): Clientes, Descuentos, Producto, Redondeo, System.Generics.Collections, System.SysUtils
+Usada por (4):
+- C:\Tienda\Tienda.dpr
+- C:\Tienda\src\Clientes.pas
+- C:\Tienda\src\FormaPedido.pas
+- C:\Tienda\tests\PruebasPedidos.pas
+Pruebas que la usan: C:\Tienda\tests\PruebasPedidos.pas

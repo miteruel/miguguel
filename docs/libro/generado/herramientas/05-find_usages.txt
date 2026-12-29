@@ -1,0 +1,9 @@
+3 archivos usan «Redondear» (solo usos: las declaraciones no cuentan).
+Por tipo: 3 código, 0 tests, 0 formularios.
+[código] C:\Tienda\src\Producto.pas
+  54: Result := Redondear(FPrecio * 1.21, 2);   (en TProducto.PrecioConIva)
+  65: Result := Redondear(FPeso * 2.5, 2);   (en TProductoFisico.GastosDeEnvio)
+[código] C:\Tienda\src\Descuentos.pas
+  36: Result := Redondear(AProducto.PrecioConIva * AUnidades * (100 - PorcentajeDescuento(AUnidades)) / 100, 2);   (en ImporteConDescuento)
+[código] C:\Tienda\src\Pedidos.pas
+  98: Result := Redondear(Result);   (en TPedido.Total)

@@ -1,0 +1,37 @@
+/* Copyright: Antonio Alcazar Ruiz 2026 */
+/* Página de dependencias entre unidades. */
+.dependencias { max-width: none; margin: 0 auto; padding: 0 16px 32px; }
+/* Páginas con tablas anchas (evaluaciones de modelos): usan el ancho disponible. */
+.dependencias.ancho { max-width: none; }
+.dependencias .buscar-unidad { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
+.dependencias .buscar-unidad input[type=search] { flex: 1 1 260px; min-width: 0; }
+.dependencias .aviso-circular { padding: .6rem .9rem; border: 1px solid var(--error, #c0392b); border-radius: 8px; margin: 1rem 0; }
+.dependencias .columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.25rem; }
+.dependencias .columnas ul { list-style: none; margin: 0; padding: 0; }
+.dependencias .columnas li { padding: .2rem 0; overflow-wrap: anywhere; }
+.dependencias .seccion { font-size: .8rem; color: var(--texto-suave, var(--texto)); opacity: .75; margin-left: .35rem; }
+.dependencias .externa { opacity: .7; }
+.dependencias .grafo-contenedor { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--borde); border-radius: 8px; background: var(--superficie); }
+.dependencias svg.grafo { width: 100%; min-width: 640px; height: auto; display: block; }
+.grafo rect.nodo { fill: var(--superficie); stroke: var(--borde); stroke-width: 1.2; }
+.grafo rect.nodo.centro { fill: var(--acento); stroke: var(--acento); }
+.grafo text.nodo { fill: var(--texto); font-size: 13px; font-family: inherit; }
+.grafo text.nodo.centro { fill: #fff; font-weight: 600; }
+.grafo .externo { opacity: .55; }
+.grafo rect.nodo.circular { stroke: var(--error, #c0392b); stroke-width: 2.4; }
+.grafo path.enlace { fill: none; stroke: var(--borde); stroke-width: 1.4; }
+.grafo path.enlace.circular { stroke: var(--error, #c0392b); stroke-width: 2; }
+.grafo .punta { fill: var(--borde); }
+.grafo a:hover rect.nodo { stroke: var(--acento); }
+.grafo text.rotulo, .grafo text.mas { fill: var(--texto); opacity: .65; font-size: 12px; }
+@media (max-width: 640px) { .dependencias .columnas { grid-template-columns: 1fr; } }
+
+.dependencias ul.duplicados { list-style: none; margin: 0; padding: 0; }
+.dependencias ul.duplicados li { padding: .3rem 0; overflow-wrap: anywhere; }
+.dependencias .buscar-unidad select, .dependencias .buscar-unidad input[name=raiz], .dependencias .buscar-unidad input[name=carpeta] { flex: 1 1 180px; min-width: 0; }
+
+.dependencias form.calibracion textarea { width: 100%; box-sizing: border-box; font-family: var(--mono, ui-monospace, Consolas, monospace); font-size: .9rem; }
+.dependencias form.calibracion .botones { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+.dependencias td.acierto { color: var(--ok, #1e8e3e); }
+.dependencias td.fallo { color: var(--error, #c0392b); }
+.dependencias .tabla { width: 100%; }

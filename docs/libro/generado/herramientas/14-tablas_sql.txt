@@ -1,0 +1,3 @@
+Tablas nombradas en el código (lecturas y escrituras):
+- lineas: 0 lecturas, 1 escrituras · C:\Tienda\src\Datos.pas:36
+- pedidos: 1 lecturas, 0 escrituras · C:\Tienda\src\Datos.pas:28

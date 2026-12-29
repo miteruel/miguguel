@@ -1,0 +1,9 @@
+Antes de cambiar C:\Tienda\src\Redondeo.pas
+Riesgo: medio. Lo usan 4 archivos de código. No hay unidades de tests que la usen.
+Usos en código: 4 archivos; en tests: 0.
+  - Descuentos
+  - Pedidos
+  - Producto
+  - Tienda.dpr
+Sin decisiones registradas. Si el cambio tiene motivo, regístralo con registrar_decision.
+Ningún archivo cambia junto con él de forma repetida.

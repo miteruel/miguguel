@@ -1,0 +1,178 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(& 'E:\\claudecode\\googleme\\MiGuguel\\construir.cmd'*)",
+      "PowerShell(& 'E:\\claudecode\\googleme\\MiGuguel\\probar.cmd'*)",
+      "PowerShell(& \"E:\\claudecode\\googleme\\MiGuguel\\construir.cmd\"*)",
+      "PowerShell(& \"E:\\claudecode\\googleme\\MiGuguel\\probar.cmd\"*)",
+      "PowerShell(E:\\claudecode\\googleme\\MiGuguel\\construir.cmd*)",
+      "PowerShell(E:\\claudecode\\googleme\\MiGuguel\\probar.cmd*)",
+      "PowerShell(.\\construir.cmd*)",
+      "PowerShell(.\\probar.cmd*)",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File tools\\comprobar-todo.ps1*)",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File tools\\comprobar-bom.ps1*)",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File tools\\comprobar-rutas.ps1*)",
+      "PowerShell(powershell -ExecutionPolicy Bypass -File tools\\comprobar-todo.ps1*)",
+      "PowerShell(powershell -ExecutionPolicy Bypass -File tools\\comprobar-bom.ps1*)",
+      "PowerShell(powershell -ExecutionPolicy Bypass -File tools\\comprobar-rutas.ps1*)",
+      "PowerShell(& .\\tools\\comprobar-todo.ps1*)",
+      "PowerShell(& .\\tools\\comprobar-bom.ps1*)",
+      "PowerShell(& .\\tools\\comprobar-rutas.ps1*)",
+      "Bash(./construir.cmd *)",
+      "Bash(./probar.cmd*)",
+      "Bash(cmd //c construir.cmd *)",
+      "Bash(cmd //c probar.cmd*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File tools/comprobar-todo.ps1*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File tools/comprobar-bom.ps1*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File tools/comprobar-rutas.ps1*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File tools/comprobar-todo.ps1*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File tools/comprobar-bom.ps1*)",
+      "Bash(powershell -ExecutionPolicy Bypass -File tools/comprobar-rutas.ps1*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-contexto.ps1\"",
+            "timeout": 30,
+            "statusMessage": "Cargando el contexto del proyecto desde MiGuguel"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-bom.ps1\"",
+            "timeout": 30,
+            "statusMessage": "Comprobando BOM del .pas"
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-sugerencias.ps1\"",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-grep.ps1\"",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-bitacora.ps1\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-bitacora.ps1\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-ini.ps1\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "IFS= read -r -d '' e; case \"$e\" in *push*|*reset*|*clean*|*[Kk][Ii][Ll][Ll]*|*[Ss][Tt][Oo][Pp]-*|*[Ss][Pp][Pp][Ss]*) printf '%s' \"$e\" | powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-freno.ps1\";; esac",
+            "shell": "bash",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-encargo.ps1\"",
+            "async": true,
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-encargo.ps1\"",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-memoria.ps1\"",
+            "timeout": 30,
+            "statusMessage": "Anotando la sesion en el diario local"
+          },
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-recordatorio.ps1\"",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-reindexar.ps1\"",
+            "timeout": 60,
+            "statusMessage": "Reindexando MiGuguel y avisando en el buzón"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|idle_prompt|elicitation_dialog|agent_needs_input",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/tools/hook-aviso.ps1\"",
+            "async": true,
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

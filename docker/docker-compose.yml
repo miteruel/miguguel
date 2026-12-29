@@ -1,0 +1,35 @@
+# Dos configuraciones de MiGuguel en Docker. Elige una con --profile:
+#   A) completo: panel web + MCP en http://127.0.0.1:8082   ->  docker compose -f docker/docker-compose.yml --profile completo up
+#   B) mcp:      MCP por stdio (sin panel)                   ->  docker compose -f docker/docker-compose.yml run --rm -T mcp
+# Variable obligatoria: CODIGO_DIR, la carpeta de código a indexar (se monta en solo lectura en /codigo).
+# En Windows, por ejemplo: CODIGO_DIR=E:/claudecode/googleme/MiGuguel/src
+# No ejecutes A y B a la vez con el mismo volumen de datos: las dos usan la misma base.
+
+x-miguguel: &miguguel
+  build:
+    context: ..
+    dockerfile: docker/Dockerfile
+  volumes:
+    - miguguel-datos:/data
+    - ${CODIGO_DIR:?Define CODIGO_DIR con la carpeta de código a indexar}:/codigo:ro
+
+services:
+  completo:
+    <<: *miguguel
+    profiles: [completo]
+    environment:
+      MODO: completo
+    ports:
+      # Solo en la propia máquina: el panel no se publica en la red. El 8080 se deja libre: suele ser el MiGuguel del host.
+      - "127.0.0.1:8082:8081"
+    restart: unless-stopped
+
+  mcp:
+    <<: *miguguel
+    profiles: [mcp]
+    environment:
+      MODO: mcp
+    stdin_open: true
+
+volumes:
+  miguguel-datos:

@@ -1,0 +1,37 @@
+{
+  "descripcion": "Banco para medir la herramienta MCP catalogo: una tarea en palabras de persona y las herramientas que valen como respuesta. Las de diagnostico sirven para ajustar; las de reserva se miden una vez al final y no se miran al ajustar. Lo usa tools\\evaluar-catalogo.ps1.",
+  "diagnostico": [
+    { "tarea": "quiero ver qué herramientas no se usan", "valen": ["uso_herramientas"] },
+    { "tarea": "qué he cambiado sin confirmar en git", "valen": ["diff_semantico"] },
+    { "tarea": "voy a renombrar una clase y quiero saber qué se rompe", "valen": ["impact", "refactor_seguro", "antes_de_cambiar", "pastree_renombrar", "pastree_impacto"] },
+    { "tarea": "dónde se usa esta función", "valen": ["find_usages", "pastree_referencias", "ejemplos_de_uso"] },
+    { "tarea": "el compilador da un error que no entiendo", "valen": ["explicar_error"] },
+    { "tarea": "comprobar que una unidad compila después de editarla", "valen": ["compilar_unidad", "comprobar_cambio"] },
+    { "tarea": "ejecutar solo las pruebas de la unidad que he tocado", "valen": ["pruebas_de", "pruebas_de_unidad"] },
+    { "tarea": "qué unidades no tienen pruebas", "valen": ["sin_prueba", "cobertura_tests"] },
+    { "tarea": "antes de hacer commit quiero saber si está todo bien", "valen": ["puerta_de_commit"] },
+    { "tarea": "escribir el mensaje del commit", "valen": ["mensaje_de_commit"] },
+    { "tarea": "hay código muerto que se pueda borrar", "valen": ["muertas_confianza"] },
+    { "tarea": "en qué carpeta o capa debería ir una unidad nueva", "valen": ["donde_va_esto"] },
+    { "tarea": "hay fugas de memoria en las pruebas", "valen": ["fugas_de"] },
+    { "tarea": "el servidor va lento, por qué", "valen": ["por_que_lento", "diagnostico", "perfil", "bloqueos"] },
+    { "tarea": "mandar un mensaje a otra sesión de IA", "valen": ["enviar"] },
+    { "tarea": "quién está editando este archivo ahora", "valen": ["quien_edita", "reclamar"] },
+    { "tarea": "cláusulas uses que sobran", "valen": ["atlas_revisar"] },
+    { "tarea": "leer el código de una rutina concreta", "valen": ["leer_rutina"] },
+    { "tarea": "qué unidades dependen de esta", "valen": ["unit_dependencies", "impact"] },
+    { "tarea": "el índice está al día o hay que reindexar", "valen": ["estado_indice", "frescura", "cambios_pendientes", "consulta_vigencia"] }
+  ],
+  "reserva": [
+    { "tarea": "buscar una función por su firma o por el tipo de un parámetro", "valen": ["buscar_firma"] },
+    { "tarea": "resumen del proyecto para empezar a trabajar", "valen": ["contexto_inicial", "proyecto_resumen", "carnet_proyecto", "incorporacion"] },
+    { "tarea": "clases duplicadas con el mismo nombre", "valen": ["unidades_repetidas", "copias_entre_proyectos"] },
+    { "tarea": "rutinas demasiado largas o difíciles de entender", "valen": ["codigo_dificil", "anidamiento"] },
+    { "tarea": "hay contraseñas o claves escritas en el código", "valen": ["secretos"] },
+    { "tarea": "pedir a otro agente que revise mi cambio", "valen": ["pedir_revision"] },
+    { "tarea": "qué decisiones se tomaron sobre este archivo", "valen": ["decisiones_de"] },
+    { "tarea": "generar el esqueleto de un test para una clase", "valen": ["esqueleto_tests"] },
+    { "tarea": "qué tablas de la base de datos usa el código", "valen": ["tablas_sql", "verificar_esquema"] },
+    { "tarea": "comprobar si una afirmación sobre el código es cierta", "valen": ["verificar_afirmacion"] }
+  ]
+}
